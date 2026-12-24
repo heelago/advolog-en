@@ -27,7 +27,7 @@ UPSTREAM = {
 }
 
 # True only after the address above is final. check.py --release needs it.
-ADDRESS_CONFIRMED = False
+ADDRESS_CONFIRMED = True
 
 # Where a page may link to the Hebrew edition's front page or repository.
 UPSTREAM_LINK_FILES = re.compile(r"docs/[^/]+\.html|(?:README|CONTRIBUTING|CHANGELOG|UPSTREAM)\.md")

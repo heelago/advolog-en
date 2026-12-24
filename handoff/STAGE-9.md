@@ -15,7 +15,7 @@
 - The Hebrew descriptions are off `marketing/visuals-plan-2026-12-12.md`.
 
 **For later stages**
-- The address on the card is the default and is not confirmed. If it changes, run `tools/set_address.py`, then make the card picture again: open `docs/assets/og-card-en.html` through a local server at 1200 by 630 and save `.card` as `og-advolog-en.png`. No check reads the words in a picture.
+- The address on the card, `advolog-en.h2eapps.com`, was confirmed on 2026-12-24. If it ever changes, run `tools/set_address.py`, then make the card picture again: open `docs/assets/og-card-en.html` through a local server at 1200 by 630 and save `.card` as `og-advolog-en.png`. No check reads the words in a picture.
 - If the framing line or the allergy line changes, change `sample.html` and `how.html`, then make `prep-sheet-en.png` again (816 px wide, double density, no shadow).
 - Stage 13: the dashboard pictures were made in a headless browser with a stand-in folder. The real folder picker is still not opened, so the status line in the guides stays as it is.
 - Stage 13: the dashboard's "Open questions" panel also lists and counts answered questions. It shows in the picture. Decide whether that is wanted.
