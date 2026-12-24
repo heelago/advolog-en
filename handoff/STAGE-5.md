@@ -31,10 +31,7 @@
 **Check output, last lines**
 
 ```
-pending: .github/ISSUE_TEMPLATE/new-path-proposal.md has Hebrew on 10 line(s)
-pending: CHANGELOG.md has Hebrew on 50 line(s)
-pending: CONTRIBUTING.md has Hebrew on 31 line(s)
-pending: 10 file(s) still give Israeli urgent numbers
+pending: 7 file(s) still give Israeli urgent numbers
 check.py: ok
 flow_states: ok
 ```

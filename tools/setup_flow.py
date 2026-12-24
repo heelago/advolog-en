@@ -116,15 +116,6 @@ def _start_questions_en() -> str:
     )
 
 
-def _readme_en() -> str:
-    return _pick(
-        "Then you are asked how much to share, and where to start.",
-        "Then you are asked how much to share.",
-        "Then you are asked where to start.",
-        "",
-    )
-
-
 def _package_readme_en() -> str:
     return _pick(
         "Then you are asked how much to share, and where to start.",
@@ -277,7 +268,6 @@ def blocks(root: Path) -> dict[str, str]:
         # both questions
         "flow-get-intro": _get_intro(),
         "flow-start-questions-en": _start_questions_en(),
-        "flow-readme-en": _readme_en(),
         "flow-package-readme-en": _package_readme_en(),
         "flow-setup-claude-en": _setup_claude_en(),
         "flow-matrix-en": _matrix_en(),
