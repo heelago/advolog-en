@@ -1,4 +1,4 @@
-Part 5 of 24. Open this part for possible explanations of symptoms or for help before or after a visit.
+Part 5 of 25. Open this part for possible explanations of symptoms or for help before or after a visit.
 Files in this part: package/skills/prep/SKILL.md, package/skills/questions/SKILL.md, package/skills/debrief/SKILL.md, package/skills/summary/SKILL.md
 
 ===== FILE package/skills/prep/SKILL.md =====

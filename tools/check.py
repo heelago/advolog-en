@@ -60,14 +60,16 @@ HEBREW_PENDING = [
     "package/skills/bridge/SKILL.md",
     "package/skills/paperwork/SKILL.md",
     "package/skills/research/SKILL.md",
-    "package/dashboard.html",
-    "package/setup/dashboard-guide.md",
     "package/setup/platform-facts.md",
     "package/prompts/gallery.md",
     "CHANGELOG.md",
     "CONTRIBUTING.md",
     ".github/",
 ]
+
+# The one place Hebrew stays: the headings the dashboard still reads in an older
+# record. The block counts as exempt only while it equals the dashboard's own.
+ALIASES_RE = re.compile(r"/\* HEBREW-ALIASES-START \*/.*?/\* HEBREW-ALIASES-END \*/", re.DOTALL)
 
 # Files that still give Israeli urgent numbers, or give the US ones outside the
 # shared regions, until their own stage rewrites them. The stage removes its
@@ -255,9 +257,15 @@ def check_no_hebrew(errors: list[str]) -> None:
     generated = set(build.planned_outputs())
     package_pending = any(row.startswith("package/") for row in HEBREW_PENDING)
     copies = 0
+    aliases = ALIASES_RE.findall((ROOT / "package" / "dashboard.html").read_text(encoding="utf-8"))
+    if len(aliases) != 1:
+        errors.append(f"package/dashboard.html: expected one alias block, found {len(aliases)}")
     for path in _edition_files():
         rel = path.relative_to(ROOT).as_posix()
         text = path.read_text(encoding="utf-8")
+        if rel == "package/dashboard.html" or rel in generated:
+            for block in aliases:
+                text = text.replace(block, "\n" * block.count("\n"))
         lines = [n for n, line in enumerate(text.splitlines(), 1)
                  if HEBREW_RE.search(line)]
         if not lines:

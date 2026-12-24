@@ -1,4 +1,4 @@
-Part 2 of 24. Read this part fully at the start. It holds the shape of the record and the first conversation.
+Part 2 of 25. Read this part fully at the start. It holds the shape of the record and the first conversation.
 Files in this part: package/references/records.md, package/skills/onboarding/SKILL.md
 
 ===== FILE package/references/records.md =====

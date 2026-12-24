@@ -1,25 +1,152 @@
-Part 17 of 24. Open this part when using the dashboard. This part continues part 16. Read from part 14 through this part as one file.
-Files in this part: package/dashboard.html (4/4)
+Part 17 of 25. Open this part when using the dashboard. This part continues part 16. Read from part 14 through this part as one file.
+Files in this part: package/dashboard.html (4/5)
 
-===== FILE package/dashboard.html (4/4) =====
-        var known=ls.filter(function(l){return /^אלרגיות(\s*\(קודם\))?\s*[:：]/.test(l.trim())}).map(function(l){return val(l.trim())});
-        if(known.indexOf(val(p.entry))>-1){ card.remove(); notePending(); toast('כבר ברשומות, לא הוכפל'); return; }
-        var old=ls[ai].trim(), oldRecorded=!/לא תועד/.test(old);
-        ls[ai]=p.entry;
-        if(oldRecorded && old!==p.entry) ls.splice(ai+1,0,'אלרגיות (קודם): '+val(old));
-        var di=ls.findIndex(function(l){return /^עודכן לאחרונה/.test(l.trim())});
-        if(di>-1) ls[di]='עודכן לאחרונה: '+today()+' · מהשיחה';
+===== FILE package/dashboard.html (4/5) =====
+    if(e && e.name==='AbortError') $('gateMsg').textContent='No folder was chosen. You can try again.';
+    else $('gateMsg').textContent="The folder didn't connect. Try Chrome or Edge on a computer. You can also keep working in the chat alone.";
+    return;
+  }
+  await connectWith(h);
+};
+/* drop-to-connect: dropping the records folder is the same grant, one motion (§9.2 one-step care) */
+document.addEventListener('dragover',function(ev){ ev.preventDefault(); });
+document.addEventListener('drop',async function(ev){
+  ev.preventDefault();
+  if(dir || !ev.dataTransfer || !ev.dataTransfer.items || !ev.dataTransfer.items.length) return;
+  var it=null; for(var i=0;i<ev.dataTransfer.items.length;i++){ if(ev.dataTransfer.items[i].kind==='file'){ it=ev.dataTransfer.items[i]; break; } }
+  if(!it || !it.getAsFileSystemHandle) return;
+  var h=await it.getAsFileSystemHandle();
+  if(!h || h.kind!=='directory'){ toast("That isn't a folder. Drag in the records folder itself."); return; }
+  if(h.queryPermission && await h.queryPermission({mode:'readwrite'})!=='granted'
+     && h.requestPermission && await h.requestPermission({mode:'readwrite'})!=='granted'){
+    toast('The browser didn\'t allow writing to that folder. Try "Choose the folder" instead.'); return; }
+  await connectWith(h);
+});
+async function ensure(name){ if(singleFile){ if(files[name]==null) files[name]=template(name); return files[name]; } var h=await dir.getFileHandle(name,{create:true});
+  var f=await h.getFile(); var tx=await f.text();
+  if(!tx.trim()){ tx=template(name); await write(name,tx,true); }
+  files[name]=tx; return tx; }
+var singleFile=false, singleLead='', loadNote='';
+async function flushSingle(){
+  var h=await dir.getFileHandle('my-record.md',{create:true});
+  var w=await h.createWritable(); await w.write(buildSingle(files,singleLead,today())); await w.close();
+}
+async function fileExists(name){ try{ await dir.getFileHandle(name); return true; }catch(e){ return false; } }
+async function write(name,text,silent){
+  files[name]=text;
+  if(singleFile){ await flushSingle(); if(!silent) toast('Saved: my-record.md'); return; }
+  var h=await dir.getFileHandle(name,{create:true});
+  var w=await h.createWritable(); await w.write(text); await w.close();
+  if(!silent) toast('Saved: '+name); }
+async function loadAll(){
+  singleFile=false; singleLead=''; loadNote='';
+  var hasSingle=await fileExists('my-record.md');
+  var hasSeven=false;
+  for(var i=0;i<RECORDS.length;i++){ if(await fileExists(RECORDS[i])){ hasSeven=true; break; } }
+  if(hasSingle && !hasSeven){
+    singleFile=true;
+    var h=await dir.getFileHandle('my-record.md');
+    var one=parseSingle(await (await h.getFile()).text());
+    files=one.files; singleLead=one.lead;
+  } else {
+    if(hasSingle && hasSeven) loadNote='This folder has both the seven files and my-record.md. Showing the seven files.';
+    for(var j=0;j<RECORDS.length;j++){ await ensure(RECORDS[j]); }
+  }
+  render(); }
+
+/* @anchor: render, simple honest views: entry-looking lines from each file */
+/* teaching empty states, each panel says what will appear here and how it arrives (P-47) */
+var EMPTIES={
+ 'open-questions.md':'No questions yet. When something in the chat is worth asking, it lands here with the reason.',
+ 'symptoms.md':"The log is empty, and that's fine. A first entry is one sentence in the chat: \"Log a headache since noon.\"",
+ 'timeline.md':'The timeline fills up from the chat: a visit, a treatment that was tried, a document. One line per event, newest first.',
+ 'medications.md':'No medications recorded yet. "I don\'t take anything" is worth a line too, and allergies matter most.',
+ 'inbox.md':'Empty. Everything is sorted. Whatever comes in next waits here until you sort it.'};
+function fill(panelId, chipId, name, max){ var ls=entryLines(files[name]), p=$(panelId); p.innerHTML='';
+  if(chipId) $(chipId).textContent=ls.length;
+  if(!ls.length){ var e=document.createElement('div'); e.className='empty';
+    e.textContent=EMPTIES[name]||"Nothing here yet, and that's fine."; p.appendChild(e); return; }
+  ls.slice(0,max||6).forEach(function(l){ var d=document.createElement('div'); d.className='item'; d.dir='auto'; d.textContent=stripMd(l); p.appendChild(d); }); }
+async function render(){
+  fill('p-q','c-q','open-questions.md',5);
+  fill('p-sy','c-sy','symptoms.md',5);
+  fill('p-tl','c-tl','timeline.md',5);
+  fill('p-meds',null,'medications.md',6);
+  fill('p-inbox','c-inbox','inbox.md',5);
+  /* four honest states: not recorded (nudge), check the file (nudge), none known (calm), listed (alert) */
+  var al=allergyState(files['medications.md']), b=$('allergyBanner'); b.classList.toggle('rec', al.state==='listed');
+  var safe=document.createElement('span'); safe.textContent=al.value;
+  $('allergyTx').innerHTML=
+    al.state==='listed'||al.state==='none-known' ? '<b>Allergies: '+safe.innerHTML+'</b>' :
+    al.state==='check' ? '<b>Allergies: check '+(singleFile?'my-record.md':'medications.md')+'.</b> The medications record mentions an allergy, but not on the "Allergies:" line. Ask the chat for an update block that fixes the line.' :
+    "<b>Allergies: not recorded.</b> This is the most important safety detail to write down. You can add it through the chat at any time.";
+  var rep=$('p-rep'); rep.innerHTML='';
+  try{ var rd=await dir.getDirectoryHandle('reports',{create:false}); var any=false;
+    for await (var e of rd.values()){ if(e.kind==='file'){ any=true; var d=document.createElement('div'); d.className='item'; d.textContent=e.name; rep.appendChild(d);} }
+    if(!any) rep.innerHTML='<div class="empty">No reports yet. When you save a prep sheet or a summary in the reports folder, it shows up here.</div>';
+  }catch(e){ rep.innerHTML='<div class="empty">No reports yet. When you save a prep sheet or a summary in the reports folder, it shows up here.</div>'; }
+}
+
+/* @anchor: sync-parse, the one friendly motion in */
+var pending=[];
+$('parseBtn').onclick=function(){
+  var got=parseSync($('syncIn').value), orphans=got.orphans; pending=got.items; $('pends').innerHTML='';
+  if(!pending.length && !orphans.length){ $('applyAllBtn').hidden=true; $('syncNote').textContent='No update lines found. A line looks like this: "Symptoms + · ...". You can ask the chat for the block again.'; return; }
+  $('syncNote').textContent= pending.length? 'Nothing is written yet. Each item waits for you to apply it.' : '';
+  $('applyAllBtn').hidden=!pending.length;
+  pending.forEach(function(p,i){ var d=document.createElement('div'); d.className='pend';
+    /* SECURITY: p.label/p.entry are AI-produced, user-pasted text, render as text, never
+       as markup (textContent, not innerHTML), so a crafted delta line cannot inject active
+       HTML into a page that holds read/write handles to the record folder. */
+    var sp=document.createElement('span'); sp.dir='auto'; sp.textContent=p.label+': '+p.entry; d.appendChild(sp);
+    d._pending=p;  /* bind the card to its own pending object so Apply-all never pairs by index */
+    var b=document.createElement('button');
+    b.className='btn sm'; b.textContent='Apply'; b.onclick=function(){ applyOne(p,d); }; d.appendChild(b); $('pends').appendChild(d); });
+  /* lossless, said aloud: delta-looking lines with an unrecognized target never vanish silently */
+  orphans.forEach(function(l){ var d=document.createElement('div'); d.className='pend err';
+    d.textContent='This line can\'t be read, so it won\'t be added: "'+l+'". Ask the chat for a corrected block.'; $('pends').appendChild(d); });
+};
+/* @anchor: sync-apply, insert after the updated-line; lossless on failure */
+/* the note under the pending list must stay true after partial applies: count the cards
+   still carrying a pending object (same filter as Apply-all) and speak to what remains */
+function notePending(){
+  var left=[].slice.call(document.querySelectorAll('#pends .pend')).filter(function(c){return c._pending;}).length;
+  $('syncNote').textContent= left? 'Only what you applied was written. These items are still waiting.' : '';
+  $('applyAllBtn').hidden=!left;
+}
+async function applyOne(p,card){
+  try{
+    var tx=files[p.file]||await ensure(p.file); var ls=tx.split('\n');
+    if(ls.indexOf(p.entry)>-1){ /* deduplicated (P-46): the same pasted block twice never doubles an entry */
+      card.remove(); notePending(); toast('Already in the records. Not added twice.'); return; }
+    /* the allergy field (P-48): one canonical, always-current line at the top of medications.md ,
+       an incoming Allergies line UPDATES it (never stacks a second field); a previously recorded
+       value is kept aloud on an Allergies (previous) line, so nothing is ever deleted */
+    var incoming=p.file==='medications.md'?allergyLine(p.entry):null;
+    if(incoming && !incoming.previous){
+      var ai=allergyIndex(ls);
+      if(ai>-1){
+        /* a value already in the field's history is a stale block riding again, never regress the field */
+        var old=allergyLine(ls[ai]);
+        if(old.value===incoming.value){ card.remove(); notePending(); toast('Already in the records. Not added twice.'); return; }
+        if(ls.some(function(l){var a=allergyLine(l); return a && a.value===incoming.value;})){
+          card.classList.add('err'); card._pending=null; notePending();
+          card.textContent='The allergy line was not changed. "'+incoming.value+'" is an earlier value, so this may be an old block. If it is right, edit the "Allergies:" line in the file yourself.'; return; }
+        ls[ai]='Allergies: '+incoming.value;
+        if(old.state!=='not-recorded') ls.splice(ai+1,0,'Allergies (previous): '+old.value);
+        var di=ls.findIndex(isUpdated);
+        if(di>-1) ls[di]='Last updated: '+today()+' · chat';
         await write(p.file, ls.join('\n'), true);
-        card.remove(); notePending(); toast('שדה האלרגיות עודכן'); render(); return;
+        card.remove(); notePending(); toast('Allergy line updated'); render(); return;
       }
     }
-    var idx=ls.findIndex(function(l){return /^עודכן לאחרונה/.test(l.trim())});
+    var idx=ls.findIndex(isUpdated);
     if(idx<0) idx=Math.min(2,ls.length-1);
-    else ls[idx]='עודכן לאחרונה: '+today()+' · מהשיחה';
+    else ls[idx]='Last updated: '+today()+' · chat';
     ls.splice(idx+1,0,'',p.entry);
     await write(p.file, ls.join('\n'), true);
-    card.remove(); notePending(); toast('הוחל אל '+p.label); render();
-  }catch(e){ card.classList.add('err'); card.firstChild.textContent='נכשל, נשאר ממתין: '+p.entry; }
+    card.remove(); notePending(); toast('Added to '+p.label); render();
+  }catch(e){ card.classList.add('err'); card.firstChild.textContent='That didn\'t save. Still waiting: '+p.entry; }
 }
 $('applyAllBtn').onclick=async function(){
   /* iterate the cards themselves, each carrying its own bound pending object (_pending), and
@@ -31,20 +158,22 @@ $('applyAllBtn').onclick=async function(){
 
 /* @anchor: context-out, the reverse motion */
 $('ctxBtn').onclick=function(){
-  var sit=(entryLines('profile.md')[0]||'').slice(0,80);
-  var blk='הקשר לשיחה · '+today()+'\n'+(sit?('מצב: '+sit+'\n'):'')+
-    'שאלות פתוחות: '+$('c-q').textContent+' · תסמינים ביומן: '+$('c-sy').textContent+' · ציר: '+$('c-tl').textContent+'\n'+
-    'לקרוא קודם: '+(singleFile?'my-record.md':'profile.md')+', ואז לפי העניין.';
-  navigator.clipboard.writeText(blk).then(function(){toast('הועתק, להדביק בפתיחת השיחה הבאה')},function(){prompt('העתקה ידנית:',blk)});
+  var about=entryLines(files['profile.md']).map(stripMd), named=about.find(function(l){return /^[-*\s]*situation\s*:/i.test(l)});
+  var sit=(named||about[0]||'').replace(/^[-*\s]*(?:situation\s*:\s*)?/i,'').slice(0,80);
+  var blk='Context for this chat · '+today()+'\n'+(sit?('Situation: '+sit+'\n'):'')+
+    'Open questions: '+$('c-q').textContent+' · Symptom log entries: '+$('c-sy').textContent+' · Timeline entries: '+$('c-tl').textContent+'\n'+
+    'Read first: '+(singleFile?'my-record.md':'profile.md, then the files that matter for this chat')+'.';
+  copyText(blk,'Copied. Paste it as the first message of your next chat.');
 };
 
 /* @anchor: export, P-44 one-click bundle; restore is a chat task */
 $('exportBtn').onclick=async function(){
-  var out={_note:'גיבוי Advolog · '+today()+' · כל קובצי הרשומות. שחזור: נותנים את הקובץ הזה לשיחה והיא בונה מחדש את הקבצים. דוחות ותמונות מגובים בהעתקת התיקייה עצמה.', files:{}};
+  var out={_note:'Advolog backup · '+today()+' · all the record files. To restore, give this file to the chat and it rebuilds the files. Reports and images are not in it. Copy the folder itself to keep those.', files:{}};
   for(var i=0;i<RECORDS.length;i++){ out.files[RECORDS[i]]=files[RECORDS[i]]||''; }
+  if(singleLead) out.other_lines_in_my_record=singleLead;
   var a=document.createElement('a');
   a.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(out,null,1));
-  a.download='advolog-backup-'+today().replace(/\./g,'-')+'.json'; a.click(); toast('הגיבוי ירד. לשמור אותו במקום נוסף.');
+  a.download='advolog-backup-'+today()+'.json'; a.click(); toast('Backup downloaded. Keep a copy in a second place.');
 };
 
 /* @anchor: scrub, the text scrub (architecture §3.8): highlights the RECORD SUBJECT's identifiers
@@ -52,128 +181,42 @@ $('exportBtn').onclick=async function(){
    caregiver mode the patient's name is flagged, not (only) the account holder's. Review-first:
    click a mark to un-flag it; the cleaned copy replaces active marks with bracketed placeholders.
    Retained by design: clinician names and institutions. Works unconnected too (names typed by hand). */
-var SCRUB_LABELS={id:'ת״ז',name:'שם',phone:'טלפון',email:'דוא״ל',addr:'כתובת',rec:'מספר תיק'};
+var SCRUB_LABELS={ssn:'Social Security number',mbi:'Medicare number',num:'ID number',dob:'date of birth',name:'name',phone:'phone',email:'email',addr:'address'};
 var scrubRanges=[], scrubText='';
-function validIsraeliID(s){ s=s.replace(/\D/g,''); if(s.length<5||s.length>9) return false;
-  s=('000000000'+s).slice(-9); var sum=0;
-  for(var i=0;i<9;i++){ var n=(+s[i])*((i%2)+1); if(n>9)n-=9; sum+=n; } return sum%10===0; }
-/* subject names: labeled lines in profile.md, about / whose-record-this-is / maintained-by */
-function subjectNames(){
-  var tx=files['profile.md']||'', out=[];
-  tx.split('\n').forEach(function(l){
-    var m=l.match(/^\s*[-*]?\s*(?:שם(?:\s*(?:מלא|תצוגה|להצגה))?|מי כאן|עבור מי(?:\s*הרשומה)?|הרשומה של|של מי הרשומה|מתוחזק(?:ת)?\s*בידי|about|name|maintained[- ]?by)\s*[:：]\s*(.+)$/i);
-    if(m){ m[1].split(/[,·]/).forEach(function(n){ n=n.trim().replace(/["«»]/g,'');
-      if(n && n!==', ' && !/לא תועד|טרם/.test(n)) out.push(n); }); }});
-  return out;
-}
 function scrubWho(){
-  var ns=subjectNames();
+  var ns=subjectNames(files['profile.md']);
   if(ns.length){ if(!$('scrubNames').value.trim()) $('scrubNames').value=ns.join(', ');
-    $('scrubWho').textContent='מהרשומות: המזהים המסומנים הם של '+ns.join(' ו־')+', מי שהרשומה עליו. אפשר לתקן את השמות למעלה.';
-  } else { $('scrubWho').textContent= dir? 'לא זוהה שם ברשומות, אפשר לכתוב את השמות לסימון בשדה למעלה.'
-    : 'בלי חיבור לתיקייה הכלי לא מכיר את השמות, כותבים אותם בשדה למעלה, והשאר מזוהה לבד.'; }
-}
-/* detection: ranges [start, end, type] over the raw text */
-function scrubDetect(tx){
-  var R=[];
-  function push(s,e,t){ R.push({s:s,e:e,t:t,on:true}); }
-  function scanRe(re,t,check){ var m; while((m=re.exec(tx))!==null){
-    if(!check||check(m[0])) push(m.index, m.index+m[0].length, t); if(m.index===re.lastIndex) re.lastIndex++; } }
-  /* record/file numbers first (labeled, wins over bare digit runs) */
-  scanRe(/(?:מס(?:פר|׳|')?\s*(?:תיק|מטופל(?:ת)?|אשפוז|דו"?ח|ביקור|הפניה)|תיק\s*(?:רפואי\s*)?(?:מס(?:פר|׳|')?)?)\s*[:：]?\s*[A-Za-z0-9][A-Za-z0-9א-ת\/–-]{2,}/g,'rec');
-  /* ID numbers before phones: a checksum-valid 9-digit run is a ת״ז even when it also looks like a solid landline */
-  scanRe(/\d{5,9}/g,'id',function(v){return validIsraeliID(v)});
-  /* phones: mobile + landline, optional +972, separators */
-  scanRe(/(?:\+972[-\s]?|0)(?:5\d|7[2-9]|[23489])[-\s]?\d{3}[-\s]?\d{4}\b/g,'phone');
-  /* emails */
-  scanRe(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,'email');
-  /* addresses: street-word + name + number (+optional apt/city) */
-  scanRe(/(?:רח(?:וב|׳|')|שד(?:רות|׳|')|דרך|סמטת|שכונת)\s+[֐-׿׳'" ]{2,30}?\s*\d+[א-ת]?(?:\s*(?:דירה|קומה|כניסה)\s*[\dא-ת]+)?(?:\s*,\s*[֐-׿ ]{2,25})?/g,'addr');
-  /* subject names: token scan with Hebrew-proclitic tolerance (ו/ל/ב/מ/ש/ה/כ) */
-  var toks=[]; ($('scrubNames').value||'').split(/[,·]/).forEach(function(n){
-    n.trim().split(/\s+/).forEach(function(w){ w=w.trim(); if(w.length>=2 && toks.indexOf(w)<0) toks.push(w); });});
-  var LET=/[֐-׿A-Za-z]/;
-  toks.forEach(function(w){ var i=0;
-    while((i=tx.indexOf(w,i))!==-1){
-      var s=i, e=i+w.length, ok=true;
-      if(e<tx.length && LET.test(tx[e])) ok=false;                       /* no letter after */
-      if(s>0 && LET.test(tx[s-1])){                                       /* letter before: allow one proclitic */
-        if('ולבמשהכ'.indexOf(tx[s-1])>-1 && (s-1===0 || !LET.test(tx[s-2]))) s=s-1; else ok=false; }
-      if(ok) push(s,e,'name'); i=e; }});
-  /* resolve overlaps: longer range wins, then earlier */
-  R.sort(function(a,b){ return a.s-b.s || (b.e-b.s)-(a.e-a.s); });
-  var out=[], lastEnd=-1;
-  R.forEach(function(r){ if(r.s>=lastEnd){ out.push(r); lastEnd=r.e; } });
-  return out;
+    $('scrubWho').textContent='Names found in your profile: '+ns.join(', ')+'. You can change them above.';
+  } else { $('scrubWho').textContent= dir? 'No name found in your profile. Type the names to mark in the field above.'
+    : "Without a connected folder, this tool doesn't know the names. Type them in the field above."; }
 }
 function esc(s){ return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function scrubRender(){
   var html='', pos=0, counts={};
   scrubRanges.forEach(function(r,i){
     html+=esc(scrubText.slice(pos,r.s));
-    html+='<mark class="mk'+(r.on?'':' off')+'" data-i="'+i+'" title="'+SCRUB_LABELS[r.t]+', לחיצה מבטלת/מחזירה" dir="auto">'+esc(scrubText.slice(r.s,r.e))+'</mark>';
+    html+='<mark class="mk'+(r.on?'':' off')+'" data-i="'+i+'" title="'+SCRUB_LABELS[r.t]+', click to turn off or on" dir="auto">'+esc(scrubText.slice(r.s,r.e))+'</mark>';
     pos=r.e; if(r.on) counts[r.t]=(counts[r.t]||0)+1; });
   html+=esc(scrubText.slice(pos));
   $('scrubOut').innerHTML=html; $('scrubOut').hidden=false;
   var leg=$('scrubLeg'); leg.innerHTML=''; leg.hidden=false;
   var total=0; Object.keys(SCRUB_LABELS).forEach(function(t){ if(counts[t]){ total+=counts[t];
     var s=document.createElement('span'); s.textContent=SCRUB_LABELS[t]+' · '+counts[t]; leg.appendChild(s); }});
-  if(!total){ var s=document.createElement('span'); s.textContent='לא נמצאו מזהים לסימון, עדיין שווה מבט אנושי אחד.'; leg.appendChild(s); }
+  if(!total){ var s=document.createElement('span'); s.textContent='No identifiers found. It can miss some, so read the text yourself.'; leg.appendChild(s); }
   $('scrubOut').querySelectorAll('mark').forEach(function(mk){ mk.onclick=function(){
     var r=scrubRanges[+mk.dataset.i]; r.on=!r.on; scrubRender(); };});
   $('scrubCopyBtn').hidden=false; $('scrubNote').hidden=false;
 }
 $('scrubBtn').onclick=function(){
-  scrubText=$('scrubIn').value; if(!scrubText.trim()){ toast('אין טקסט לבדיקה'); return; }
-  scrubRanges=scrubDetect(scrubText); scrubRender();
+  scrubText=$('scrubIn').value; if(!scrubText.trim()){ toast('Paste some text first.'); return; }
+  scrubRanges=scrubDetect(scrubText,$('scrubNames').value); scrubRender();
 };
 $('scrubCopyBtn').onclick=function(){
   var out='', pos=0;
   scrubRanges.forEach(function(r){ out+=scrubText.slice(pos,r.s);
     out+= r.on? '['+SCRUB_LABELS[r.t]+']' : scrubText.slice(r.s,r.e); pos=r.e; });
   out+=scrubText.slice(pos);
-  navigator.clipboard.writeText(out).then(function(){toast('העותק הנקי הועתק, המקור לא השתנה')},
-    function(){prompt('העתקה ידנית:',out)});
-};
-
-/* @anchor: censor, client-side visual redaction + rename; independent of folder access */
-var cv=$('cv'), cx=cv.getContext('2d'), img=null, rects=[], drag=null, base=null;
-$('cfile').onchange=function(){ var f=this.files[0]; if(!f) return;
-  var u=URL.createObjectURL(f); img=new Image();
-  img.onload=function(){ /* full resolution preserved in the canvas (and the exported PNG);
-    the on-screen size is constrained by CSS (#cv{max-width:100%}) and pos() maps clicks back
-    through the display ratio, so redactions stay pixel-accurate on documents of any size. */
-    cv.width=img.width; cv.height=img.height;
-    cx.drawImage(img,0,0,cv.width,cv.height); base=cx.getImageData(0,0,cv.width,cv.height);
-    rects=[]; $('carea').hidden=false;
-    $('rename').value='מסמך-מצונזר-'+today().replace(/\./g,'-')+'.png';
-    URL.revokeObjectURL(u); };
-  img.src=u; };
-function pos(ev){ var r=cv.getBoundingClientRect(), p=ev.touches?ev.touches[0]:ev;
-  return {x:(p.clientX-r.left)*cv.width/r.width, y:(p.clientY-r.top)*cv.height/r.height}; }
-function redraw(){ if(!base) return; cx.putImageData(base,0,0); cx.fillStyle='#000';
-  rects.forEach(function(r){ cx.fillRect(r.x,r.y,r.w,r.h); });
-  if(drag){ cx.fillStyle='rgba(0,0,0,.55)'; cx.fillRect(drag.x,drag.y,drag.w,drag.h); } }
-function down(ev){ if(!base) return; ev.preventDefault(); var p=pos(ev); drag={x:p.x,y:p.y,w:0,h:0}; }
-function move(ev){ if(!drag) return; ev.preventDefault(); var p=pos(ev);
-  drag.w=p.x-drag.x; drag.h=p.y-drag.y; redraw(); }
-function up(){ if(!drag) return;
-  var r={x:Math.min(drag.x,drag.x+drag.w), y:Math.min(drag.y,drag.y+drag.h), w:Math.abs(drag.w), h:Math.abs(drag.h)};
-  if(r.w>4 && r.h>4) rects.push(r); drag=null; redraw(); }
-cv.addEventListener('mousedown',down); cv.addEventListener('mousemove',move); window.addEventListener('mouseup',up);
-cv.addEventListener('touchstart',down,{passive:false}); cv.addEventListener('touchmove',move,{passive:false}); cv.addEventListener('touchend',up);
-$('undoBtn').onclick=function(){ rects.pop(); redraw(); };
-$('dlBtn').onclick=function(){ if(!base) return;
-  redraw(); /* burn: current canvas already has solid rects */
-  var name=($('rename').value||'censored.png').replace(/[\\/:*?"<>|]/g,'-');
-  if(!/\.png$/i.test(name)) name+='.png';
-  var a=document.createElement('a'); a.href=cv.toDataURL('image/png'); a.download=name; a.click();
-  toast('העותק הנקי ירד. את המקור לא נגענו, ואותו לא מעלים.');
-};
-</script>
-</body>
-</html>
-===== END package/dashboard.html (4/4) =====
+===== END package/dashboard.html (4/5) =====
 
 ===== END PART 17 =====
 Next part: advolog-part-18.md
