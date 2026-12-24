@@ -23,7 +23,7 @@
 **For later stages**
 - Stage 9: `og-advolog-en.png` does not exist yet and every finished page names it. The sample picture on Home is still the old one, with British dates.
 - Stage 13: How it's built says "The date is beside each one" about US facts. Phone numbers in the footer have no date beside them; About has the overall date. Read that line again.
-- About has five marked slots. `--release` fails until they are filled or cut.
+- About has no marked slots left. All five are filled or cut.
 
 **Looked at** all twelve pages at 390 px and 1280 px: no sideways scroll, no script errors. The menu opens and closes with the keyboard at 340 px. `flow_states.py`: all seven states pass.
 

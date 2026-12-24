@@ -257,7 +257,6 @@ html[dir="ltr"] .opening {background:radial-gradient(ellipse 85% 160% at 75% 2%,
 .sheet .answer {border-bottom:1px solid #b99d83; padding-bottom:20px}
 .talk {margin:20px 0; padding:0 0 0 20px; border-inline-start:3px solid #bc6741}
 .talk .who {display:block; font-weight:700; color:var(--rust)}
-.slot {border:2px dashed #bc6741; padding:12px 16px}
 @media(max-width:780px) {
   .jump.two,.why .jump.four {grid-template-columns:repeat(2,minmax(0,1fr))}
   .why .jump.four a:last-child,.settings .jump.two a:last-child {grid-column:auto; flex-direction:column; align-items:flex-start}
