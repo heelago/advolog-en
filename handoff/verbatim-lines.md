@@ -1,6 +1,6 @@
 # The lines that become verbatim
 
-Status: proposed. Waiting for approval. After approval these change only on purpose, and `check.py` holds the ones marked (check).
+Status: approved as a set on 2026-12-24. These change only on purpose, and `check.py` holds the ones marked (check).
 
 "Core" beside a line means it also sits in `package/core.md`, which has 33 characters of room. A longer wording there has to fit.
 

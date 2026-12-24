@@ -8,8 +8,8 @@
 - `check.py`: fixed strings are held in the templates, `records.md` and the core. New `check_walls_upstream`. Ten files left `HEBREW_PENDING`. The special case for a page that embeds a Hebrew core is gone.
 - All fixed lines are on one page: `handoff/verbatim-lines.md`.
 
-**Not done**
-- The lines are proposed, not approved. A changed line has to change in every file that holds it, and in `check.py`. In the core there are 33 characters of room.
+**Status and limits**
+- The lines were approved as a set on 2026-12-24, after this stage was merged. A changed line has to change in every file that holds it, and in `check.py`. In the core there are 33 characters of room.
 - No conversation was run.
 
 **Small things decided here**
