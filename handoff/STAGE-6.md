@@ -19,13 +19,14 @@
 **For later stages**
 - If a record heading or target changes, change it in `FILE_TO_SECTION`, `ABOUT` or `NAMES` in the dashboard. `dash_check.mjs` fails until it matches `records.md` and `report-templates.md`.
 - Stage 7: take the Guides page's dashboard section from the new guide. Tab names are now "Redact an image" and "Clean up text". `docs/censor.html` still writes day-month-year in its file name.
-- The package now builds into 24 parts.
+- The package now builds into 25 parts, counting stage 3.
 - `node tools/dash_check.mjs` is separate from `check.py`, which needs only Python.
 
 **Check output, last lines**
 
 ```
 dash_check.mjs: ok, 13 checks
-pending: 23 generated file(s) copy Hebrew from the files above
+pending: 13 generated file(s) copy Hebrew from the files above
+pending: 11 file(s) still give Israeli urgent numbers
 check.py: ok
 ```

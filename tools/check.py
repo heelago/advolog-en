@@ -20,7 +20,7 @@ required lines. The Start-button launcher must fit a ?q= link. Switch regions
 must match what the build writes. Recordings need both files and a date.
 Agent setup text must keep the new-folder extraction rule.
 
---release also needs an empty pending list, no unfilled slot or variable mark
+--release also needs empty pending lists, no unfilled slot or variable mark
 in docs/ or package/, a confirmed address and no handoff/ folder.
 """
 
@@ -40,6 +40,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 import build  # noqa: E402
+import country_us  # noqa: E402
 import edition  # noqa: E402
 import set_address  # noqa: E402
 import setup_flow  # noqa: E402
@@ -56,7 +57,6 @@ HEBREW_RE = re.compile("[\u0590-\u05ff]")
 # Files that still hold Hebrew until their own stage rewrites them. The stage
 # removes its files from this list. A name that ends with / covers a folder.
 HEBREW_PENDING = [
-    "package/references/israel-system.md",
     "package/skills/bridge/SKILL.md",
     "package/skills/paperwork/SKILL.md",
     "package/skills/research/SKILL.md",
@@ -70,6 +70,23 @@ HEBREW_PENDING = [
 # The one place Hebrew stays: the headings the dashboard still reads in an older
 # record. The block counts as exempt only while it equals the dashboard's own.
 ALIASES_RE = re.compile(r"/\* HEBREW-ALIASES-START \*/.*?/\* HEBREW-ALIASES-END \*/", re.DOTALL)
+
+# Files that still give Israeli urgent numbers, or give the US ones outside the
+# shared regions, until their own stage rewrites them. The stage removes its
+# files from this list.
+COUNTRY_PENDING = [
+    "docs/agents.html",
+    "docs/doctors.html",
+    "docs/gallery.html",
+    "docs/index.html",
+    "docs/privacy.html",
+    "docs/start.html",
+    "docs/why.html",
+    "package/starter/starter-prompt.md",
+    "marketing/copy.md",
+    "CONTRIBUTING.md",
+    "README.md",
+]
 
 # Whole files that stay byte for byte as they are in the Hebrew edition, at the
 # tag in tools/edition.py. SHA-256 of each.
@@ -303,7 +320,7 @@ SLOT_MARKS = ("[HEELA:", "[BUILDER:", "{SITE_HOST}", "{VERSION}", "{REPO_URL}", 
 
 def check_release(errors: list[str]) -> None:
     """Only with --release."""
-    for rel in HEBREW_PENDING:
+    for rel in HEBREW_PENDING + COUNTRY_PENDING:
         errors.append(f"release: still on the pending list: {rel}")
     for path in set_address.address_files():
         rel = path.relative_to(ROOT).as_posix()
@@ -317,6 +334,65 @@ def check_release(errors: list[str]) -> None:
         errors.append("release: ADDRESS_CONFIRMED in tools/edition.py is not True")
     if (ROOT / "handoff").exists():
         errors.append("release: handoff/ is still in the repository")
+
+
+FOREIGN_URGENT_RE = re.compile(r"(?<![\w.])(?:101|1201)(?![\w.]*\d)|\bERAN\b|\bSahar\b", re.IGNORECASE)
+SVG_PATH_RE = re.compile(r'\sd="[^"]*"')
+COUNTRY_REGION_RE = re.compile(
+    r"<!-- (facts:(?:us-[a-z-]+|outside-us)|embed:[a-z-]+) -->.*?<!-- /\1 -->", re.DOTALL
+)
+
+
+def check_country(errors: list[str]) -> None:
+    """US numbers match everywhere, and on a page they come only from the shared regions."""
+    numbers = (country_us.EMERGENCY, country_us.LIFELINE)
+    generated = set(build.planned_outputs())
+    reference = "package/references/us-system.md"
+
+    for rel in ("package/core.md", "package/starter/starter-prompt.md", reference, "tools/country_us.py"):
+        if rel in COUNTRY_PENDING:
+            continue
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        for number in numbers:
+            if not re.search(rf"(?<!\d){number}(?!\d)", text):
+                errors.append(f"{rel} does not give {number}")
+
+    guide = (ROOT / reference).read_text(encoding="utf-8")
+    poison = set(re.findall(r"1-800-222-\d{4}", guide))
+    if poison != {country_us.POISON_HELP}:
+        errors.append(f"{reference} and tools/country_us.py give different Poison Help numbers")
+    if not re.search(r"Next full check due:(?:\*\*)? \d{4}-\d{2}-\d{2}", guide):
+        errors.append(f"{reference} has no 'Next full check due:' line with a date")
+    sections = re.split(r"^## ", guide, flags=re.MULTILINE)[1:]
+    if not sections:
+        errors.append(f"{reference} has no sections")
+    for section in sections:
+        title = section.split("\n", 1)[0]
+        if not re.search(r"read \d{4}-\d{2}-\d{2}", section):
+            errors.append(f"{reference}, section {title!r}, has no read date")
+        if "For the tool:" not in section:
+            errors.append(f"{reference}, section {title!r}, has no 'For the tool:' line")
+
+    pending = 0
+    for path in set_address.address_files():
+        rel = path.relative_to(ROOT).as_posix()
+        # tools/ names the numbers it looks for, and handoff/ is working notes.
+        # An svg is all coordinates.
+        if rel in generated or path.suffix == ".svg" or rel.startswith(("tools/", "handoff/")):
+            continue
+        text = SVG_PATH_RE.sub("", path.read_text(encoding="utf-8"))
+        found = sorted({m.group(0) for m in FOREIGN_URGENT_RE.finditer(text)})
+        if re.fullmatch(r"docs/[^/]+\.html", rel):
+            outside = COUNTRY_REGION_RE.sub("", text)
+            found += [n for n in numbers if re.search(rf"(?<![\w.]){n}(?![\w.]*\d)", outside)]
+        if not found:
+            continue
+        if rel in COUNTRY_PENDING:
+            pending += 1
+        else:
+            errors.append(f"{rel} gives an urgent number it should not: {', '.join(found)}")
+    if pending:
+        print(f"pending: {pending} file(s) still give Israeli urgent numbers")
 
 
 def check_fixed_strings(errors: list[str]) -> None:
@@ -419,17 +495,19 @@ def check_version_file(errors: list[str]) -> None:
 
 def remind_review_dates() -> None:
     """A reminder, never a failure: the dates are for the maintainers."""
-    rows = {
-        "package/setup/platform-facts.md": r"Next full check due:\*\* (\d{1,2})\.(\d{1,2})\.(\d{4})",
-    }
-    for rel, pattern in rows.items():
+    rows = (
+        "package/setup/platform-facts.md",
+        "package/references/us-system.md",
+    )
+    pattern = r"Next full check due:(?:\*\*)? (\d{4}-\d{2}-\d{2})"
+    for rel in rows:
         found = re.search(pattern, (ROOT / rel).read_text(encoding="utf-8"))
         if not found:
             print(f"reminder: {rel} has no next review date")
             continue
-        day, month, year = map(int, found.groups())
-        if datetime.date.today() > datetime.date(year, month, day):
-            print(f"reminder: {rel} was due for review by {day}.{month}.{year}")
+        due = datetime.date.fromisoformat(found.group(1))
+        if datetime.date.today() > due:
+            print(f"reminder: {rel} was due for review by {due.isoformat()}")
 
 
 def check_model_names(errors: list[str]) -> None:
@@ -917,6 +995,7 @@ def main(argv: list[str]) -> int:
     check_upstream_identical(errors)
     check_fixed_strings(errors)
     check_walls_upstream(errors)
+    check_country(errors)
     check_explanations(errors)
     check_new_medicine(errors)
     check_version_file(errors)

@@ -1,4 +1,4 @@
-Part 8 of 24. Open this part when asking for a public source, about a new medicine, or to check a combination of medicines.
+Part 8 of 25. Open this part when asking for a public source, about a new medicine, or to check a combination of medicines.
 Files in this part: package/skills/research/SKILL.md
 
 ===== FILE package/skills/research/SKILL.md =====
@@ -44,7 +44,7 @@ The offer, once, after what they said is logged, as the one offer of that messag
 
 A yes to an offer that named patient reports turns that toggle on. Say so in half a line, and that they can turn it off. After the yes, ask at most one thing, and only if it is missing: the name on the package or the prescription, or the name they were told if it was only proposed. Then run steps 1 to 6 for this medicine, without the consult offer:
 
-- What it is for, common side effects, and what the source says needs watching. Start with the consumer leaflet or the entry in the Ministry of Health's medicines registry (`references/israel-system.md`), then the medicine agency of another country, named as such.
+- What it is for, common side effects, and what the source says needs watching. Start with the consumer leaflet or the entry in the Ministry of Health's medicines registry (`references/us-system.md`), then the medicine agency of another country, named as such.
 - The combination check below, against every medicine and supplement in the record.
 - If they logged a symptom since starting it: what the leaflet says about that symptom. Then, only with the toggle on, whether other patients report something similar, isolated or recurring. Say that the timing alone does not show the medicine caused it.
 - A database of adverse-event reports counts reports. It does not show cause or how common something is. Say so beside the number.

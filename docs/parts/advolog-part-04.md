@@ -1,4 +1,4 @@
-Part 4 of 24. Open this part when writing down what is happening, or when coming back after a gap. This part continues part 3. Read the two parts as one file.
+Part 4 of 25. Open this part when writing down what is happening, or when coming back after a gap. This part continues part 3. Read the two parts as one file.
 Files in this part: package/skills/continuity/SKILL.md
 
 ===== FILE package/skills/continuity/SKILL.md =====

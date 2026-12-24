@@ -29,7 +29,7 @@
 
 ## מה הכי שווה לתרום
 
-- **עדכוני המערכת הישראלית** — `package/references/israel-system.md` הוא הקובץ שהכי צפוי להתיישן, ויש לו מחזור בדיקה מוצהר. עדכון = טענה + מקור רשמי (קופות, משרד הבריאות, כל־זכות, נוסח חוק) + תאריך. בלי מקור רשמי — לא נכנס.
+- **עדכוני המערכת הישראלית** — `package/references/us-system.md` הוא הקובץ שהכי צפוי להתיישן, ויש לו מחזור בדיקה מוצהר. עדכון = טענה + מקור רשמי (קופות, משרד הבריאות, כל־זכות, נוסח חוק) + תאריך. בלי מקור רשמי — לא נכנס.
 - **מתכוני האוטומציה** במדריכים — השכבה הכי תלוית־פלטפורמה; כל מתכון חייב תאום ידני (פרומפט להדבקה) לצידו.
 - תיקוני נגישות, RTL וניסוח באתר ובמדריכים.
 - דיווחי באגים מפורטים (ראו תבניות ב־`.github/ISSUE_TEMPLATE/`).
@@ -75,7 +75,7 @@ A PR that weakens any of these will be declined, even if it improves everything 
 
 ## What is most worth contributing
 
-- **Israeli-system updates** — `package/references/israel-system.md` is the file most likely to age, and it has a declared review cadence. An update = claim + official source (kupot, Ministry of Health, Kol Zchut, statute text) + date. No official source — no entry.
+- **Israeli-system updates** — `package/references/us-system.md` is the file most likely to age, and it has a declared review cadence. An update = claim + official source (kupot, Ministry of Health, Kol Zchut, statute text) + date. No official source — no entry.
 - **Automation recipes** in the guides — the most platform-dependent layer; every recipe must ship with its manual twin (a paste-able prompt) beside it.
 - Accessibility, RTL, and wording fixes on the site and guides.
 - Detailed bug reports (see `.github/ISSUE_TEMPLATE/`).

@@ -1,120 +1,93 @@
-Part 20 of 24. Open this part when setting up a project or checking a screen. This part continues part 19. Read from part 18 through this part as one file.
-Files in this part: package/setup/dashboard-guide.md, package/setup/support-matrix.md
+Part 20 of 25. Open this part when setting up a project or checking a screen. This part continues part 19. Read from part 19 through this part as one file.
+Files in this part: package/setup/setup-grok.md, package/setup/agents.md
 
-===== FILE package/setup/dashboard-guide.md =====
-<!-- The dashboard's section of the setup guides, and the standalone explanation inside the package.
-     The Guides page on the site carries the same content. -->
+===== FILE package/setup/setup-grok.md =====
+# Open the Advolog folder with Grok Bot
 
-# The dashboard, the full guide
+What you share is your choice. Telling Grok Bot about your meds and symptoms is no less safe than telling ChatGPT or Claude, and Dot walks you through the privacy options so you can decide knowingly. [Privacy and approvals](https://docs.grok.com/grok-bot/approvals-security-and-privacy)
 
-The dashboard is one file, `dashboard.html`, that sits in your records folder. It isn't a website, an app to install or a service. You open it in a browser, it shows what's in your records, and it adds updates from the chat only after you approve them. It all happens on your computer. The file has no network access, no account and no server.
+**Where is the record?** In a folder setup the file is `package/my-record.md`, beside `core.md`. Keep the main copy in a folder on your own computer. If the folder is on Grok Bot’s cloud computer, the record lives there too, and every Bot you own can access it. Ask the Bot to name the computer and folder holding the file. For a cloud folder, ask for a downloadable copy. Downloading leaves the cloud copy in place. [Computer and apps](https://docs.grok.com/grok-bot/computer-and-apps)
 
-**The dashboard is made for a computer.** It needs a browser that can open a folder, such as Chrome or Edge on a computer. On a phone, work in the chat with one record file, `my-record.md`.
+## Open the folder and choose permissions
 
-**Status of this edition:** its parsing and text cleanup are checked with `tools/dash_check.mjs` on an invented record. Opened on a computer: not yet. Opened on a phone: no.
+If your screen looks different, the screen wins.
 
-**You don't need the dashboard.** Everything also works in the chat alone. If this feels like too much, keep talking to your assistant, and it will help you save one file at a time.
+1. If you need the package, use the [v1.0.0 setup instructions](https://github.com/heelago/advolog-en/blob/v1.0.0/package/web/setup-from-repo.md). One yes downloads the public package only. The Bot downloads and extracts into a new folder used only for this, for example `/workspace/advolog-package/`. Before the download it checks that the folder does not exist or is empty. If it has files, it never reuses it: it picks a new unique name. It never extracts into an existing project folder, a shared working folder such as `/workspace/advolog/`, or the current folder. Ask the Bot to write the exact absolute path on its own line, in plain text. After extraction, reopen the `package/` folder inside that path. Ask the Bot to read `AGENTS.md` and `core.md` before starting. If it cannot read them, stop here and do not go on with the folder setup.
+2. Opening a folder requires no template import. If you later choose to add a third-party template, read the terms shown first. Adding it accepts those terms. [Templates and terms](https://docs.grok.com/grok-bot/bots)
+3. On desktop, open Settings → General → Bot and keep Auto Review on. It checks each action before it runs. Under Custom rules add one rule for reading your record and another for sharing a file outside the chat. For each rule the fields are When Grok Bot wants to: and then It should:. The choice is Allow automatically or Ask first, then Add Rule. Choose Ask first. Check the file and destination on any approval card. You handle all sending yourself. [Approval rules](https://docs.grok.com/grok-bot/approvals-security-and-privacy)
+4. Connect apps opens from the sidebar. On mobile: the avatar, then Connect apps. It is not a Settings row. An installed app may still ask you to sign in. You can skip it. The record needs no mailbox or Drive connection. On a computer: Settings → Computer → Your computer, then Execution on this computer. The choices are Ask every time, Always allow, and Never allow. Ask every time is the default and the recommendation. Before a desktop is listed, the label may read Execution on local computer. Read 3.12.2026. [Computer and apps](https://docs.grok.com/grok-bot/computer-and-apps)
+5. No scheduled routines are packed. After setup, choose a check from `prompts/` and paste it whenever you want. If you later decide to schedule one, click the bot's name at the top of the chat to open its details. Routines are on the Details tab, in Instruction and When to run. Read 3.12.2026. [Routines](https://docs.grok.com/grok-bot/skills-routines-and-automations)
+===== END package/setup/setup-grok.md =====
 
-## How it's built
+===== FILE package/setup/agents.md =====
+# A personal agent, how to choose a setup
 
-Your records are plain text files in one folder: medications, timeline, symptom log, open questions and more. Any text editor opens them. The chat is where you say what happened, ask questions and prepare reports. The dashboard shows what's written and adds what the chat proposed.
+One framework. Look at what is actually here, and guide the person to the best setup they can use. There is only one yes, and it downloads the public package. Nothing is sent. The record is files, named `my-record.md`, not memory and not chat history.
 
-**When you use the dashboard, the chat proposes and you apply.** The chat doesn't touch the files. If you work with an assistant that can open a folder, there's another way: it writes the files itself, still only with your consent, and says so at every save. The dashboard is for people who want to approve each addition with a click.
+Advolog builds on what each AI can already do and gives it the role and framework of a personal medical advocate. Claude, ChatGPT, Codex, Dot, and Grok Bot are supported paths.
 
-## Connecting for the first time
+The order: if one folder can be opened and downloaded into, that is the first path. The assistant downloads the package, unpacks it and does the rest itself, and tells the person only what is left for them to do. The short starter text, `starter/`, is for a plain chat with no folder. If a Claude Project is on the screen, that is the primary surface, with the coordinator off. If the chat is ChatGPT, a private project with project-only memory. If you are already Dot or Grok Bot, stay there under the rules below. Without any of those, a plain chat with the short instructions and one file. Claude Duet is available in Israel on the Pro, Max, Ultra, and Team plans. Checked 11.12.2026: https://support.claude.com/en/articles/17631495-get-started-with-claude-duet. It has not been tested with Advolog yet, so it is not a supported path. If the screen differs, the screen wins. The exact privacy steps are on the site privacy page, checked 26.11.2026.
 
-1. **Make sure the file is in your records folder.** If you downloaded the package as a zip, extract it first: on Windows, right-click it and choose "Extract All". On a Mac, double-click it. The dashboard won't work from inside the zip.
-2. **Open the file in a browser that supports folder access**, such as Chrome or Edge. A double-click is usually enough. If another program opens, right-click the file, choose "Open with", and pick the browser.
-3. **Click "Choose the folder"** and pick the folder the file sits in. The browser asks you to approve access. That's the only permission the dashboard needs. Dragging the folder into the window works too.
-4. **You're connected.** The seven record files are created if they don't exist, and read if they do. If the folder has only `my-record.md`, the dashboard reads that and doesn't create the seven files. If both are there, it shows the seven files, says so, and doesn't merge them.
+## Where the package is extracted
 
-If your browser doesn't offer folder access, the dashboard says so. Keep working in the chat, or open the dashboard in a computer browser that supports it. "Redact an image" and "Clean up text" work without a folder.
+For every agent with a folder, including Grok Bot, Claude Code, and Codex. After the one yes:
 
-**A record that began in the Hebrew edition** opens too. If it's a single `my-record.md`, the first save changes the headings of its seven parts to English. Your own text stays as you wrote it.
+1. Download and extract into a new folder used only for this. For example:
+   `/workspace/advolog-package/`
+   or another unique name, with the version that was downloaded.
+2. Before the download, check that the folder does not exist or is empty. If it has files, never reuse it: pick a new unique name. A name already taken is never used again.
+3. Never extract into an existing project folder, a shared working folder, or the current folder.
+4. Say the exact absolute path actually used, on its own line, in plain text, so right-to-left text does not garble it. If it is not a local folder, give a downloadable copy.
+5. Check quietly that the instructions and the needed parts were read, and say so in one line. The details only if asked, or if something is missing.
 
-## Day to day
+## A Claude Project
 
-**From the chat to your files.** At the end of a chat, ask: "Give me an update block." You get one block of text with everything new. Copy it, paste it into "Paste from the chat", and click "Check the block". Each item shows what it is and where it goes. Apply items one by one, or click "Apply all". Nothing is written until you do.
+One main chat. Project files hold `web/instructions.md`, `web/advolog-modules.md`, and `my-record.md` if it already exists.
 
-The block looks like this:
+When creating the project, checked 3.12.2026: `Project coordinator` is off by default. Leave it off. The screen can show a card, Let Claude coordinate this project. Leave that card unclicked. On opens a Claude Code style project. Off gives a normal project. A side thread starts on its own only if the switch is left on.
 
-```
-◇ Update from the chat · 2026-12-03
-Symptoms + · 2026-12-03 · headache · moderate · in the afternoon
-Timeline + · 2026-12-03 · encounter · visit with the primary care doctor
-Questions + · Q-05 · Is another blood test worth doing? · the weakness continues
-```
+Instructions, checked 3.12.2026: on the project page, the right panel Instructions, then Add, which opens Set project instructions, then Save instructions. The row then shows Edit. If the screen still shows Add, then Edit, then the Project instructions field, that is the 26.11.2026 path. If the screen still shows the 23.11.2026 path, that is the older fallback: the gear, Project settings, the Memory tab, the same field. Files: the Context Add menu. Checked 3.12.2026: Upload from device (Files or Folder), Add text content, GitHub, and Drive. To delete a project: the chevron next to the project name in the header, then Delete.
 
-Every line starts with a target: Symptoms, Timeline, Medications, Questions, Inbox, Profile or Findings. Then comes `+ ·`, then the line as it will be saved. A line the dashboard can't read is shown in red and isn't added. If it finds no update lines, ask the chat: "Give me the block again, in the dashboard's format."
+Memory: each project has its own. `Use account memory` may be on. For a medical record, consider turning it off, so details do not come in from other chats. Health topics are not saved to memory by default, unless Include sensitive topics in memory is on. Leave that off. A memory file the assistant writes, such as `MEMORY.md`, may say only that setup is done and the record lives in `my-record.md`.
 
-If an item fails to apply, for example because the folder moved, it stays in the list. Try again, or ask for a new block.
+Monthly recap, Reflect: when memory is on, Claude summarizes chat topics. Stored reflections stay until they are deleted with Delete stored reflections on the Reflect page. Incognito chats, and chats that use a health integration, are left out of the recap. Read 26.11.2026: https://support.claude.com/en/articles/15672559-see-your-monthly-recap
 
-**From your files to the next chat.** Click "Copy the context block" and paste it as the first message of a new chat. It says how many questions are open, how much is in the log and the timeline, and what to read first. It doesn't carry the record itself. The chat needs the record files too: in a project they're already there, with folder access your assistant reads them, and in a regular web chat you attach them.
+Scheduled checkups: the texts in `prompts/` (sweep, freshness, capabilities, weekly log). Where the screen offers a scheduled task, that text is the task. Do not connect email or a drive for the record.
 
-## The panels
+Privacy: Settings, Privacy, turn off Help Improve our AI models. The name on the screen may differ slightly. Checked 26.11.2026.
 
-Most panels have a "?" button with a short explanation.
+## A ChatGPT project
 
-- **Allergies** sit in the strip at the top. If the strip asks you to check the file, the medications record mentions an allergy somewhere other than its `Allergies:` line. Ask the chat for an update block that fixes that line.
-- **Paste from the chat** checks the update block and applies it.
-- **Context for the next chat** copies the opening block.
-- **Message for the chat** helps you write a message to copy and paste. The dashboard can't send it.
-- **Inbox** holds what isn't sorted yet. Sorting happens in the chat, when you have the time.
-- **Regular checks** gives you requests to copy into the chat. The results go to your inbox.
-- **Open questions** is what's waiting for your care team, each with its reason.
-- **Medications** lists what's taken now and what was stopped. Nothing is deleted.
-- **Symptom log** has one line a day. Missing days are normal.
-- **Timeline** shows visits, treatments that were tried, and documents, newest first.
-- **Reports** lists what's in the `reports` folder. You save a new report there yourself: the chat prepares the file, and you put it in the folder.
+A private project, checked 3.12.2026: the + next to Projects in the sidebar (it may also show Add new project), which opens Create project. The fields are Project name and Default memory. Instructions: Project actions, next to Share, then Project settings. The dialog has Project name, Instructions, Memory with a Default button, and Space access. Edit Instructions, then Save. Open the raw address of `web/instructions.md` in the browser, select all, copy, and paste. The chat does not retype or summarize it. The text starts with # Advolog constitution. Files: the Sources tab beside Chats, Add sources, the Upload tile. The drag zone may not work. If GitHub cannot be reached, or the zip cannot be read, upload `web/instructions.md` and `web/advolog-modules.md`. `web/instructions.md` is the same text as `core.md`. Attach `my-record.md`. A new chat: the composer says New chat in, then the project name. Project actions is on the project's row in the sidebar. The project page has Share and a ... button. The Project actions menu shows Project settings and Pin project. Delete: the Delete project button inside Project settings, then Delete permanently. Files saved in Space are not deleted. A draft about you does not need the file. Leave blanks for missing details. A draft about someone else waits for the file and readable consent.
 
-## Before you share something
+Project-only memory, checked 26.11.2026: Project actions, next to Share, Project settings, under Memory, Project-only memory. It may take a few hours. ChatGPT Work is not available inside that project (checked 14.8.2026).
 
-**Redact an image** is for photos of documents, before you upload them to a chat. Load the photo, black out what shouldn't be shared, such as a name, a member ID or a barcode, give the file a new name, and download a clean copy. The black is part of the copy's pixels and can't be removed. The original doesn't change. Upload the copy, not the original. It doesn't open PDFs, so take a screenshot of the page instead.
+OpenAI writes, on the Health in ChatGPT page read on 26.11.2026: for someone else's information, use a separate account or a separate project with project-only memory and uploaded files. For health chats, a separate project with that same memory. That matches this setup, and the path for keeping a record for someone close, only with consent. https://help.openai.com/en/articles/20001036-health-in-chatgpt
 
-**Clean up text** is for text you're about to share, such as a summary or a question for a forum. It marks the identifiers it recognizes, for you to review: Social Security and Medicare numbers, member, group, account, claim and record numbers, date of birth, name, street address, phone and email. If you keep the record for someone else, add their name to the names to mark. Click a mark to turn it off. "Copy the clean version" replaces every active mark with brackets, such as [name]. Names of doctors and clinics stay, on purpose, though a clinic's phone number or address gets marked.
+Health itself is available in the United States, not in Israel. When memory is on, conversations that use Health can create memories for later chats. Do not put health details into memory.
 
-It works by shape and by label, so it can miss an identifier, and it can mark something that isn't one. Read the text yourself before you share it.
+Privacy: Settings, Data controls, turn off Improve the model for everyone. On a personal account it is on by default. Checked 26.11.2026.
 
-## Backup and restore
+Scheduled checkups: where the screen offers a Task, the text is one of the files in `prompts/`.
 
-"Back up, download everything" saves one dated file with all your text records. Keep it in a second place, such as a USB drive. To restore, give the file to the chat, and it rebuilds the record files one at a time. Images and reports aren't in the backup. Copy the whole folder to keep those.
+## Dot
 
-## Capture mode
+The same ChatGPT setting, Improve the model for everyone, also covers a dot's conversations, actions, and automations. Read 26.11.2026. A dot has its own memory, and it stays on even when ChatGPT's memory is off. A single item cannot be deleted. Deleting the dot starts deleting its memory. Do not tell it health details you would not want kept. Do not connect a mailbox for the record. Setup is the same instruction, and the same package.
 
-In a hard stretch, when you don't have the energy to organize, tell the chat what happened in any form. When you paste the update block, those notes go to the inbox and wait there. You sort them later, in the chat.
+## Grok Bot
 
-## If something doesn't work
+What you share is your choice. Telling Grok Bot about your meds and symptoms is no less safe than telling ChatGPT or Claude, and Dot walks you through the privacy options so you can decide knowingly. [Privacy and approvals](https://docs.grok.com/grok-bot/approvals-security-and-privacy)
 
-- **You clicked "Check the block" and it found nothing.** The block probably isn't in the format the dashboard reads. Go back to the chat and ask for the update block again.
-- **An item failed to apply.** It isn't lost. Check that the records folder is where it was. Before you refresh the page, copy the block again so you can paste it back, because refreshing clears the list. Then connect to the folder.
-- **An allergy line wasn't changed.** The dashboard doesn't bring back an earlier allergy value from a block, because the block may be an old one. If the value is right, edit the `Allergies:` line in the file yourself.
-- **The dashboard asks for the folder again.** That happens every time you open or refresh it. Click "Choose the folder". Your records are as you left them.
-- **Everything looks empty.** You may have picked a different folder. Connect again and choose the one with `dashboard.html` in it.
-- **Something else looks wrong.** Open the files in any text editor to see exactly what's written, and tell the chat what happened.
+Keep `package/my-record.md` on your own computer. Every Bot you own shares one cloud computer. You can ask a personal Bot what it remembers and ask it to forget. Resetting a chat leaves its memory in place. Reopen `package/` and follow `AGENTS.md` to read `core.md` first. [Folder setup and permissions](setup-grok.md)
 
-## What the dashboard doesn't do
+## Claude Code, or a folder agent such as Codex
 
-It doesn't use the network. It doesn't send anything to anyone. It doesn't delete records or decide for you. Your records are plain files in your folder, with or without it.
+Claude Code reads `CLAUDE.md`. Codex reads `AGENTS.md`. The two files match, and both send you to `core.md` first. The folder is the setup: the record sits beside the package, not in a shared folder. After a download, close and reopen `package/` so the file loads. Scheduled checkups: read `prompts/` when asked, or put that text in a scheduled task if the screen offers one. Do not connect email for the record. The training switch is the account's, and the steps are on the privacy page.
 
-**Don't turn the dashboard into a ChatGPT Site.** A Site can be published to anyone on the internet, and chats where you create or edit a Site may be used for model training when "Improve the model for everyone" is on. The dashboard is built to run as one file on your computer, with no network.
-===== END package/setup/dashboard-guide.md =====
+## A plain chat
 
-===== FILE package/setup/support-matrix.md =====
-# Support matrix
-
-<!-- Dated support matrix. Version 2.1.0. Fact rows live in platform-facts.md.
-     This file does not name a model. -->
-
-**As of 23.12.2026, version 2.1.0.** Built and checked locally. The offer about a new medicine and the combination check were walked in short Hebrew conversations with an invented persona, outside the Claude and ChatGPT apps. Setup, the dashboard on a phone, and the version check against the live site had no live run in this version. In version 2.0.0, four temporary chats on ChatGPT web tested setup and responses to fictional cases in Hebrew and English, without saved projects or Claude. The Grok Bot template updates separately.
-
-Supported paths: Claude, ChatGPT, Codex, Dot, and Grok Bot. Claude Duet is available in Israel on the Pro, Max, Ultra, and Team plans. Checked on 11.12.2026 on the [help page](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet). It has not been tested with Advolog yet, so it is not a supported path. If your screen looks different, the screen wins.
-<!-- switch:flow-matrix-en -->
-<!-- /switch:flow-matrix-en -->
-
-Claude is the primary surface when no tool is picked yet. ChatGPT is supported when that is the account you have.
-
-Do not keep the record in a shared project or a shared folder.
-===== END package/setup/support-matrix.md =====
+When there is no project and no folder: paste `web/instructions.md` (at most 7,000 characters) and upload one file, `web/advolog-modules.md`. Save `my-record.md` at the end. Keep health details out of memory. A checkup is pasting the prompt, when you want it.
+===== END package/setup/agents.md =====
 
 ===== END PART 20 =====
 Next part: advolog-part-21.md

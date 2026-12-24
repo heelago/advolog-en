@@ -1,4 +1,4 @@
-Part 9 of 24. Open this part when preparing a page for the doctor, or when asking about a health fund or a right.
+Part 9 of 25. Open this part when preparing a page for the doctor, or when asking about insurance or a right.
 Files in this part: package/references/report-templates.md
 
 ===== FILE package/references/report-templates.md =====
