@@ -37,6 +37,7 @@
 .nav-more nav strong {border-block-start:1px solid #d5beaa; margin-top:7px; padding-bottom:3px; color:#934121; font-size:14px}
 .other-edition {padding:6px 8px; font-size:15px; text-underline-offset:3px; color:#40271b; white-space:nowrap}
 .nav-tools .nav-more {display:none}
+a[href^="tel:"] {white-space:nowrap}
 footer .outside {margin-top:2px}
 footer .brand {font-size:22px}
 footer .more-from {margin:16px 0 2px}

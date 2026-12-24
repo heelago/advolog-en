@@ -260,6 +260,8 @@ html[dir="ltr"] .opening {background:radial-gradient(ellipse 85% 160% at 75% 2%,
   .why .jump.four a:last-child,.settings .jump.two a:last-child {grid-column:auto; flex-direction:column; align-items:flex-start}
   .settings .jump.two a {flex-direction:column; align-items:flex-start}
   .why .jump.four a:last-child::after,.settings .jump.two a:last-child::after {top:24px}
+  .how .tiers {display:block; border:0}
+  .how .tier {display:block; width:fit-content; border:1px solid var(--hair); margin-bottom:8px}
   .offers {grid-template-columns:1fr; gap:22px}
   .offers li {display:grid; grid-template-columns:60px 1fr; gap:2px 14px}
   .offers .object {width:60px; grid-row:1/3}
