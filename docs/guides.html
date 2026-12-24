@@ -232,6 +232,14 @@ Before you upload a document, crop or cover the name, date of birth, Social Secu
   <li><b>Click "Choose the folder"</b> and pick the folder the file sits in. The browser asks you to approve access. That's the only permission the dashboard needs. Dragging the folder into the window works too.</li>
   <li><b>You're connected.</b> The seven record files are created if they don't exist, and read if they do. If the folder has only <code>my-record.md</code>, the dashboard reads that and doesn't create the seven files. If both are there, it shows the seven files, says so, and doesn't merge them.</li>
 </ol>
+<figure class="shot screen" style="border-style:solid; max-width:560px">
+  <img src="img/dashboard-gate.png" alt="The dashboard's first screen: a card headed Connect your folder, with the button Choose the folder and a note that you can drag the folder in." width="1280" height="696" loading="lazy">
+  <figcaption class="small">The first screen. You pick one folder.</figcaption>
+</figure>
+<figure class="shot screen" style="border-style:solid">
+  <img src="img/dashboard-board.png" alt="The dashboard after connecting. The allergy strip is at the top. Below it are open questions, medications, the symptom log, and the panel for pasting from the chat." width="2560" height="1592" loading="lazy">
+  <figcaption class="small">After connecting, with an invented record. Allergies are always on top.</figcaption>
+</figure>
 <p>If your browser doesn't offer folder access, the dashboard says so. Keep working in the chat, or open the dashboard in a computer browser that supports it. "Redact an image" and "Clean up text" work without a folder.</p>
 <p><b>A record that began in the Hebrew edition</b> opens too. If it's a single <code>my-record.md</code>, the first save changes the headings of its seven parts to English. Your own text stays as you wrote it.</p>
 <h3>Day to day</h3>
@@ -241,6 +249,10 @@ Before you upload a document, crop or cover the name, date of birth, Social Secu
 Symptoms + · 2026-12-03 · headache · moderate · in the afternoon
 Timeline + · 2026-12-03 · encounter · visit with the primary care doctor
 Questions + · Q-05 · Is another blood test worth doing? · the weakness continues</pre>
+<figure class="shot screen" style="border-style:solid; max-width:320px">
+  <img src="img/dashboard-sync.png" alt="The panel Paste from the chat after Check the block: three items, each with its own Apply button, and a line that says nothing is written yet." width="600" height="1690" loading="lazy">
+  <figcaption class="small">The same block after "Check the block". Each item waits until you apply it.</figcaption>
+</figure>
 <p>Every line starts with a target: Symptoms, Timeline, Medications, Questions, Inbox, Profile or Findings. Then comes <code>+ ·</code>, then the line as it will be saved. A line the dashboard can't read is shown in red and isn't added. If it finds no update lines, ask the chat: "Give me the block again, in the dashboard's format."</p>
 <p>If an item fails to apply, for example because the folder moved, it stays in the list. Try again, or ask for a new block.</p>
 <p><b>From your files to the next chat.</b> Click "Copy the context block" and paste it as the first message of a new chat. It says how many questions are open, how much is in the log and the timeline, and what to read first. It doesn't carry the record itself. The chat needs the record files too: in a project they're already there, with folder access your assistant reads them, and in a regular web chat you attach them.</p>
@@ -262,6 +274,10 @@ Questions + · Q-05 · Is another blood test worth doing? · the weakness contin
 <h3>Before you share something</h3>
 <p><b>Redact an image</b> is for photos of documents, before you upload them to a chat. Load the photo, black out what shouldn't be shared, such as a name, a member ID or a barcode, give the file a new name, and download a clean copy. The black is part of the copy's pixels and can't be removed. The original doesn't change. Upload the copy, not the original. It doesn't open PDFs, so take a screenshot of the page instead. The same tool is <a href="redact.html">on this site</a>.</p>
 <p><b>Clean up text</b> is for text you're about to share, such as a summary or a question for a forum. It marks the identifiers it recognizes, for you to review: Social Security and Medicare numbers, member, group, account, claim and record numbers, date of birth, name, street address, phone and email. If you keep the record for someone else, add their name to the names to mark. Click a mark to turn it off. "Copy the clean version" replaces every active mark with brackets, such as [name]. Names of doctors and clinics stay, on purpose, though a clinic's phone number or address gets marked.</p>
+<figure class="shot screen" style="border-style:solid; max-width:560px">
+  <img src="img/dashboard-scrub.png" alt="The Clean up text tab: a short invented text with the name, date of birth, member ID, phone number and email marked, and the doctor's name left as it is." width="1520" height="1412" loading="lazy">
+  <figcaption class="small">Invented text, with the identifiers marked for you to review.</figcaption>
+</figure>
 <p>It works by shape and by label, so it can miss an identifier, and it can mark something that isn't one. Read the text yourself before you share it.</p>
 <h3>Backup and restore</h3>
 <p>"Back up, download everything" saves one dated file with all your text records. Keep it in a second place, such as a USB drive. To restore, give the file to the chat, and it rebuilds the record files one at a time. Images and reports aren't in the backup. Copy the whole folder to keep those.</p>

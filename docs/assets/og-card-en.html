@@ -1,0 +1,51 @@
+<!doctype html>
+<!-- The share card for every page. og-advolog-en.png is a picture of .card at exactly
+     1200 by 630. Render it again whenever the address here changes. -->
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<title>Advolog · share card</title>
+<style>
+@font-face{font-family:"IBM Plex Sans Hebrew";font-weight:600;src:url("fonts/IBMPlexSansHebrew-600.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Sans Hebrew";font-weight:700;src:url("fonts/IBMPlexSansHebrew-700.woff2") format("woff2")}
+*{margin:0;box-sizing:border-box}
+.card{width:1200px;height:630px;position:relative;overflow:hidden;background:#f8efe2;color:#321e13;font-family:"IBM Plex Sans Hebrew",sans-serif}
+.words{position:absolute;inset-inline-start:76px;top:0;height:630px;width:710px;display:flex;flex-direction:column;justify-content:center}
+.byline{display:flex;align-items:center;gap:16px;font-size:27px;font-weight:600;color:#92401f}
+.byline::before{content:"";width:42px;height:3px;background:#c2653c}
+h1{font-size:78px;line-height:1.06;letter-spacing:-.035em;font-weight:700;margin:28px 0 44px}
+h1 em{font-style:normal;color:#9b4525}
+.url{font-size:31px;font-weight:600;color:#654d41}
+.figure{position:absolute;inset-inline-end:30px;bottom:26px;width:450px;height:540px}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="words">
+<p class="byline">Advolog · Free, open-source toolkit</p>
+<h1>What do you want <br><em>to ask your doctor?</em></h1>
+<p class="url">advolog-en.h2eapps.com</p>
+</div>
+<svg class="figure" viewBox="0 0 450 540" aria-hidden="true">
+<defs>
+<linearGradient id="gP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#F3E6D6"/></linearGradient>
+<radialGradient id="gT" cx=".32" cy=".28" r=".9"><stop offset="0" stop-color="#D47D55"/><stop offset=".55" stop-color="#C2653C"/><stop offset="1" stop-color="#9C4C2B"/></radialGradient>
+<radialGradient id="gS" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#FBF3E7"/><stop offset=".55" stop-color="#E6D5BF"/><stop offset="1" stop-color="#C9B190"/></radialGradient>
+<linearGradient id="gC" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7A5440"/><stop offset="1" stop-color="#5A3A28"/></linearGradient>
+<symbol id="fig" viewBox="0 0 256 256"><path d="M128 104C74 104 40 146 40 190c0 28 36 40 88 40s88-12 88-40c0-44-34-86-88-86z" fill="url(#gT)"/><path d="M98 110q30-6 60 0l-30 60z" fill="#D5BE9E"/><circle cx="128" cy="80" r="48" fill="url(#gS)"/><circle cx="136" cy="190" r="8" fill="url(#gC)"/><circle cx="136" cy="212" r="8" fill="url(#gC)"/></symbol>
+</defs>
+<ellipse cx="238" cy="506" rx="178" ry="13" fill="#5A3A28" opacity=".16"/>
+<use href="#fig" x="-14" y="0" width="504" height="504"/>
+<g transform="translate(62 268) rotate(-7 82 106)">
+<rect x="3" y="7" width="164" height="212" rx="13" fill="#5A3A28" opacity=".2"/>
+<rect width="164" height="212" rx="13" fill="url(#gP)" stroke="#E2D2BE"/>
+<rect x="22" y="26" width="76" height="12" rx="6" fill="#C2653C"/>
+<g fill="#D9C4AE"><rect x="22" y="56" width="120" height="9" rx="4.5"/><rect x="22" y="76" width="98" height="9" rx="4.5"/><rect x="22" y="108" width="120" height="9" rx="4.5"/><rect x="22" y="128" width="84" height="9" rx="4.5"/><rect x="22" y="160" width="112" height="9" rx="4.5"/><rect x="22" y="180" width="70" height="9" rx="4.5"/></g>
+</g>
+<path d="M372 338 C388 412 326 440 240 420" fill="none" stroke="#7c3a20" stroke-width="56" stroke-linecap="round" opacity=".22"/>
+<path d="M370 332 C386 404 326 434 240 414" fill="none" stroke="#bd6139" stroke-width="52" stroke-linecap="round"/>
+<ellipse cx="222" cy="408" rx="29" ry="25" fill="url(#gS)"/>
+</svg>
+</div>
+</body>
+</html>

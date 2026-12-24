@@ -271,6 +271,6 @@ footer .links{display:flex; gap:4px 18px; flex-wrap:wrap; margin-top:10px;}
 
 /* screenshots: one frame, caption below the rule (guides.html figures) */
 .shot.screen{padding:0;}
-.shot.screen img{width:100%; border:0; margin:0;}
+.shot.screen img{width:100%; height:auto; border:0; margin:0;}
 .shot.screen figcaption{border-top:1px solid var(--hair); padding:11px 14px; margin:0;}
 .shot.screen.detail{max-width:62%; margin-inline-start:0;}
