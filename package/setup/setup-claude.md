@@ -1,28 +1,28 @@
 # Setup in Claude
 
-Claude is the primary surface. Advolog is a package, not a site: nothing passes through it, and whichever way you open it, your assistant guides you to the best available setup. The assistant answers in the language you write. Model names appear only in `platform-facts.md` and in the paragraphs it renders. If your screen differs, your screen wins.
+Claude is the primary surface. Advolog is a package, not a site: nothing passes through it, and whichever way you open it, your assistant guides you to the best available setup. The assistant answers in the language you write. Model names appear only in `platform-facts.md` and in the paragraphs it renders. If your screen differs, your screen decides.
 
-The primary Claude route, when it is on the screen: a Claude Project. That is one main conversation. One long session gets heavy, and early details slip. When you create the project, leave the coordinator switch off. Checked 3.12.2026: it is off by default. The screen can show a card, Let Claude coordinate this project. Leave that card unclicked. On opens a Claude Code style project. Off gives a normal project. A side thread starts on its own only if that switch is on. Check whether the Project is there. If it is not, check whether an older project with an Instructions field is still there. Duet, if it is on the screen, and Dot or Grok Bot, if you are already there, are options the assistant names in the same message. There is only one yes, and it downloads the public package. Do not assume a product is present.
+The primary Claude route, when it is on the screen: a Claude Project. That is one main conversation. One long session gets heavy, and early details slip. When you create the project, leave the coordinator switch off. Checked Dec 3, 2026: it is off by default. The screen can show a card, Let Claude coordinate this project. Leave that card unclicked. On opens a Claude Code style project. Off gives a normal project. A side thread starts on its own only if that switch is on. Check whether the Project is there. If it is not, check whether an older project with an Instructions field is still there. Duet, if it is on the screen, and Dot or Grok Bot, if you are already there, are options the assistant names in the same message. There is only one yes, and it downloads the public package. Do not assume a product is present.
 
 Do not keep the record in a shared project or a shared folder. Nothing is sent. A download waits for a yes.
 
 ## The primary path
 
-There is no need to check settings before you paste. Copy the English block from `web/setup-from-repo.md` into a new chat. The Hebrew block is the first button on the site. The assistant explains what Advolog is, asks for one yes, <!-- switch:flow-setup-claude-en -->then asks how much you want to share and where to start<!-- /switch:flow-setup-claude-en -->. Training and memory are checked together, inside the chat. If your screen looks different, your screen decides. That yes reads the public package only. It is not consent for anything else.
+There is no need to check settings before you paste. Copy the block from `web/setup-from-repo.md` into a new chat. The Copy button on the site gives the same text. The assistant explains what Advolog is, asks for one yes, <!-- switch:flow-setup-claude-en -->then asks how much you want to share and where to start<!-- /switch:flow-setup-claude-en -->. Training and memory are checked together, inside the chat. If your screen looks different, your screen decides. That yes reads the public package only. It is not consent for anything else.
 
-On the new-project form, checked 3.12.2026: Project coordinator is off by default. Leave it off. On opens a Claude Code style project. Off gives a normal project. The screen can show a card, Let Claude coordinate this project. Leave that card unclicked. If your screen looks different, your screen wins. The label seen was `Project coordinator`.
+On the new-project form, checked Dec 3, 2026: Project coordinator is off by default. Leave it off. On opens a Claude Code style project. Off gives a normal project. The screen can show a card, Let Claude coordinate this project. Leave that card unclicked. If your screen looks different, your screen decides. The label seen was `Project coordinator`.
 
 `Use account memory` may be on. In plain words, it lets this project use the account's saved memory, which can bring details in from other chats. For a medical project, consider turning it off. Check the screen.
 
 The last step, before onboarding, on the web route and on the fallback: open the raw address of `web/instructions.md` in the browser, select all, copy, and paste. The chat does not retype or summarize the file. The text starts with # Advolog constitution.
 
-- A Claude Project, if it is on the screen. The path checked 3.12.2026 is on the project page, in the right panel: Instructions, then Add, which opens Set project instructions, then Save instructions. The row then shows Edit. If the screen still shows Add, then Edit, then Project instructions, that is the 26.11.2026 path. If the screen still shows the 23.11.2026 path, that is the older fallback: the gear, Project settings, the Memory tab, and the same field. That field then showed 16,000 characters, and 7,000 were saved. Check the screen. Add `web/advolog-modules.md` and `my-record.md`, if it already exists, from the Context Add menu. Checked 3.12.2026: Upload from device (Files or Folder), Add text content, GitHub, and Drive. To delete a project: the chevron next to the project name in the header, then Delete. Stay in the main conversation. On a project with one chat, continue there. The handoff note is for a move to another place, not a new chat inside this project. A side thread that fetches the files appears only if the coordinator switch is on. Claude may write its own memory files, such as `MEMORY.md`, only as a setup note: setup is done and the record lives in `my-record.md`. Do not copy consent, medical details, or identifiers into them. It does not change Project instructions, or `core.md`, without a yes.
+- A Claude Project, if it is on the screen. The path checked Dec 3, 2026 is on the project page, in the right panel: Instructions, then Add, which opens Set project instructions, then Save instructions. The row then shows Edit. If the screen still shows Add, then Edit, then Project instructions, that is the Nov 26, 2026 path. If the screen still shows the Nov 23, 2026 path, that is the older fallback: the gear, Project settings, the Memory tab, and the same field. That field then showed 16,000 characters, and 7,000 were saved. Check the screen. Add `web/advolog-modules.md` and `my-record.md`, if it already exists, from the Context Add menu. Checked Dec 3, 2026: Upload from device (Files or Folder), Add text content, GitHub, and Drive. To delete a project: the chevron next to the project name in the header, then Delete. Stay in the main conversation. On a project with one chat, continue there. The handoff note is for a move to another place, not a new chat inside this project. A side thread that fetches the files appears only if the coordinator switch is on. Claude may write its own memory files, such as `MEMORY.md`, only as a setup note: setup is done and the record lives in `my-record.md`. Do not copy consent, medical details, or identifiers into them. It does not change Project instructions, or `core.md`, without a yes.
 
-The record file is named exactly `my-record.md`. If an upload arrives with a prefix, rename it. Downloading, checked 23.11.2026 on one account: the control was in a hidden menu. Check the screen. Removing a file from Context was a right-click. Check the screen. If they say the record was removed, or the file is not in Context now, what remains in the chat history is not the record.
+The record file is named exactly `my-record.md`. If an upload arrives with a prefix, rename it. Downloading, checked Nov 23, 2026 on one account: the control was in a hidden menu. Check the screen. Removing a file from Context was a right-click. Check the screen. If they say the record was removed, or the file is not in Context now, what remains in the chat history is not the record.
 - A project with an Instructions field, if it is still on the screen: paste into the field, upload the file, attach `my-record.md`, and only then open a new chat inside the project.
 - A folder on a computer: close and reopen `package/` so `CLAUDE.md` or `AGENTS.md` is in scope.
 
-Without that step the instructions do not stay. If the screen differs, the screen wins.
+Without that step the instructions do not stay. If the screen differs, your screen decides.
 
 ## Fallback, when there is no web access
 
@@ -39,14 +39,14 @@ On the web and on a phone, the record is one file, `my-record.md`, one save at t
 The recommended default is medium effort where the plan offers it. Do not raise effort only because this is visit prep.
 
 <!-- facts:models-en -->
-The recommended default, where the plan offers it: Opus 5.5 at medium effort. Do not turn thinking off. Fable is an optional step on a paid plan, not on Free, and only for a hard decision, conflicting information, or complex bureaucracy. The assistant offers it once and does not switch it itself. In Claude, open the model picker and choose Fable. Checked against the plan-access page on 11.11.2026. Your screen wins.
+The recommended default, where the plan offers it: Opus 5.5 at medium effort. Do not turn thinking off. Fable is an optional step on a paid plan, not on Free, and only for a hard decision, conflicting information, or complex bureaucracy. The assistant offers it once and does not switch it itself. In Claude, open the model picker and choose Fable. Checked against the plan-access page on Nov 11, 2026. Your screen decides.
 <!-- /facts:models-en -->
 
 ## Uploads, and a file for the doctor
 
-Crop or cover the ID number before every upload. If a file arrives empty, say so and ask for a photo. Do not guess.
+Before every upload, crop or cover the name, date of birth, Social Security number, Medicare or insurance member ID, and any account or record number. If a file arrives empty, say so and ask for a photo. Do not guess.
 
-Checked 11.11.2026: an exportable document exists on every plan, including Free, and is on by default. On Free, sharing is by link, not by invitation. The document stays private until shared. For the doctor, export a file. The checklist comes first. If this session has no such document, the page is one complete file to save and print.
+Checked Nov 11, 2026: an exportable document exists on every plan, including Free, and is on by default. On Free, sharing is by link, not by invitation. The document stays private until shared. For the doctor, export a file. The checklist comes first. If this session has no such document, the page is one complete file to save and print.
 
 ## Continuing, and a note for a move
 
@@ -54,8 +54,12 @@ After a log, or after two or three tasks, a handoff note may be offered once. On
 
 ## Memory
 
-Health details do not belong in long-term memory. The files are the record. The switch: Settings, then Your Claude (Memory on the older screen). Health topics are not saved by default. Leave Include sensitive topics in memory off. In a project, Use account memory may be on. For a medical record, consider turning it off. Your screen wins.
+Health details do not belong in long-term memory. The files are the record. The switch: Settings, then Your Claude (Memory on the older screen). Health topics are not saved by default. Leave Include sensitive topics in memory off. In a project, Use account memory may be on. For a medical record, consider turning it off. Your screen decides.
+
+## Claude's health features
+
+In the US, Claude offers health features in beta on the Pro, Max and Ultra plans, which can read Apple Health or Health Connect on your phone if you allow it. Advolog works without them and doesn't rely on them: your record stays in your own files. Help pages for [iPhone](https://support.claude.com/en/articles/11869619-use-claude-with-ios-apps) and [Android](https://support.claude.com/en/articles/11869629-use-claude-with-android-apps), read Dec 24, 2026.
 
 ## Account privacy
 
-Turn off training on chats. The steps, checked 26.11.2026, are in row G14 of `platform-facts.md` and on the site privacy page. Your screen wins.
+Turn off training on chats. In Claude, checked Nov 26, 2026: Settings, Privacy, Help Improve our AI models. The steps are also on the site privacy page. Your screen decides.

@@ -6,7 +6,7 @@
 ```
 Run the capabilities check. Sources allowed: official documentation, release
 notes, and changelogs of the platforms I actually use, plus peer-reviewed or
-major institutional sources (health ministries, WHO, established journals) for
+major institutional sources (government health agencies, WHO, established journals) for
 anything about the framework, and this toolkit's own repository (its releases
 and changelog). Never startup blogs, listicles, or "top AI health tools".
 Never recommend new products.

@@ -56,10 +56,6 @@ HEBREW_RE = re.compile("[\u0590-\u05ff]")
 # Files that still hold Hebrew until their own stage rewrites them. The stage
 # removes its files from this list. A name that ends with / covers a folder.
 HEBREW_PENDING = [
-    "package/setup/platform-facts.md",
-    "CHANGELOG.md",
-    "CONTRIBUTING.md",
-    ".github/",
 ]
 
 # The one place Hebrew stays: the headings the dashboard still reads in an older
@@ -69,13 +65,7 @@ ALIASES_RE = re.compile(r"/\* HEBREW-ALIASES-START \*/.*?/\* HEBREW-ALIASES-END 
 # Files that still give Israeli urgent numbers, or give the US ones outside the
 # shared regions, until their own stage rewrites them. The stage removes its
 # files from this list.
-COUNTRY_PENDING = [
-    "docs/start.html",
-    "package/starter/starter-prompt.md",
-    "marketing/copy.md",
-    "CONTRIBUTING.md",
-    "README.md",
-]
+COUNTRY_PENDING: list[str] = []
 
 # Whole files that stay byte for byte as they are in the Hebrew edition, at the
 # tag in tools/edition.py. SHA-256 of each.
@@ -145,7 +135,7 @@ RECORD_FIXED_STRINGS = [
     "`mild` / `moderate` / `severe`",
 ]
 
-# Patient-facing surfaces. Contributor history is excluded on purpose.
+# Patient-facing surfaces, and the files a visitor to the repository meets.
 SCAN_DIRS = [
     ROOT / "package" / "skills",
     ROOT / "package" / "references",
@@ -155,6 +145,7 @@ SCAN_DIRS = [
     ROOT / "package" / "web",
     ROOT / "docs" / "download",
     ROOT / "marketing",
+    ROOT / ".github",
 ]
 SCAN_FILES = [
     ROOT / "package" / "core.md",
@@ -163,7 +154,7 @@ SCAN_FILES = [
     ROOT / "package" / "AGENTS.md",
     ROOT / "package" / "advolog-chatgpt-bundle.md",
     ROOT / "package" / "dashboard.html",
-    ROOT / "README.md",
+    *sorted(ROOT.glob("*.md")),
 ]
 SCAN_DOCS_HTML = list((ROOT / "docs").glob("*.html"))
 
@@ -190,7 +181,7 @@ def iter_scan_files() -> list[Path]:
         if not folder.exists():
             continue
         for path in folder.rglob("*"):
-            if path.is_file() and path.suffix in {".md", ".html", ".txt"}:
+            if path.is_file() and path.suffix in {".md", ".html", ".txt", ".yml"}:
                 found.append(path)
     for path in SCAN_DOCS_HTML:
         found.append(path)
@@ -535,7 +526,6 @@ HEAD_PENDING = [
     "agents.html",
     "censor.html",
     "form.html",
-    "gallery.html",
     "guides.html",
     "start.html",
 ]
@@ -729,7 +719,9 @@ SETUP_NEEDLES = (
     "public package",
     "Project instructions",
     "Use account memory",
-    "26.11.2026",
+    "Nov 26, 2026",
+    "Social Security number",
+    "Medicare or insurance member ID",
     "best available setup",
     "The yes is for reading the public package",
     "side thread",
@@ -944,8 +936,8 @@ def check_recordings(errors: list[str]) -> None:
             errors.append(f"recording {product}: files exist but RECORDED_ON has no date")
         if date and not all(present):
             errors.append(f"recording {product}: RECORDED_ON has a date but the files are missing")
-        if date and not re.fullmatch(r"\d{1,2}\.\d{1,2}\.\d{4}", date):
-            errors.append(f"recording {product}: RECORDED_ON should look like 6.12.2026")
+        if date and not re.fullmatch(r"[A-Z][a-z]{2} \d{1,2}, \d{4}", date):
+            errors.append(f"recording {product}: RECORDED_ON should look like Dec 6, 2026")
 
 
 def check_folder_rule(errors: list[str]) -> None:
@@ -968,7 +960,7 @@ def check_single_file_headers(errors: list[str]) -> None:
 
 
 def check_gallery(errors: list[str]) -> None:
-    """The How to use page is one data block. Every case needs all its fields."""
+    """The Examples page is one data block. Every case needs all its fields."""
     path = ROOT / "docs" / "assets" / "gallery-data.js"
     if not path.is_file():
         errors.append("missing docs/assets/gallery-data.js")
@@ -990,8 +982,9 @@ def check_gallery(errors: list[str]) -> None:
     if len(keys) != 14 or len(set(keys)) != 14:
         errors.append(f"gallery situations: expected 14 unique keys, got {len(keys)}")
     cases = data.get("cases", [])
-    if len(cases) != 35:
-        errors.append(f"gallery cases: expected 35, got {len(cases)}")
+    if len(cases) != 38:
+        errors.append(f"gallery cases: expected 38, got {len(cases)}")
+    countries = data.get("ui", {}).get("countries", {})
     seen = set()
     for case in cases:
         cid = case.get("id", "?")
@@ -1003,6 +996,8 @@ def check_gallery(errors: list[str]) -> None:
                 errors.append(f"gallery case {cid} is missing {field}")
         if case.get("situation") not in keys:
             errors.append(f"gallery case {cid} has an unknown situation")
+        if "country" in case and case["country"] not in countries:
+            errors.append(f"gallery case {cid} has an unknown country")
     page = (ROOT / "docs" / "gallery.html").read_text(encoding="utf-8")
     if "gallery-data.js" not in page or "gallery.js" not in page:
         errors.append("gallery.html does not load the data block and the builder")
