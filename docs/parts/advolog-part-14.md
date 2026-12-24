@@ -1,33 +1,25 @@
-Part 14 of 23. Open this part when using the dashboard. This part continues part 13. Read from part 13 through this part as one file.
-Files in this part: package/dashboard.html (2/4)
+Part 14 of 24. Open this part when using the dashboard. This part continues part 13. Read from part 13 through this part as one file.
+Files in this part: package/dashboard.html (2/5)
 
-===== FILE package/dashboard.html (2/4) =====
-          <div class="chk"><span>בדיקת יכולות ועדכוני הכלי</span><button class="ghost" data-chk="בבקשה הריצי בדיקת יכולות ועדכוני הכלי: מה חדש ורלוונטי, ממקורות רשמיים בלבד, מקושר ומתוארך, עד עשר שורות. «אין חדש» היא תשובה שלמה.">העתקה</button></div>
-          <div class="chk"><span>סיכום סשן / מסירה</span><button class="ghost" data-chk="בבקשה הכיני סיכום סשן / מסירה: מה עשינו, מה נשאר פתוח, ומה הצעד הבא, לקראת שיחה חדשה.">העתקה</button></div>
-        </div>
-      </div>
-
-      <div class="col">
-        <div class="panel" data-anchor="questions-panel">
-          <h3>שאלות פתוחות <span class="chip" id="c-q">0</span> <button class="ph" data-for="h-q" aria-label="הסבר">?</button></h3>
-          <div class="phelp" id="h-q">הרשימה שממתינה לצוות המטפל. כל שאלה נולדת בשיחה עם הנימוק שלה, למה שווה לשאול, ועם מי כדאי לדבר עליה. אחרי ביקור, השיחה מעדכנת מה נשאל ומה נענה.</div>
-          <p class="sub">מרכז הכובד: מה שממתין לצוות המטפל.</p>
+===== FILE package/dashboard.html (2/5) =====
+          <div class="phelp" id="h-q">The list waiting for your care team. Each question comes from the chat with its reason: why it's worth asking, and who to ask. After a visit, tell the chat what was asked and what was answered, and it prepares the update.</div>
+          <p class="sub">Waiting for your care team.</p>
           <div id="p-q"></div>
         </div>
         <div class="two">
-          <div class="panel" data-anchor="meds-panel"><h3>תרופות <button class="ph" data-for="h-meds" aria-label="הסבר">?</button></h3>
-            <div class="phelp" id="h-meds">הקובץ נפתח באלרגיות, תמיד, כי זה הפרט שחשוב בכל מסמך. בהמשך: מה נלקח היום, ומה הופסק ולמה. דבר לא נמחק; גם תרופה שהופסקה היא מידע.</div>
-            <p class="sub">אלרגיות תמיד למעלה; דבר לא נמחק.</p><div id="p-meds"></div></div>
-          <div class="panel" data-anchor="symptoms-panel"><h3>יומן תסמינים <span class="chip" id="c-sy">0</span> <button class="ph" data-for="h-sy" aria-label="הסבר">?</button></h3>
-            <div class="phelp" id="h-sy">שורה ליום: מה הורגש, כמה חזק (קל · בינוני · קשה), ומה היה מסביב. ימים חסרים זה נורמלי לגמרי, רופאים מחפשים תבנית, לא יומן מושלם.</div>
-            <p class="sub">תבנית חשובה משלמות.</p><div id="p-sy"></div></div>
+          <div class="panel" data-anchor="meds-panel"><h3>Medications <button class="ph" data-for="h-meds" aria-label="Explain this panel">?</button></h3>
+            <div class="phelp" id="h-meds">The file opens with allergies, always, because every document needs them. After that: what's taken now, and what was stopped and why. Nothing is deleted. A medication that was stopped is still information.</div>
+            <p class="sub">Allergies on top, always. Nothing is deleted.</p><div id="p-meds"></div></div>
+          <div class="panel" data-anchor="symptoms-panel"><h3>Symptom log <span class="chip" id="c-sy">0</span> <button class="ph" data-for="h-sy" aria-label="Explain this panel">?</button></h3>
+            <div class="phelp" id="h-sy">One line a day: what you felt, how strong it was (mild, moderate or severe), and what was going on around it. Missing days are normal. Doctors look for a pattern, not a perfect log.</div>
+            <p class="sub">The pattern matters more than a complete log.</p><div id="p-sy"></div></div>
         </div>
         <div class="two">
-          <div class="panel" data-anchor="timeline-panel"><h3>ציר הזמן <span class="chip" id="c-tl">0</span> <button class="ph" data-for="h-tl" aria-label="הסבר">?</button></h3>
-            <div class="phelp" id="h-tl">מה קרה ומתי, ביקור, ניסיון טיפול ומה יצא ממנו, שינוי, מסמך שהתקבל. שורה לאירוע, החדש למעלה. מכאן נבנים ציר הזמן שבדוחות ו«מה נוסה».</div>
+          <div class="panel" data-anchor="timeline-panel"><h3>Timeline <span class="chip" id="c-tl">0</span> <button class="ph" data-for="h-tl" aria-label="Explain this panel">?</button></h3>
+            <div class="phelp" id="h-tl">What happened and when: a visit, a treatment that was tried and how it went, a change, a document that arrived. One line per event, newest first. Reports take their timeline and "What was tried" from here.</div>
             <div id="p-tl"></div></div>
-          <div class="panel" data-anchor="reports-panel"><h3>דוחות <button class="ph" data-for="h-rep" aria-label="הסבר">?</button></h3>
-            <div class="phelp" id="h-rep">דפי הכנה, סיכומים ושאר מסמכים שהשיחה מכינה נשמרים בתיקיית reports ומופיעים כאן. פותחים אותם כמו כל קובץ; הדפסה, מתוך הקובץ.</div>
+          <div class="panel" data-anchor="reports-panel"><h3>Reports <button class="ph" data-for="h-rep" aria-label="Explain this panel">?</button></h3>
+            <div class="phelp" id="h-rep">Prep sheets, summaries and other documents from the chat are saved in the reports folder and listed here. Open them like any other file, and print from there.</div>
             <div id="p-rep"></div></div>
         </div>
       </div>
@@ -38,74 +30,74 @@ Files in this part: package/dashboard.html (2/4)
   <!-- ================= SCRUB VIEW ================= -->
   <section class="view" id="v-scrub" data-anchor="scrub">
     <div class="panel man">
-      <h3>ניקוי טקסט לפני שיתוף</h3>
-      <p class="sub">מדביקים טקסט שעומד לצאת החוצה, סיכום לשיתוף, שאלה לפורום, ציטוט ממסמך. הכלי מסמן לבדיקה את המזהים של מי שהרשומה עליו: תעודת זהות (נבדקת בספרת ביקורת), שם, כתובת מדויקת, מספרי תיק, טלפון ודוא״ל. שום דבר לא נמחק לבד, לחיצה על סימון מבטלת אותו, וכפתור אחד מכין עותק נקי.</p>
-      <p class="sub"><b>נשארים בכוונה: שמות רופאים ומוסדות.</b> מקור הטיפול הוא לא זהות המטופל או המטופלת.</p>
+      <h3>Clean up text before you share it</h3>
+      <p class="sub">Paste text you're about to share: a summary, a question for a forum, a quote from a document. This marks the identifiers it recognizes, for you to review: Social Security and Medicare numbers, member, group, account, claim and record numbers, date of birth, name, street address, phone and email. It can miss some. Nothing is removed by itself. Click a mark to turn it off, and one button makes a clean copy.</p>
+      <p class="sub"><b>Names of doctors and clinics stay, on purpose.</b> Where the care came from is worth keeping. Phone numbers and addresses get marked, including a clinic's.</p>
       <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:8px">
-        <label for="scrubNames" style="font-size:14.5px">שמות לסימון:</label>
-        <input type="text" id="scrubNames" style="max-width:340px" placeholder="שם פרטי ומשפחה, מופרדים בפסיק">
+        <label for="scrubNames" style="font-size:14.5px">Names to mark:</label>
+        <input type="text" id="scrubNames" style="max-width:340px" placeholder="First and last name, separated by commas">
       </div>
       <p class="note" id="scrubWho"></p>
-      <textarea id="scrubIn" placeholder="הטקסט שעומד לצאת, מדביקים כאן."></textarea>
+      <textarea id="scrubIn" aria-label="Text to clean up" placeholder="Paste the text you're about to share."></textarea>
       <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap; align-items:center">
-        <button class="btn" id="scrubBtn">סימון מזהים</button>
-        <button class="ghost" id="scrubCopyBtn" hidden>העתקת העותק הנקי</button>
+        <button class="btn" id="scrubBtn">Mark identifiers</button>
+        <button class="ghost" id="scrubCopyBtn" hidden>Copy the clean version</button>
       </div>
       <div class="leg" id="scrubLeg" hidden></div>
-      <div id="scrubOut" hidden></div>
-      <p class="note" id="scrubNote" hidden>רגע לפני: מה באמת יש בטקסט הזה, ולאן הוא הולך? סימון שנראה מיותר, לוחצים עליו והוא מבוטל. בעותק הנקי כל סימון פעיל מוחלף בסוגריים, למשל [שם] או [טלפון]. הבדיקה שלך היא הקובעת, הכלי עוזר לעיניים, לא מחליף אותן.</p>
+      <div id="scrubOut" dir="auto" hidden></div>
+      <p class="note" id="scrubNote" hidden>Before you share: what's in this text, and where is it going? If a mark isn't needed, click it to turn it off. In the clean copy, every active mark becomes brackets, such as [name] or [phone]. Read it through yourself. This tool helps you look, and your review decides.</p>
     </div>
   </section>
 
   <!-- ================= HELP VIEW ================= -->
   <section class="view" id="v-help" data-anchor="manual">
     <div class="panel man">
-      <h3>המדריך, איך הלוח עובד</h3>
-      <p class="sub">הכול כאן קורה אצלך במחשב. אין רשת, אין חשבון, אין שרת, אף פעם.</p>
+      <h3>How the dashboard works</h3>
+      <p class="sub">Everything here happens on your computer. No network, no account, no server.</p>
 
-      <h4>מה זה הלוח</h4>
-      <p>הרשומות הרפואיות שלך הן קבצי טקסט פשוטים, בתיקייה שלך. השיחה עם העוזר היא המוח, שם מספרים, שואלים, מכינים דוחות. הלוח הזה הוא החלון והידיים: הוא מראה מה יש בקבצים, ומכניס לתוכם את מה שהשיחה הציעה, רק אחרי שאישרת. אפשר לפתוח כל קובץ גם בלי הלוח, בכל עורך טקסט; הכול שלך, קריא לבני אדם, ועובד גם בלי שום בינה מלאכותית.</p>
+      <h4>What this is</h4>
+      <p>Your medical records are plain text files in a folder of yours. In the chat, you tell your assistant what happened, ask questions and prepare reports. The dashboard shows what's in the files, and adds what the chat proposed, only after you approve it. You can open every file without the dashboard, in any text editor. The files are yours, and they work without any AI tool.</p>
 
-      <h4>החיבור הראשון</h4>
+      <h4>Connecting for the first time</h4>
       <ul>
-        <li>שומרים את הקובץ הזה בתיקייה שתהיה תיקיית הרשומות (למשל תיקייה חדשה בשם «הרשומות שלי»).</li>
-        <li>פותחים אותו בדפדפן שתומך בגישה לתיקיות (כרום למשל), פשוט לחיצה כפולה על הקובץ.</li>
-        <li>לוחצים «בחירת התיקייה» ובוחרים את אותה תיקייה. הדפדפן יבקש אישור, זו הרשות היחידה שהלוח צריך.</li>
-        <li>שבעת קובצי הרשומות נוצרים אם אינם, ונקראים אם ישנם. זהו, מחוברים.</li>
+        <li>Save this file in the folder that will hold your records, for example a new folder named "My records".</li>
+        <li>Double-click the file to open it in a computer browser that supports folder access, such as Chrome or Edge.</li>
+        <li>Click "Choose the folder" and pick that same folder. The browser asks for your approval. It's the only permission the dashboard needs.</li>
+        <li>The seven record files are created if they don't exist, and read if they do. You're connected.</li>
       </ul>
 
-      <h4>מעגל העבודה</h4>
-      <p>שיחה ← בלוק עדכון ← הדבקה בלוח ← החלה ← הקבצים מתעדכנים. ובחזרה: «הודעה לשיחה» מכינה טקסט, «העתקה» שמה אותו בלוח, ומדביקים אותו בשיחה הראשית של הפרויקט. «העתקת בלוק ההקשר» נותנת לשיחה הבאה את נקודת הפתיחה. שום דבר לא יוצא מהמכשיר.</p>
+      <h4>Day to day</h4>
+      <p>Ask the chat for an update block, paste it into the dashboard, and apply it. Your files are updated. To go the other way, "Message for the chat" prepares text that you copy and paste into your project's main chat, and "Copy the context block" gives your next chat a starting point.</p>
 
-      <h4>הודעה לשיחה</h4>
-      <p>כותבים בתיבה, או בוחרים רישום תסמין, הכנה לתור, או טיוטת בקשה. לוחצים «העתקה», ופותחים את השיחה הראשית של הפרויקט כדי להדביק. הלוח לא יכול להכניס הודעה לשיחה בעצמו, ולכן ההעתקה היא הדרך. שום דבר לא נשלח.</p>
+      <h4>Message for the chat</h4>
+      <p>Write in the box, or start from one of the three: log a symptom, prepare for an appointment, or draft a request. Click "Copy", then open your project's main chat and paste. The dashboard can't put a message into the chat by itself, and it sends nothing.</p>
 
-      <h4>הקבצים עצמם</h4>
+      <h4>The files</h4>
       <ul>
-        <li><b>profile.md</b>, מי כאן, והעדפות.</li>
-        <li><b>medications.md</b>, תרופות; אלרגיות תמיד בראש הקובץ.</li>
-        <li><b>timeline.md</b>, מה קרה ומתי, שורה לאירוע.</li>
-        <li><b>symptoms.md</b>, יומן תסמינים מהיר.</li>
-        <li><b>open-questions.md</b>, השאלות שממתינות לצוות המטפל.</li>
-        <li><b>professional-review.md</b>, רק מה שאנשי מקצוע אמיתיים אמרו, כלשונם.</li>
-        <li><b>inbox.md</b>, מה שעוד לא סודר.</li>
-        <li><b>my-record.md</b>, קובץ אחד עם אותם שבעה חלקים. אם הוא לבד בתיקייה, הלוח קורא אותו. אם יש גם שבעה קבצים, הם מוצגים, והקובץ האחד לא מתמזג לבד.</li>
-        <li><b>reports/</b>, הדוחות שהשיחה הכינה, מתוארכים.</li>
+        <li><b>profile.md</b>: who this is for, and preferences.</li>
+        <li><b>medications.md</b>: medications, with allergies always at the top.</li>
+        <li><b>timeline.md</b>: what happened and when, one line per event.</li>
+        <li><b>symptoms.md</b>: a quick symptom log.</li>
+        <li><b>open-questions.md</b>: the questions waiting for your care team.</li>
+        <li><b>professional-review.md</b>: only what real professionals said, in their words.</li>
+        <li><b>inbox.md</b>: what isn't sorted yet.</li>
+        <li><b>my-record.md</b>: one file with the same seven parts. If it's the only record in the folder, the dashboard reads it. If the seven files are there too, the dashboard shows those and doesn't merge the single file.</li>
+        <li><b>reports/</b>: the reports the chat prepared, with dates.</li>
       </ul>
 
-      <h4>גיבוי ושחזור</h4>
-      <p>«גיבוי, הורדת הכול» מוריד קובץ אחד מתוארך עם כל הרשומות; שומרים אותו במקום נוסף (ענן, דיסק, מייל לעצמך). שחזור: נותנים את קובץ הגיבוי לשיחה, והיא בונה את הקבצים מחדש. תמונות ודוחות מגובים בהעתקת התיקייה עצמה.</p>
+      <h4>Backup and restore</h4>
+      <p>"Back up, download everything" saves one dated file with all your records. Keep it in a second place, such as a USB drive. To restore, give the backup file to the chat and it rebuilds the files. Images and reports aren't in the backup. Copy the whole folder to keep those.</p>
 
-      <h4>שני כלי הפרטיות</h4>
-      <p><b>צנזור חזותי</b>, לתמונות של מסמכים, לפני שמעלים אותן לשיחה: משחירים, משנים שם, מורידים עותק נקי. <b>ניקוי טקסט</b>, לטקסט שיוצא החוצה: מסמן את המזהים לבדיקה ומכין עותק נקי. שניהם עובדים כולם אצלך במחשב, בכל דפדפן, גם בלי חיבור לתיקייה.</p>
+      <h4>Before you share something</h4>
+      <p><b>Redact an image</b> is for photos of documents, before you upload them to a chat: black out areas, rename the file, download a clean copy. <b>Clean up text</b> is for text you're about to share: it marks identifiers for your review and makes a clean copy. Both run on your computer, and neither needs a connected folder.</p>
 
-      <h4>שאלות נפוצות</h4>
+      <h4>Common questions</h4>
       <ul>
-        <li><b>הדפדפן לא תומך בגישה לתיקיות?</b> לא נורא: הכול ממשיך לעבוד דרך השיחה בלבד, היא מלווה שמירה של קובץ אחד בכל פעם. שני כלי הפרטיות עובדים כאן בכל מקרה.</li>
-        <li><b>החלה נכשלה?</b> הפריט נשאר ממתין ולא הולך לאיבוד. אפשר לנסות שוב, או לבקש מהשיחה בלוק חדש.</li>
-        <li><b>משהו נשלח לאינטרנט?</b> לא. שום דבר, אף פעם. הקובץ הזה לא ניגש לרשת בכלל.</li>
-        <li><b>אפשר לערוך קבצים ביד?</b> כן. הם שלך. הלוח יקרא את מה שכתבת בפעם הבאה שנפתח.</li>
-        <li><b>הלוח חובה?</b> לא. הוא נוחות. השיחה לבדה מספיקה תמיד.</li>
+        <li><b>My browser doesn't support folder access.</b> Everything still works in the chat, which helps you save one file at a time. "Redact an image" and "Clean up text" work here either way.</li>
+        <li><b>An item failed to apply.</b> It stays in the list and isn't lost. Try again, or ask the chat for a new block.</li>
+        <li><b>Is anything sent over the internet?</b> No. This file doesn't use the network at all.</li>
+        <li><b>Can I edit the files myself?</b> Yes, they're yours. The dashboard reads your changes the next time you connect.</li>
+        <li><b>Do I have to use the dashboard?</b> No. It's a convenience. The chat alone is enough.</li>
       </ul>
     </div>
   </section>
@@ -113,17 +105,17 @@ Files in this part: package/dashboard.html (2/4)
   <!-- ================= CENSOR VIEW ================= -->
   <section class="view" id="v-censor" data-anchor="censor">
     <div class="panel">
-      <h3>צנזור חזותי, לפני שמישהו רואה</h3>
-      <p class="sub">טוענים צילום של מסמך, משחירים את מה שלא צריך לצאת, משנים שם לקובץ, ומורידים עותק נקי. הכול קורה כאן, במחשב שלך; הקובץ המקורי לא משתנה, ושום דבר לא נשלח לשום מקום. את העותק הנקי מעלים לשיחה, לא את המקור.</p>
-      <p class="sub">עובד עם תמונות (צילום או צילום מסך). קובצי PDF, לא בגרסה הזאת: אפשר לצלם את העמוד או לעשות צילום מסך, וזה עובד מצוין.</p>
-      <input type="file" id="cfile" accept="image/*">
+      <h3>Redact an image before anyone sees it</h3>
+      <p class="sub">Load a photo of a document, black out what shouldn't be shared, rename the file, and download a clean copy. It all happens on this computer. The original file doesn't change, and nothing is sent anywhere. Upload the clean copy to the chat, not the original.</p>
+      <p class="sub">Works with images: a photo or a screenshot. It doesn't open PDFs. Take a screenshot of the page instead.</p>
+      <input type="file" id="cfile" accept="image/*" aria-label="Choose an image">
       <div id="carea" hidden>
-        <p class="note">גוררים מלבן על כל אזור להשחרה. ההשחרה נצרבת בעותק, אי אפשר להסיר אותה מהקובץ שיורד.</p>
+        <p class="note">Drag a rectangle over each area to black it out. The black is part of the copy's pixels and can't be removed from the downloaded file.</p>
         <div id="cwrap"><canvas id="cv"></canvas></div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center">
-          <button class="ghost" id="undoBtn">ביטול המלבן האחרון</button>
-          <input type="text" id="rename" style="max-width:260px" aria-label="שם הקובץ לשמירה">
-          <button class="btn" id="dlBtn">הורדת העותק הנקי</button>
+          <button class="ghost" id="undoBtn">Undo the last rectangle</button>
+          <input type="text" id="rename" style="max-width:260px" aria-label="File name to save">
+          <button class="btn" id="dlBtn">Download the clean copy</button>
         </div>
       </div>
     </div>
@@ -133,27 +125,71 @@ Files in this part: package/dashboard.html (2/4)
 
 <script>
 /* @anchor: state */
-var dir=null, files={}, RECORDS=['profile.md','medications.md','timeline.md','symptoms.md','open-questions.md','professional-review.md','inbox.md'];
-var TEMPLATES={
- 'profile.md':'# הפרופיל שלי\nמי כאן, והעדפות. הקובץ שלך, לספר לי, או לערוך בעצמך.\nעודכן לאחרונה: (עדיין לא) · חדש\n',
- 'medications.md':'# תרופות\nאלרגיות למעלה, תמיד. מה שנלקח היום, מה שהופסק ולמה, כלום לא נמחק.\nאלרגיות: לא תועד\nעודכן לאחרונה: (עדיין לא) · חדש\n',
- 'timeline.md':'# ציר הזמן\nמה קרה ומתי, שורה לאירוע, החדש למעלה.\nעודכן לאחרונה: (עדיין לא) · חדש\n',
- 'symptoms.md':'# יומן תסמינים\nתבנית חשובה משלמות, ימים חסרים זה נורמלי.\nעודכן לאחרונה: (עדיין לא) · חדש\n',
- 'open-questions.md':'# שאלות פתוחות\nכל מה שמחכה לצוות המטפל, כולל מה שנשקל והונח בצד, עם הסיבה, במילים שלהם.\nעודכן לאחרונה: (עדיין לא) · חדש\n',
- 'professional-review.md':'# ממצאים מאנשי מקצוע\nרק מה שאנשי מקצוע אמיתיים אמרו, כלשונו. ריק כאן, מידע אמיתי, לא כישלון.\nעודכן לאחרונה: (עדיין לא) · חדש\n',
- 'inbox.md':'# תיבת קליטה\nכל מה שעוד לא סודר: קליטות, הצעות, דברים לאחר כך. שום דבר לא נכנס לרשומות בלי אישור.\nעודכן לאחרונה: (עדיין לא) · חדש\n'};
-function $(id){return document.getElementById(id)}
-var t; function toast(m){var e=$('toast'); e.textContent=m; e.style.opacity=1; clearTimeout(t); t=setTimeout(function(){e.style.opacity=0},4000);}
-var COPY_TOAST='הועתק. מדביקים בשיחה הראשית של הפרויקט.';
-function today(){var d=new Date(); return d.getDate()+'.'+(d.getMonth()+1)+'.'+d.getFullYear();}
+var dir=null, files={};
 
-/* @anchor: theme */
-$('themeBtn').onclick=function(){var r=document.documentElement, d=r.getAttribute('data-theme')==='dark';
-  r.setAttribute('data-theme', d?'light':'dark'); this.textContent=d?'מצב כהה':'מצב בהיר';};
+/* PURE-START */
+/* Pure functions: text in, text out. No page, no files, no clock except today().
+   tools/dash_check.mjs runs this block by itself on the fixtures. */
 
-/* @anchor: tabs */
-document.querySelectorAll('.tab').forEach(function(b){ b.onclick=function(){
-===== END package/dashboard.html (2/4) =====
+/* HEBREW-ALIASES-START */
+/* Read only. A record started in the Hebrew edition still opens. Nothing here is ever written. */
+var OLD_NAMES={'הפרופיל שלי':'profile.md','הפרופיל':'profile.md','פרופיל':'profile.md','תרופות':'medications.md','ציר הזמן':'timeline.md','יומן תסמינים':'symptoms.md','תסמינים':'symptoms.md','שאלות פתוחות':'open-questions.md','שאלות':'open-questions.md','ממצאים מאנשי מקצוע':'professional-review.md','ממצאים':'professional-review.md','תיבת קליטה':'inbox.md'};
+var OLD_TITLE='הרשומה שלי', OLD_UPDATED='עודכן לאחרונה', OLD_ALLERGY='אלרגיות', OLD_PREVIOUS='קודם', OLD_ON_TOP='אלרגיות למעלה';
+var OLD_NOT_RECORDED='לא תועדו|לא תועד|טרם', OLD_NONE='אין אלרגיות ידועות|אין אלרגיות|אין ידועות|לא ידועות|אין|לא ידוע';
+var OLD_PERSON='שם(?:\\s*(?:מלא|תצוגה|להצגה))?|מי כאן|עבור מי(?:\\s*הרשומה)?|הרשומה של|של מי הרשומה|מתוחזק(?:ת)?\\s*בידי';
+/* HEBREW-ALIASES-END */
+
+var RECORDS=['profile.md','medications.md','timeline.md','symptoms.md','open-questions.md','professional-review.md','inbox.md'];
+/* The titles and the line under each: references/report-templates.md */
+var FILE_TO_SECTION={'profile.md':'My profile','medications.md':'Medications','timeline.md':'Timeline','symptoms.md':'Symptom log','open-questions.md':'Open questions','professional-review.md':'What professionals said','inbox.md':'Inbox'};
+var ABOUT={
+ 'profile.md':'Who this is for, and preferences. This file is yours. Tell me, or edit it yourself.',
+ 'medications.md':"**Allergies on top, always.** What's taken now, what was stopped and why. Nothing is deleted.",
+ 'timeline.md':'What happened and when. One line per event, newest first.',
+ 'symptoms.md':'The pattern matters more than a complete log. Missing days are normal.',
+ 'open-questions.md':'Everything waiting for the care team, including what they considered and set aside, with their reason in their words.',
+ 'professional-review.md':'Only what real professionals said, in their words. Empty here is real information, not a failure.',
+ 'inbox.md':'Everything not sorted yet: things dropped here, proposals, things for later. Nothing enters the records without a yes.'};
+function template(name){
+  if(!FILE_TO_SECTION[name]) return '# '+name+'\n';
+  return '# '+FILE_TO_SECTION[name]+'\n'+ABOUT[name]+'\n'+(name==='medications.md'?'Allergies: not recorded\n':'')+'Last updated: (not yet) · new\n';
+}
+/* Names a chat may use for the seven targets. The first word on each line is the
+   fixed one from references/records.md. The rest are close variants, on input only. */
+var NAMES={
+ 'symptoms.md':['Symptoms','Symptom','Symptom log','Symptoms log'],
+ 'timeline.md':['Timeline','Time line'],
+ 'medications.md':['Medications','Medication','Medication list','Meds','Medicines','Medicine'],
+ 'open-questions.md':['Questions','Question','Open questions','Open question'],
+ 'inbox.md':['Inbox','Intake box','Intake'],
+ 'profile.md':['Profile','My profile'],
+ 'professional-review.md':['Findings','Finding','What professionals said','Professional review','Professional findings']};
+function plainName(s){ return String(s).replace(/^[\s>#*\-\u2022]+/,'').replace(/[*`]/g,'').replace(/\.md\b/i,'')
+  .replace(/[:\uFF1A]\s*$/,'').replace(/[-_\s]+/g,' ').trim().toLowerCase(); }
+var LOOKUP=(function(){ var m=Object.create(null);
+  Object.keys(NAMES).forEach(function(file){ NAMES[file].concat(file).forEach(function(n){ m[plainName(n)]=file; }); });
+  Object.keys(OLD_NAMES).forEach(function(n){ m[plainName(n)]=OLD_NAMES[n]; });
+  return m; })();
+function fileFor(name){ return LOOKUP[plainName(name)]||null; }
+
+function two(n){ return (n<10?'0':'')+n; }
+function today(d){ d=d||new Date(); return d.getFullYear()+'-'+two(d.getMonth()+1)+'-'+two(d.getDate()); }
+
+function stripMd(s){ return s.replace(/\*\*(.+?)\*\*/g,'$1').replace(/\*(.+?)\*/g,'$1'); }
+var UPDATED_RE=new RegExp('^\\**(?:last updated|'+OLD_UPDATED+')','i');
+function isUpdated(l){ return UPDATED_RE.test(l.trim()); }
+
+/* my-record.md. Lines that belong to none of the seven parts are kept in lead and
+   written back, so a save never drops text a person put there. */
+function parseSingle(text){
+  var out={files:{}, lead:[]}, current=null;
+  String(text).split(/\r?\n/).forEach(function(l){
+    var m=l.match(/^##\s+(.+?)\s*$/), f=m&&fileFor(m[1]);
+    if(f && f!==current){ current=f; if(out.files[f]==null) out.files[f]=''; else out.files[f]+='\n'; return; }
+    if(current) out.files[current]+=l+'\n'; else out.lead.push(l);
+  });
+  Object.keys(out.files).forEach(function(f){ out.files[f]=out.files[f].replace(/^\n+/,'').replace(/\n$/,''); });
+===== END package/dashboard.html (2/5) =====
 
 ===== END PART 14 =====
 Next part: advolog-part-15.md

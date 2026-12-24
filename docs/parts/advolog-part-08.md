@@ -1,4 +1,4 @@
-Part 8 of 23. Open this part when asking for a public source, about a new medicine, or to check a combination of medicines.
+Part 8 of 24. Open this part when asking for a public source, about a new medicine, or to check a combination of medicines.
 Files in this part: package/skills/research/SKILL.md
 
 ===== FILE package/skills/research/SKILL.md =====

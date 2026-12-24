@@ -1,7 +1,156 @@
-Part 15 of 23. Open this part when using the dashboard. This part continues part 14. Read from part 13 through this part as one file.
-Files in this part: package/dashboard.html (3/4)
+Part 15 of 24. Open this part when using the dashboard. This part continues part 14. Read from part 13 through this part as one file.
+Files in this part: package/dashboard.html (3/5)
 
-===== FILE package/dashboard.html (3/4) =====
+===== FILE package/dashboard.html (3/5) =====
+  var seenTitle=false, seenUpdated=false;
+  out.lead=out.lead.filter(function(l){ var p=l.trim();
+    if(!seenTitle && (/^#\s+my record$/i.test(p) || p==='# '+OLD_TITLE)){ seenTitle=true; return false; }
+    if(!seenUpdated && isUpdated(p)){ seenUpdated=true; return false; }
+    return true; }).join('\n').trim();
+  return out;
+}
+function buildSingle(files,lead,date){
+  var parts=['# My record','Last updated: '+date+' · file',''];
+  if(lead) parts.push(lead,'');
+  RECORDS.forEach(function(name){ if(files[name]==null) return;
+    parts.push('## '+FILE_TO_SECTION[name], String(files[name]).replace(/\s+$/,''), ''); });
+  return parts.join('\n');
+}
+
+/* Each record opens with a title, a line or two about the file, then the Last updated
+   line. Entries are what comes after it. */
+function entryLines(text){ var lines=String(text||'').split('\n'), u=lines.findIndex(isUpdated);
+  return (u>=0?lines.slice(u+1):lines).filter(function(l){ l=l.trim();
+    if(!l||l[0]==='#') return false;                  /* blank lines and headings */
+    return !/^[-\u2013\u2014\s]*$/.test(l); }); }     /* dash placeholders already in people's files */
+
+/* The allergy line. Showing "not recorded" over a listed allergy is the worst thing this
+   page could do, so anything it can't read as "not recorded" or "none" shows as listed. */
+var ALLERGY_RE=new RegExp('^[\\s>*\\-\\u2022]*(?:(?:known |drug |medication )?allerg(?:y|ies)|'+OLD_ALLERGY+')\\s*\\**\\s*(\\(\\s*(?:previous|'+OLD_PREVIOUS+')\\s*\\))?\\s*\\**\\s*[:\\uFF1A]\\s*\\**\\s*(.*)$','i');
+var TAIL='\\s*(?:\\([^)]*\\))?\\s*[.\\-\\u2013\\u2014]*\\s*$';
+var NOT_RECORDED_RE=new RegExp('^(?:|(?:not|none) recorded(?: yet)?|not (?:asked|known|provided)(?: yet)?|not yet|unknown|n/?a|\\?|'+OLD_NOT_RECORDED+')'+TAIL,'i');
+var NONE_RE=new RegExp('^(?:none(?: known| reported)?|no(?: known)?(?: drug| medication| medicine| food)? allergies|nkd?a|'+OLD_NONE+')'+TAIL,'i');
+function allergyLine(l){ var m=String(l).match(ALLERGY_RE); if(!m) return null;
+  var v=m[2].trim().replace(/\*+$/,'').trim();
+  return {previous:!!m[1], value:v, state: NOT_RECORDED_RE.test(v)?'not-recorded':NONE_RE.test(v)?'none-known':'listed'}; }
+/* The line that counts: a listed allergy before "none known", and that before "not recorded". */
+function allergyIndex(lines){ var rank={'listed':3,'none-known':2,'not-recorded':1}, best=-1, top=0;
+  lines.forEach(function(l,i){ var a=allergyLine(l); if(a && !a.previous && rank[a.state]>top){ top=rank[a.state]; best=i; } });
+  return best; }
+/* listed, none-known, not-recorded, or check: no readable allergy line, but the file speaks of one */
+function allergyState(text){ var lines=String(text||'').split('\n'), i=allergyIndex(lines);
+  var a=i>-1?allergyLine(lines[i]):null;
+  if(a && a.state!=='not-recorded') return {state:a.state, value:a.value};
+  var other=lines.some(function(l,n){ var p=stripMd(l).trim();
+    if(n===i || /^allergies on top/i.test(p) || p.indexOf(OLD_ON_TOP)===0) return false;
+    var b=allergyLine(l); if(b && b.state==='not-recorded') return false;
+    return /allerg|anaphyla/i.test(p) || p.indexOf(OLD_ALLERGY)>-1; });
+  return {state: other?'check':'not-recorded', value:''}; }
+
+/* The update block: <target> + · <entry>. A line that starts with a target, or has the
+   plus sign, and still can't be read goes to orphans and is shown. It never vanishes. */
+function parseSync(text){ var out={items:[], orphans:[]};
+  String(text||'').split(/\r?\n/).forEach(function(l){
+    var m=l.match(/^\s*(\S[^+]*?)\s*\+\s*·\s*(.+?)\s*$/), f=m&&fileFor(m[1]);
+    if(f) out.items.push({file:f, label:FILE_TO_SECTION[f], entry:m[2].replace(/`$/,'')});
+    else if(m) out.orphans.push(l.trim());
+    else { var s=l.match(/^([^+·:]+)[+·:]/); if(s && fileFor(s[1])) out.orphans.push(l.trim()); }
+  });
+  return out; }
+
+/* Who the record is about, from labeled lines in the profile */
+var PERSON_RE=new RegExp('^\\s*[-*]?\\s*(?:(?:full |display |first |last |preferred )?name|about|patient|(?:this )?record (?:is )?(?:of|for|about)|whose record(?: this is)?|who this is for|for|maintained[- ]?by|'+OLD_PERSON+')\\s*[:\\uFF1A]\\s*(.+)$','i');
+function looksLikeName(n){ var w=n.split(/\s+/);
+  return n.length>1 && w.length<=4 && w.every(function(x){ return /^[\p{Lu}\p{Lo}]/u.test(x); }) &&
+    !/^(?:not|self|me|myself|none|unknown|mom|dad|mother|father)\b/i.test(n) && !(new RegExp('^(?:'+OLD_NOT_RECORDED+')')).test(n); }
+function subjectNames(profile){ var out=[];
+  String(profile||'').split('\n').forEach(function(l){ var m=stripMd(l).match(PERSON_RE); if(!m) return;
+    m[1].replace(/\([^)]*\)/g,' ').split(/[,;·]|\s\u2014\s|\s\u2013\s|\.\s|\sand\s/).forEach(function(n){
+      n=n.trim().replace(/["\u201C\u201D\u00AB\u00BB]/g,'').replace(/\.$/,'');
+      if(looksLikeName(n) && out.indexOf(n)<0) out.push(n); }); });
+  return out; }
+
+/* Identifiers for a person to review. Ranges {s,e,t,on} over the raw text. There is no
+   checksum to lean on in the US, so this marks shapes and labels, and it can miss. */
+var DASH='[-\\u2010-\\u2015\\u2212]';
+var STATES='A[LKZR]|C[AOT]|D[CE]|FL|GA|GU|HI|I[ADLN]|K[SY]|LA|M[ADEINOST]|N[CDEHJMVY]|O[HKR]|P[AR]|RI|S[CD]|T[NX]|UT|V[AIT]|W[AIVY]|'+
+  'Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New (?:Hampshire|Jersey|Mexico|York)|(?:North|South) (?:Carolina|Dakota)|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming|Puerto Rico';
+var ZIP='(?:'+STATES+'),?\\s+\\d{5}(?:-\\d{4})?(?!\\d)';
+/* Names that are also everyday words are matched only with a capital letter. */
+var WORD_NAMES=/^(?:april|art|august|bill|chase|dawn|drew|faith|frank|gene|grace|hope|jack|joy|june|mark|may|pat|penny|ray|rich|rob|rose|sue|summer|will)$/i;
+function scrubDetect(tx,names){
+  var R=[];
+  function push(s,e,t){ if(e>s) R.push({s:s,e:e,t:t,on:true}); }
+  /* marks the first group when there is one (the value after a label), else the whole match */
+  function scan(re,t,ok){ var m; re.lastIndex=0; while((m=re.exec(tx))!==null){
+    var v=m[1]===undefined?m[0]:m[1], e=m.index+m[0].length;
+    if(!ok||ok(v)) push(e-v.length,e,t); if(m.index===re.lastIndex) re.lastIndex++; } }
+  var SEP='[ \\t]*(?:is\\b|[:#=\\uFF1A])?[ \\t]*\\n?[ \\t]*#?[ \\t]*';
+  var VALUE='([A-Za-z0-9*][A-Za-z0-9*/-]*(?: (?=[A-Za-z/-]*\\d)[A-Za-z0-9/-]+)*)';
+  function hasDigit(v){ return v.length>2 && /\d/.test(v); }
+  /* Social Security number: the shape, a masked one, or anything numeric after the label */
+  scan(new RegExp('(?<![\\w-])[\\dXx*\\u2022]{3}(?:'+DASH+'|[ .])[\\dXx*\\u2022]{2}(?:'+DASH+'|[ .])\\d{4}(?![\\w])','g'),'ssn');
+  scan(/\b(?:SSN|SS ?#|social security(?: (?:number|no\.?|#))?)(?: ending in|,? last (?:four|4)(?: digits)?)?[ \t]*(?:is\b|[:#=])?[ \t]*\n?[ \t]*(\d[\d \-]{2,}\d)/gi,'ssn');
+  /* Medicare number: the 11-character format published at cms.gov (read 2026-12-24), dashes optional */
+  scan(/(?<![A-Za-z0-9])[1-9][AC-HJKMNP-RT-Y][AC-HJKMNP-RT-Y0-9]\d[- ]?[AC-HJKMNP-RT-Y][AC-HJKMNP-RT-Y0-9]\d[- ]?[AC-HJKMNP-RT-Y]{2}\d{2}(?![A-Za-z0-9])/gi,'mbi');
+  scan(new RegExp('\\b(?:medicare (?:id|number|no\\.?|#|beneficiary identifier)|MBI|HICN)(?![A-Za-z])'+SEP+VALUE,'gi'),'mbi',hasDigit);
+  /* labeled member, group, account, claim, record and similar numbers: the value is marked, the label stays */
+  scan(new RegExp('\\b(?:member|subscriber|enrollee|insured|beneficiary|policy(?:holder)?|group|grp|plan|insurance|medicaid|account|acct\\.?|claim|invoice|bill|statement|(?:medical |health )?record|chart|patient|case|encounter|visit|admission|accession|order|reference|ref\\.?|confirmation|(?:prior )?auth(?:orization)?|referral|appeal|rx|prescription|driver\'?s? license|license|passport|device|serial)[ \\t]*(?:/[ \\t]*[a-z]+[ \\t]*)?(?:id(?:entification)?(?: (?:number|no\\.?|#))?|number|num\\.?|no\\.?|nbr\\.?|#)(?![A-Za-z])'+SEP+VALUE,'gi'),'num',hasDigit);
+  scan(new RegExp('\\b(?:MRN|Rx ?BIN|Rx ?PCN|Rx ?GRP|Rx ?Group)\\b'+SEP+VALUE,'gi'),'num',hasDigit);
+  scan(/\b(?:member|subscriber|policy|group|account|acct\.?|claim|medical record|chart|case|reference|authorization|ID)[ \t]*[:#]?[ \t]*([A-Za-z]{0,4}-?\d[\dA-Za-z-]{4,})/gi,'num',function(v){ return !/^\d{4}-\d{2}-\d{2}$/.test(v); });
+  /* date of birth, only with its label: other dates are the record itself */
+  var MONTH='(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?';
+  scan(new RegExp('\\b(?:date of birth|birth ?date|birth ?day|d\\.?o\\.?b\\.?|born(?: on| in)?)[ \\t]*(?:\\([^)\\n]*\\))?[ \\t]*(?:is\\b|[:=\\uFF1A])?[ \\t]*\\n?[ \\t]*('+
+    '\\d{1,4}[ ]?[/.\\-][ ]?\\d{1,2}[ ]?[/.\\-][ ]?\\d{1,4}|'+MONTH+' \\d{1,2}(?:st|nd|rd|th)?,? \\d{4}|\\d{1,2}(?:st|nd|rd|th)? '+MONTH+',? \\d{4}|'+MONTH+' \\d{4}|\\d{4}|\\d{8})(?!\\d)','gi'),'dob');
+  /* phones: ten digits in the US shapes, and seven only after a label */
+  scan(/(?<![\w-])(?:\+?1[-. ]?)?(?:\(\d{3}\)[ -]?|[2-9]\d{2}[-.\u2010-\u2015 ]?)[2-9]\d{2}[-.\u2010-\u2015 ]?\d{4}(?:,? ?(?:x|ext\.?|extension) ?\d{1,6})?(?!\d)/gi,'phone');
+  scan(/(?<![\w+])\+\d{1,3}[ -]?\(?\d[\d() -]{6,}\d/g,'phone');
+  scan(/\b(?:phone|tel|telephone|cell|mobile|home|work|fax|call(?: me)?(?: at)?)\.?[ \t]*[:#]?[ \t]*(\d{3}[-. ]\d{4})(?!\d)/gi,'phone');
+  scan(/[A-Za-z0-9._%+'-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,'email');
+  /* street, PO box, and city with state and ZIP */
+  var UNIT='(?:,?[ ]+(?:Apt|Apartment|Unit|Suite|Ste|Floor|Fl|Rm|Room|#)\\.?[ ]*#?[A-Za-z0-9-]+)?';
+  var CITY='(?:,?\\s+[A-Z][A-Za-z.\'-]+(?: [A-Z][A-Za-z.\'-]+){0,3},?\\s+'+ZIP+')?';
+  var KIND='(?:Street|St|Avenue|Ave|Av|Road|Rd|Boulevard|Blvd|Lane|Ln|Drive|Dr(?!\\.?\\s+[A-Z][a-z]+\\b(?!,?\\s+(?:'+STATES+')\\b))|Court|Ct|Circle|Cir|Place|Pl|Terrace|Ter|Way|Parkway|Pkwy|Highway|Hwy|Trail|Trl|Square|Sq|Loop|Alley|Plaza|Pike|Turnpike|Crescent|Cove|Run|Ridge|STREET|ST|AVENUE|AVE|ROAD|RD|BLVD|LANE|LN|DRIVE|DR|COURT|CT|WAY)\\b\\.?';
+  scan(new RegExp('(?<![\\w/.\\-])\\d{1,6}(?:-?[A-Z]|-\\d{1,4})? (?:(?:[NSEW]|[NS][EW]|North|South|East|West)\\.? )?(?:(?:[A-Z][A-Za-z.\'-]*|\\d{1,3}(?:st|nd|rd|th|ST|ND|RD|TH)) ){1,4}'+KIND+'(?: (?:[NSEW]|[NS][EW])\\b)?'+UNIT+CITY,'g'),'addr');
+  scan(/(?<![\w\/.\-])\d{1,6} [a-z]{3,}(?: [a-z]{3,})? (?:street|avenue|road|boulevard|lane|court)\b/g,'addr');
+  scan(new RegExp('\\b(?:Broadway|Route|Rte|Highway|Hwy|County Road|RR) \\d{1,5}\\b'+UNIT+CITY,'g'),'addr');
+  scan(new RegExp('\\bP\\.? ?O\\.? ?Box \\d+'+CITY,'gi'),'addr');
+  scan(new RegExp('(?:[A-Z][A-Za-z.\'-]+(?: [A-Z][A-Za-z.\'-]+){0,2},[ ]*)?\\b'+ZIP,'g'),'addr');
+  scan(/\bzip(?: code)?[ \t]*(?:is\b|[:=])?[ \t]*(\d{5}(?:-\d{4})?)(?!\d)/gi,'addr');
+  scan(/(?<![\w-])\d{5}-\d{4}(?![\w-])/g,'addr');
+  /* a long run of digits with no label is rarely anything else */
+  scan(/(?<![\w.-])\d{9,}(?![\w-])/g,'num');
+  /* names: whole words, with or without 's, full name first */
+  var words=[];
+  String(names||'').split(/[,;·\n]/).forEach(function(n){ n=n.trim(); if(!n) return;
+    var parts=n.split(/\s+/); if(parts.length>1) words.push(parts);
+    parts.forEach(function(w){ w=w.replace(/^[^\p{L}]+|[^\p{L}]+$/gu,''); if(w.length>1) words.push([w]); }); });
+  function rx(w){ return w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/['\u2019]/g,"['\\u2019]"); }
+  words.forEach(function(parts){
+    var one=parts.length===1&&WORD_NAMES.test(parts[0]);
+    scan(new RegExp('(?<![\\p{L}\\p{M}\\p{N}_])'+parts.map(rx).join('\\s+(?:\\p{Lu}\\.?\\s+)?')+'(?![\\p{L}\\p{M}\\p{N}_])','giu'),'name',
+      function(v){ return !one || /^\p{Lu}/u.test(v); }); });
+  /* overlaps join into one mark, named after the longer one, so no tail is left showing */
+  R.sort(function(a,b){ return a.s-b.s || (b.e-b.s)-(a.e-a.s); });
+  var out=[];
+  R.forEach(function(r){ var p=out[out.length-1];
+    if(p && r.s<p.e){ if(r.e-r.s>p.e-p.s) p.t=r.t; if(r.e>p.e) p.e=r.e; }
+    else out.push(r); });
+  return out;
+}
+/* PURE-END */
+
+function $(id){return document.getElementById(id)}
+var t; function toast(m){var e=$('toast'); e.textContent=m; e.style.opacity=1; clearTimeout(t); t=setTimeout(function(){e.style.opacity=0},4000);}
+var COPY_TOAST="Copied. Paste it into your project's main chat.";
+function copyText(tx,done){ navigator.clipboard.writeText(tx).then(function(){toast(done)},function(){prompt('Copy this text yourself:',tx)}); }
+
+/* @anchor: theme */
+$('themeBtn').onclick=function(){var r=document.documentElement, d=r.getAttribute('data-theme')==='dark';
+  r.setAttribute('data-theme', d?'light':'dark'); this.textContent=d?'Dark mode':'Light mode';};
+
+/* @anchor: tabs */
+document.querySelectorAll('.tab').forEach(function(b){ b.onclick=function(){
   document.querySelectorAll('.tab').forEach(function(x){x.setAttribute('aria-selected', x===b)});
   document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on')});
   $('v-'+b.dataset.v).classList.add('on');
@@ -29,192 +178,27 @@ document.querySelectorAll('[data-msg]').forEach(function(b){
 });
 $('msgCopy').onclick=function(){
   var text=($('msgOut').value||'').trim();
-  if(!text){ toast('קודם כותבים, או בוחרים ניסוח.'); return; }
-  navigator.clipboard.writeText(text).then(function(){toast(COPY_TOAST)},function(){prompt('העתקה ידנית:',text)});
+  if(!text){ toast('Write something first, or insert one of the three.'); return; }
+  copyText(text,COPY_TOAST);
 };
 document.querySelectorAll('[data-chk]').forEach(function(b){
-  b.onclick=function(){ var t=b.getAttribute('data-chk');
-    navigator.clipboard.writeText(t).then(function(){toast(COPY_TOAST)},function(){prompt('העתקה ידנית:',t)}); };
+  b.onclick=function(){ copyText(b.getAttribute('data-chk'),COPY_TOAST); };
 });
 
 /* @anchor: connect, the guided first step */
 if(!window.showDirectoryPicker){
   $('connectBtn').disabled=true;
-  $('gateMsg').innerHTML='<b>הדפדפן הזה לא תומך בגישה לתיקיות.</b> הלוח מיועד למחשב: פותחים את הקובץ בכרום או באדג׳ במחשב. בטלפון ממשיכים בשיחה, עם הקובץ my-record.md.';
+  $('gateMsg').innerHTML='<b>This browser can\'t open a folder.</b> The dashboard is made for a computer: open this file in Chrome or Edge there. On a phone, keep working in the chat, with my-record.md.';
 }
 async function connectWith(handle){
   dir=handle;
   await loadAll(); $('gate').hidden=true; $('v-board').classList.add('on'); $('exportBtn').disabled=false;
-  toast('מחובר. הרשומות נקראו.');
+  if(!loadNote) toast('Connected. Your records are loaded.'); else toast(loadNote);
 }
 $('connectBtn').onclick=async function(){
   var h; try{ h=await window.showDirectoryPicker({mode:'readwrite'}); }
   catch(e){
-    if(e && e.name==='AbortError') $('gateMsg').textContent='הבחירה בוטלה. אפשר לנסות שוב.';
-    else $('gateMsg').textContent='לא הצלחנו לחבר את התיקייה. נסו כרום או אדג׳ על מחשב. אפשר להמשיך לעבוד דרך השיחה בלבד.';
-    return;
-  }
-  await connectWith(h);
-};
-/* drop-to-connect: dropping the records folder is the same grant, one motion (§9.2 one-step care) */
-document.addEventListener('dragover',function(ev){ ev.preventDefault(); });
-document.addEventListener('drop',async function(ev){
-  ev.preventDefault();
-  if(dir || !ev.dataTransfer || !ev.dataTransfer.items || !ev.dataTransfer.items.length) return;
-  var it=null; for(var i=0;i<ev.dataTransfer.items.length;i++){ if(ev.dataTransfer.items[i].kind==='file'){ it=ev.dataTransfer.items[i]; break; } }
-  if(!it || !it.getAsFileSystemHandle) return;
-  var h=await it.getAsFileSystemHandle();
-  if(!h || h.kind!=='directory'){ toast('זו לא תיקייה, גוררים את תיקיית הרשומות עצמה.'); return; }
-  if(h.queryPermission && await h.queryPermission({mode:'readwrite'})!=='granted'
-     && h.requestPermission && await h.requestPermission({mode:'readwrite'})!=='granted'){
-    toast('אין הרשאת כתיבה לתיקייה, אפשר לנסות דרך «בחירת התיקייה».'); return; }
-  await connectWith(h);
-});
-async function ensure(name){ if(singleFile){ if(files[name]==null) files[name]=TEMPLATES[name]||('# '+name+'\n'); return files[name]; } var h=await dir.getFileHandle(name,{create:true});
-  var f=await h.getFile(); var tx=await f.text();
-  if(!tx.trim()){ tx=TEMPLATES[name]||('# '+name+'\n'); await write(name,tx,true); }
-  files[name]=tx; return tx; }
-var singleFile=false;
-var SECTION_TO_FILE={'הפרופיל שלי':'profile.md','הפרופיל':'profile.md','תרופות':'medications.md','ציר הזמן':'timeline.md','יומן תסמינים':'symptoms.md','שאלות פתוחות':'open-questions.md','ממצאים מאנשי מקצוע':'professional-review.md','ממצאים':'professional-review.md','תיבת קליטה':'inbox.md'};
-var FILE_TO_SECTION={'profile.md':'הפרופיל שלי','medications.md':'תרופות','timeline.md':'ציר הזמן','symptoms.md':'יומן תסמינים','open-questions.md':'שאלות פתוחות','professional-review.md':'ממצאים מאנשי מקצוע','inbox.md':'תיבת קליטה'};
-function parseSingle(text){
-  files={};
-  var lines=text.split('\n'), current=null, buf=[];
-  function flush(){ if(!current) return; var file=SECTION_TO_FILE[current]; if(file) files[file]=buf.join('\n').replace(/^\n+/,''); }
-  for(var i=0;i<lines.length;i++){
-    var m=lines[i].match(/^##\s+(.+?)\s*$/);
-    if(m && SECTION_TO_FILE[m[1].trim()]){ flush(); current=m[1].trim(); buf=[]; }
-    else if(current) buf.push(lines[i]);
-  }
-  flush();
-}
-async function flushSingle(){
-  var parts=['# הרשומה שלי','עודכן לאחרונה: '+today()+' · קובץ',''];
-  for(var i=0;i<RECORDS.length;i++){
-    var name=RECORDS[i];
-    if(files[name]==null) continue;
-    parts.push('## '+FILE_TO_SECTION[name]);
-    parts.push(String(files[name]).replace(/\s+$/,''));
-    parts.push('');
-  }
-  var h=await dir.getFileHandle('my-record.md',{create:true});
-  var w=await h.createWritable(); await w.write(parts.join('\n')); await w.close();
-}
-async function fileExists(name){ try{ await dir.getFileHandle(name); return true; }catch(e){ return false; } }
-async function write(name,text,silent){
-  files[name]=text;
-  if(singleFile){ await flushSingle(); if(!silent) toast('נשמר: my-record.md'); return; }
-  var h=await dir.getFileHandle(name,{create:true});
-  var w=await h.createWritable(); await w.write(text); await w.close();
-  if(!silent) toast('נשמר: '+name); }
-async function loadAll(){
-  singleFile=false;
-  var hasSingle=await fileExists('my-record.md');
-  var hasSeven=false;
-  for(var i=0;i<RECORDS.length;i++){ if(await fileExists(RECORDS[i])){ hasSeven=true; break; } }
-  if(hasSingle && !hasSeven){
-    singleFile=true;
-    var h=await dir.getFileHandle('my-record.md');
-    parseSingle(await (await h.getFile()).text());
-  } else {
-    if(hasSingle && hasSeven) toast('נמצאו גם שבעה קבצים וגם my-record.md. מוצגים שבעת הקבצים.');
-    for(var j=0;j<RECORDS.length;j++){ await ensure(RECORDS[j]); }
-  }
-  render(); }
-
-/* @anchor: render, simple honest views: entry-looking lines from each file */
-/* record files are plain text; each opens with the shared envelope (architecture §3.2):
-   title, one line saying what the file is, one line saying both ways to fill it, then the
-   `עודכן לאחרונה` line, entries follow. Key off that structure instead of matching the
-   inline template constant (which is abbreviated and drifts from the canonical envelope):
-   real entries are the lines AFTER `עודכן לאחרונה`. stripMd handles any **bold** the
-   canonical strings carry so nothing ever renders as literal asterisks. */
-function stripMd(s){ return s.replace(/\*\*(.+?)\*\*/g,'$1').replace(/\*(.+?)\*/g,'$1'); }
-function entryLines(name){ var lines=(files[name]||'').split('\n');
-  var u=lines.findIndex(function(l){ return /^עודכן לאחרונה/.test(l.trim()); });
-  var body = u>=0 ? lines.slice(u+1) : lines;
-  return body.filter(function(l){ l=l.trim();
-    if(!l||l[0]==='#') return false;              // blank lines and section headers
-    if(/^[-–—\s]*$/.test(l)) return false;        // emdash-keep: matches dash placeholders already in people's files
-    return true; }); }
-/* teaching empty states, each panel says what will appear here and how it arrives (P-47) */
-var EMPTIES={
- 'open-questions.md':'עדיין אין שאלות. הן ייוולדו בשיחה, כשמשהו שווה לשאול, הוא נכנס לכאן עם הנימוק שלו.',
- 'symptoms.md':'היומן ריק, וזה בסדר. רישום ראשון הוא משפט אחד בשיחה, «תרשמי שכאב לי הראש מהצהריים».',
- 'timeline.md':'ציר הזמן יתמלא מהשיחה, ביקור, ניסיון, מסמך. שורה לאירוע, החדש למעלה.',
- 'medications.md':'עוד לא תועדו תרופות. גם «לא לוקחת כלום» שווה שורה, והאלרגיות למעלה חשובות מכולן.',
- 'inbox.md':'ריק, הכול מסודר. מה שייקלט בדרך יחכה כאן עד המיון, ולא ילך לאיבוד.'};
-function fill(panelId, chipId, name, max){ var ls=entryLines(name), p=$(panelId); p.innerHTML='';
-  if(chipId) $(chipId).textContent=ls.length;
-  if(!ls.length){ var e=document.createElement('div'); e.className='empty';
-    e.textContent=EMPTIES[name]||'עדיין ריק, וזה בסדר גמור.'; p.appendChild(e); return; }
-  ls.slice(0,max||6).forEach(function(l){ var d=document.createElement('div'); d.className='item'; d.textContent=stripMd(l); p.appendChild(d); }); }
-async function render(){
-  fill('p-q','c-q','open-questions.md',5);
-  fill('p-sy','c-sy','symptoms.md',5);
-  fill('p-tl','c-tl','timeline.md',5);
-  fill('p-meds',null,'medications.md',6);
-  fill('p-inbox','c-inbox','inbox.md',5);
-  var al=(files['medications.md']||'').split('\n').find(function(l){return /^אלרגיות\s*[:：]/.test(l.trim())})||'אלרגיות: לא תועד';
-  al=al.trim();
-  /* three honest states: not recorded (nudge) · recorded none-known (calm) · recorded allergy (alert) */
-  var recorded=!/לא תועד/.test(al), noneKnown=recorded && /אין|לא ידוע/.test(al);
-  var b=$('allergyBanner'); b.classList.toggle('rec', recorded && !noneKnown);
-  var safe=document.createElement('span'); safe.textContent=al;
-  $('allergyTx').innerHTML= recorded? '<b>'+safe.innerHTML+'</b> · מוצג תמיד, בכל מסמך יוצא.' :
-    '<b>אלרגיות: לא תועד.</b> זה הפרט הבטיחותי הכי חשוב לרישום, אפשר להוסיף דרך השיחה בכל רגע.';
-  var rep=$('p-rep'); rep.innerHTML='';
-  try{ var rd=await dir.getDirectoryHandle('reports',{create:false}); var any=false;
-    for await (var e of rd.values()){ if(e.kind==='file'){ any=true; var d=document.createElement('div'); d.className='item'; d.textContent=e.name; rep.appendChild(d);} }
-    if(!any) rep.innerHTML='<div class="empty">אין עדיין דוחות. כשהשיחה תכין דף הכנה או סיכום, הוא יישמר בתיקיית reports ויופיע כאן.</div>';
-  }catch(e){ rep.innerHTML='<div class="empty">אין עדיין דוחות. כשהשיחה תכין דף הכנה או סיכום, הוא יישמר בתיקיית reports ויופיע כאן.</div>'; }
-}
-
-/* @anchor: sync-parse, the one friendly motion in */
-var TARGETS={'תסמינים':'symptoms.md','ציר הזמן':'timeline.md','תרופות':'medications.md','שאלות':'open-questions.md','תיבת קליטה':'inbox.md','פרופיל':'profile.md','ממצאים':'professional-review.md','ממצאים מאנשי מקצוע':'professional-review.md'};
-var pending=[];
-$('parseBtn').onclick=function(){
-  var lines=$('syncIn').value.split('\n'); pending=[]; var orphans=[]; $('pends').innerHTML='';
-  lines.forEach(function(l){ var m=l.match(/^\s*(\S[^+]*?)\s*\+\s*·\s*(.+)$/);
-    if(m && TARGETS[m[1].trim()]) pending.push({file:TARGETS[m[1].trim()], label:m[1].trim(), entry:m[2].trim()});
-    else if(m) orphans.push(l.trim()); });
-  if(!pending.length && !orphans.length){ $('syncNote').textContent='לא זוהו שורות עדכון בבלוק. הצורה: «תסמינים + · ...», אפשר גם לבקש מהשיחה בלוק חדש.'; return; }
-  $('syncNote').textContent= pending.length? 'שום דבר עוד לא נכתב, כל פריט מחכה להחלה.' : '';
-  $('applyAllBtn').hidden=!pending.length;
-  pending.forEach(function(p,i){ var d=document.createElement('div'); d.className='pend';
-    /* SECURITY: p.label/p.entry are AI-produced, user-pasted text, render as text, never
-       as markup (textContent, not innerHTML), so a crafted delta line cannot inject active
-       HTML into a page that holds read/write handles to the record folder. */
-    var sp=document.createElement('span'); sp.textContent=p.label+': '+p.entry; d.appendChild(sp);
-    d._pending=p;  /* bind the card to its own pending object so Apply-all never pairs by index */
-    var b=document.createElement('button');
-    b.className='btn sm'; b.textContent='החלה'; b.onclick=function(){ applyOne(p,d); }; d.appendChild(b); $('pends').appendChild(d); });
-  /* lossless, said aloud: delta-looking lines with an unrecognized target never vanish silently */
-  orphans.forEach(function(l){ var d=document.createElement('div'); d.className='pend err';
-    d.textContent='היעד לא זוהה, הפריט לא ייכנס לבד: «'+l+'», אפשר לבקש בלוק מתוקן, או להכניס דרך השיחה.'; $('pends').appendChild(d); });
-};
-/* @anchor: sync-apply, insert after the updated-line; lossless on failure */
-/* the note under the pending list must stay true after partial applies: count the cards
-   still carrying a pending object (same filter as Apply-all) and speak to what remains */
-function notePending(){
-  var left=[].slice.call(document.querySelectorAll('#pends .pend')).filter(function(c){return c._pending;}).length;
-  $('syncNote').textContent= left? 'נכתב רק מה שהוחל; מה שכאן עדיין ממתין להחלה.' : '';
-  $('applyAllBtn').hidden=!left;
-}
-async function applyOne(p,card){
-  try{
-    var tx=files[p.file]||await ensure(p.file); var ls=tx.split('\n');
-    if(ls.indexOf(p.entry)>-1){ /* deduplicated (P-46): the same pasted block twice never doubles an entry */
-      card.remove(); notePending(); toast('כבר ברשומות, לא הוכפל'); return; }
-    /* the allergy field (P-48): one canonical, always-current line at the top of medications.md ,
-       an incoming אלרגיות line UPDATES it (never stacks a second field); a previously recorded
-       value is kept aloud on an אלרגיות (קודם) line, so nothing is ever deleted */
-    if(p.file==='medications.md' && /^אלרגיות\s*[:：]/.test(p.entry)){
-      var ai=ls.findIndex(function(l){return /^אלרגיות\s*[:：]/.test(l.trim())});
-      if(ai>-1){
-        /* a value already in the field's history is a stale block riding again, never regress the field */
-        var val=function(l){return l.replace(/^אלרגיות(?:\s*\(קודם\))?\s*[:：]\s*/,'').trim()};
-===== END package/dashboard.html (3/4) =====
+===== END package/dashboard.html (3/5) =====
 
 ===== END PART 15 =====
 Next part: advolog-part-16.md

@@ -1,4 +1,4 @@
-Part 10 of 23. Open this part when preparing a page for the doctor, or when asking about a health fund or a right. This part continues part 9. Read the two parts as one file.
+Part 10 of 24. Open this part when preparing a page for the doctor, or when asking about a health fund or a right. This part continues part 9. Read the two parts as one file.
 Files in this part: package/references/israel-system.md
 
 ===== FILE package/references/israel-system.md =====
