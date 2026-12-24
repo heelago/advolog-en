@@ -17,7 +17,7 @@ Read `profile.md`, `medications.md`, `open-questions.md`, `symptoms.md` and `tim
 
 This reads the whole record. The recommended default is enough for an ordinary page. If the record conflicts with itself, or the visit is a hard decision, offer once to consult Fable. One plain line, the reason in that line. Do not switch it yourself. The ordinary default stays. Then continue either way. Express prep does not make this offer.
 
-Build `reports/YYYY-MM-DD-prep-<visit>.md` from the skeleton in `references/report-templates.md`. A field they were not asked about stays off the sheet. Never write «לא תועד» for it. If they answered, use their words. Questions come from the ledger. A stale ledger gets a questions pass first. Patterns are observations, not interpretations. Every clinical fact traces to a record entry.
+Build `reports/YYYY-MM-DD-prep-<visit>.md` from the skeleton in `references/report-templates.md`. A field they were not asked about stays off the sheet. Never write "not recorded" for it. If they answered, use their words. Questions come from the ledger. A stale ledger gets a questions pass first. When the visit includes a scheduled test or procedure, one standing question for the office or the plan can join: has this been authorized, or does it need a referral, and for exactly what? It comes from `references/us-system.md`. Never answer it here. Patterns are observations, not interpretations. Every clinical fact traces to a record entry.
 
 A thin record is still a real page: the allergy line and one good question already work. Urgent signs come first under core §8. Never delay care for a sheet. If they later want the sheet, keep the urgent line at the top.
 

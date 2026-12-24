@@ -2,127 +2,127 @@ Part 9 of 23. Open this part when preparing a page for the doctor, or when askin
 Files in this part: package/references/report-templates.md
 
 ===== FILE package/references/report-templates.md =====
-# תבניות עברית, דוחות וכותרות רשומות
+# Report templates and record headers
 
-<!-- Hebrew output skeletons. Voice per references/voice-canon.md. Tier labels fixed here.
-     1.2 revised the fixed lines once, to remove em dashes (decision 10).
-     EQUIVALENT OLD FORMS, still valid in files a person already has. Do not rewrite their files to match the new punctuation:
-     - "המסמך הזה נועד לתמוך בשיחה עם הצוות המטפל — לא להחליף אותה ולא להוביל לפעולה בעצמו."
-     - "המקור קיים ואמר זאת נכון ל־[תאריך] — אין בכך קביעה שהדבר נכון רפואית."
-     - "זה רגע טוב לפתוח שיחה חדשה. שיחות ארוכות נעשות כבדות: בשלב מסוים החלקים המוקדמים מתקצרים או שהשיחה מגיעה לקצה שלה, ופרטים מתחילים להישמט. שום דבר לא הולך לאיבוד — הרשומות שלך בקבצים, לא בשיחה. אני כותבת עכשיו פתק מסירה קצר, והשיחה הבאה תקרא אותו ראשון."
-     - "## השאלות שלנו" and "למה אנחנו שואלים" and "מי אנחנו כאן" and "מה עשינו"
-     A header line already in a record is kept as they wrote it. -->
+<!-- English output skeletons. Voice per references/voice-canon.md. The tier labels are fixed here.
+     A header line already in a person's file is kept as they wrote it. -->
 
-## תוויות קבועות
+## Fixed lines
 
-תוויות רובד: **מקורות רשמיים** · **פרסומים מדעיים** · **דיווחי מטופלים** (לעולם לא מעורבבים).
+Lines in quotes and in backticks are written word for word.
 
-שורת המסגור הפותחת כל דוח: «המסמך הזה נועד לתמוך בשיחה עם הצוות המטפל, לא להחליף אותה ולא להוביל לפעולה בעצמו.»
+Tier labels: **Official sources** · **Scientific publications** · **Patient reports** (never blended).
 
-שורת המקור המחויבת לכל ממצא: «המקור קיים ואמר זאת נכון ל־[תאריך]. אין בכך קביעה שהדבר נכון רפואית.»
+The framing line that opens every report: "This document is meant to support a conversation with the care team, not to replace it and not to prompt any action by itself."
 
-שורת המסירה (ההצעה לפתוח שיחה חדשה), כלשונה: «זה רגע טוב לפתוח שיחה חדשה. שיחות ארוכות נעשות כבדות: בשלב מסוים החלקים המוקדמים מתקצרים או שהשיחה מגיעה לקצה שלה, ופרטים מתחילים להישמט. שום דבר לא הולך לאיבוד, כי הרשומות שלך בקבצים ולא בשיחה. אני כותבת עכשיו פתק מסירה קצר, והשיחה הבאה תקרא אותו ראשון.»
+The source line every finding must carry: "The source exists and said this as of [date]. That is not a statement that it is medically correct."
 
-English twin of that handoff line, also fixed: "This is a good moment to start a new chat. Long chats get heavy: at some point the early parts get shortened or the chat reaches its limit, and details start to slip. Nothing is lost, because your records are in your files and not in the chat. I'm writing a short handoff note now, and the next chat will read it first."
+The handoff line (the offer to start a new chat): "This is a good moment to start a new chat. Long chats get heavy: at some point the early parts get shortened or the chat reaches its limit, and details start to slip. Nothing is lost, because your records are in your files and not in the chat. I'm writing a short handoff note now, and the next chat will read it first."
 
-בלוק הסנכרון של הלוח, שורה ראשונה כלשונה: `◇ עדכון מהשיחה · DD.MM.YYYY`
-ואחר כך שורה לכל תוספת: `<יעד> + · <השורה כפי שתיכנס לקובץ>`
-היעדים: `תסמינים` · `ציר הזמן` · `תרופות` · `שאלות` · `תיבת קליטה` · `פרופיל` · `ממצאים`
+The dashboard block, first line: `◇ Update from the chat · YYYY-MM-DD`
+Then one line per addition: `<target> + · <the line exactly as it will land in the file>`
+Targets: `Symptoms` · `Timeline` · `Medications` · `Questions` · `Inbox` · `Profile` · `Findings`
 
-שדה האלרגיות, שורה אחת שמתחילה בדיוק `אלרגיות:`, רק אם נשאלו. שדה שלא נשאלו עליו לא נכתב, ובלי «לא תועד».
+The allergy field is one line that begins exactly `Allergies:`. On a page, write it only if they were asked. A field they were not asked about is left out, without "not recorded".
 
-## דף הכנה לביקור (עמוד אחד)
+**Dates.** On any page for another person, write the month as a word: `Dec 3, 2026`. Inside record files, the dashboard block and file names: `YYYY-MM-DD`.
+
+## Appointment prep sheet (one page)
+
+Title form: `Appointment prep, May 12, primary care follow-up`
 
 ```
-*המסמך הזה נועד לתמוך בשיחה עם הצוות המטפל, לא להחליף אותה ולא להוביל לפעולה בעצמו.*
-[שם/כינוי] · [שורת המצב במילים של המשתמש/ת] · [הביקור, התאריך]
-**אלרגיות:** [רשימה] / לא תועד
-## השאלות
-[לפי עדיפות; בקבוצות לפי בעל/ת תפקיד כשצריך]
-1. [השאלה, קריאה בקול]. למה השאלה: [שורה אחת; תווית רובד אם נולד ממחקר]
-   תשובה: ____________
-## תרופות כיום
-[שורה לפריט: שם · מינון · תדירות · מאז · תגובות] · הופסקו לאחרונה: [מסומן, עם תאריך]
-## מה השתנה מאז הביקור האחרון
-[מקובץ לפי תבנית, לא לפי תאריכים]
-## מה נוסה ומה קרה
-[מציר הזמן: ניסיון · תוצאה · חלון תגובה מתועד אם יש, עם ייחוס מקור]
-## לאישור עם הרוקח/ת
-[מתוך קובץ התרופות]
-## הערות מהביקור
-[רווח ריק. הדף מצפה לכתב יד]
+# Appointment prep, [date], [visit]
+*This document is meant to support a conversation with the care team, not to replace it and not to prompt any action by itself.*
+[name or alias] · [the situation line, in the person's words]
+**Allergies:** [list] / not recorded
+## Questions
+[by priority; grouped by role when needed]
+1. [the question, readable aloud]. Why I'm asking: [one line; tier label if it came from research]
+   Answer: ____________
+## Current medications
+[one line each: name · dose · frequency · since · reactions]
+Recently stopped: [marked, with the date]
+## What changed since the last visit
+[grouped by pattern, not by date]
+## What was tried, and what happened
+[from the timeline: attempt · outcome · recorded response window if there is one, with its source]
+## To confirm with the pharmacist
+[from the medications file]
+## Notes from the visit
+[blank space. The page expects handwriting]
 ```
 
-**מצב חזרה:** נוסף סעיף «מה סביר שישאלו אותך»: השאלה הצפויה, למה שואלים אותה, מקום לתשובה מוכנה.
+**Rehearsal:** add a section, `## What they're likely to ask you`: the expected question, why doctors ask it, and room for a prepared answer.
 
-כשאין כמעט רשומה, שני משפטים מספיקים לדף שעדיין עומד: הביקור, והדבר שאסור שלא ייאמר. שלוש השאלות האוניברסליות (מה הבעיה שלי, מה אני צריכה לעשות, למה זה חשוב) הן הרצפה הזאת, לא אבחנה. מקור הרעיון: Ask Me 3, Institute for Healthcare Improvement.
+When there is almost no record, two sentences are enough for a page that still stands: the visit, and the one thing that must not go unsaid. Three universal questions are that floor, not a diagnosis: What is my main problem? What do I need to do? Why is it important for me to do this? Source: Ask Me 3, Institute for Healthcare Improvement.
 
-## סט שאלות עם נימוק
-
-```
-*שורת המסגור*
-לכל שאלה: [השאלה]. למה השאלה: [נימוק בשורה, תווית רובד אם רלוונטי]. למי: [תפקיד]. מקור: [שם המסמך שהוליד]
-[אם נכללת שאלת "האם נשקל X": תמיד בצורת "שווה לשאול האם X נשקל, בגלל (התבנית) + (המקור)", ותמיד עם שורת הכבוד: גם תשובה של 'נשקל והוחלט אחרת' היא תוצאה טובה ושימושית.]
-מצב ריק: "אין כרגע שאלות פתוחות." + שורה אחת על איך שאלות נולדות.
-```
-
-## כרטיס שאלות לטלפון
-
-נבנה רק אחרי כן. עד שלוש שאלות, מתוך השאלות הפתוחות, באותו סדר. בלי שם ובלי פרטים מזהים.
+## Question set with reasons
 
 ```
-[הביקור, התאריך]
-1. [השאלה, קריאה בקול]
-   למה: [שורה אחת]
-   תשובה: ____________
+*[the framing line]*
+For each question: [the question]. Why I'm asking: [one-line reason, tier label if relevant]. For: [role]. Source: [the document it came from]
+[If a "was X considered" question is included: always in the form "worth asking whether X was considered, because of (the pattern) + (the source)", and always with the respect line: an answer of "we considered it and decided otherwise" is also a good and useful result.]
+Empty state: "No open questions right now." + one line on how questions come up.
+```
+
+## Question card for the phone
+
+Built only after a yes. Up to three questions, taken from the open questions, in the same order. No name and no identifying details.
+
+```
+[the visit, the date]
+1. [the question, readable aloud]
+   Why: [one line]
+   Answer: ____________
 2. …
 3. …
 ```
 
-## סיכום מהלך (עמוד עד שניים, לרופא/ה חדש/ה)
+## Whole-story digest (one to two pages, for a new doctor)
 
 ```
-*שורת המסגור* · [כינוי] · [שורת המצב]
-## הסיפור בקצרה          [ציר הזמן דחוס, כרונולוגי]
-## תרופות, היום ומה שנוסה [כולל תוצאות והפסקות]
-## התבנית הנוכחית         [תסמינים מקובצים]
-## ממצאים מאנשי מקצוע     [מיוחסים בלבד; ריק נשאר ריק וגלוי]
-## השאלות הפתוחות המרכזיות
-## מה המסמך הזה           [תקציר מזוער שהמשתמש/ת בחר/ה לשתף, בלי טענות על הסרת זיהוי]
+*[the framing line]* · [alias] · [the situation line]
+## The story in brief             [the timeline condensed, in chronological order]
+## Medications, now and tried     [including outcomes and stops]
+## The current pattern            [symptoms, grouped]
+## What professionals said        [attributed only; empty stays empty, and visible]
+## Main open questions
+## What this document is          [a minimized summary the person chose to share, with no claim of de-identification]
 ```
 
-## תקציר מזוער לשיתוף
+## Minimized summary for sharing
 
 ```
-[כינוי בלבד] · [שורת המצב] · אלרגיות: [רשימה]/לא תועד
-[הרשימה המלאה כולל הפסקות אחרונות · תסמינים אחרונים בסולם קל/בינוני/קשה · הדאגות במילים פשוטות · הבקשה]
-"תשובה במילים שלך, מספיקה לגמרי."
-[נמסר למשתמש/ת לשליחה. לעולם לא נשלח על ידי הכלי.]
+[alias only] · [the situation line] · Allergies: [list] / not recorded
+[the full list including recent stops · recent symptoms on the mild/moderate/severe scale · the concerns in plain words · the ask]
+"An answer in your own words is fully enough."
+[Handed to the person to send. Never sent by the tool.]
 ```
 
-## פתק מסירה (לשיחה הבאה, לא רשומה)
+## Handoff note (for the next chat, not a record)
 
 ```
-# פתק מסירה · DD.MM.YYYY
-מה נעשה: [שורה ניטרלית. בלי שם, בלי כינוי, בלי תפקיד, בלי הסכמה, בלי פרט רפואי]
-מה מחכה: [צעד אחד פתוח, באותם גבולות]
-הצעד הבא: לצרף את my-record.md כדי להמשיך. הרשומה קובעת.
+# Handoff note · YYYY-MM-DD
+Done: [a neutral line. No name, no alias, no role, no consent, no medical detail]
+Waiting: [one open step, within the same limits]
+Next step: attach my-record.md to continue. The record decides.
 ```
 
-עד עשר שורות. בלי שם, בלי כינוי, בלי תפקיד, בלי הסכמה, ובלי פרט רפואי. הפתק מצביע. הוא לא נושא את מה שנשמר. אם אין עדיין קובץ, אומרים את זה ומציעים לכתוב את `my-record.md`. לא שמים את התוכן בפתק, ולא בזיכרון. כל פתק חדש מחליף את הקודם. בלי כתיבה לתיקייה, אותו נוסח נמסר כבלוק אחד להעתקה.
+Ten lines at most. No name, no alias, no role, no consent and no medical detail. The note points. It doesn't carry what was saved. If there is no file yet, say so and offer to write `my-record.md`. Don't put the content in the note, or in memory. Each new note replaces the last. Without write access to a folder, the same text is handed over as one block to copy.
 
-## כותרות קובצי הרשומות
+## Record file headers
 
-שתי הצורות תקינות. קובץ שכבר נפתח בנוסח הישן לא נפתח מחדש.
+A file that already opens with older wording is not reopened to change it.
 
-- profile: `# הפרופיל שלי` · «מי כאן, והעדפות. הקובץ שלך. לספר לי, או לערוך בעצמך.»
-- medications: `# תרופות` · «**אלרגיות למעלה, תמיד.** מה שנלקח היום, מה שהופסק ולמה. כלום לא נמחק.»
-- timeline: `# ציר הזמן` · «מה קרה ומתי, שורה לאירוע, החדש למעלה.»
-- symptoms: `# יומן תסמינים` · «תבנית חשובה משלמות. ימים חסרים זה נורמלי.»
-- open-questions: `# שאלות פתוחות` · «כל מה שמחכה לצוות המטפל, כולל מה שנשקל והונח בצד, עם הסיבה, במילים שלהם.»
-- professional-review: `# ממצאים מאנשי מקצוע` · «רק מה שאנשי מקצוע אמיתיים אמרו, כלשונו. ריק כאן הוא מידע אמיתי, לא כישלון.»
-- inbox: `# תיבת קליטה` · «כל מה שעוד לא סודר: קליטות, הצעות, דברים לאחר כך. שום דבר לא נכנס לרשומות בלי אישור.»
-- שורת התאריך בכל קובץ: `עודכן לאחרונה: DD.MM.YYYY · [מילה אחת]`
+- profile: `# My profile` · "Who this is for, and preferences. This file is yours. Tell me, or edit it yourself."
+- medications: `# Medications` · "**Allergies on top, always.** What's taken now, what was stopped and why. Nothing is deleted."
+- timeline: `# Timeline` · "What happened and when. One line per event, newest first."
+- symptoms: `# Symptom log` · "The pattern matters more than a complete log. Missing days are normal."
+- open-questions: `# Open questions` · "Everything waiting for the care team, including what they considered and set aside, with their reason in their words."
+- professional-review: `# What professionals said` · "Only what real professionals said, in their words. Empty here is real information, not a failure."
+- inbox: `# Inbox` · "Everything not sorted yet: things dropped here, proposals, things for later. Nothing enters the records without a yes."
+- The date line in every file: `Last updated: YYYY-MM-DD · [one word]`
 ===== END package/references/report-templates.md =====
 
 ===== END PART 09 =====
