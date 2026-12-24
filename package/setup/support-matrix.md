@@ -1,7 +1,7 @@
 # Support matrix
 
 <!-- What was checked for this edition, and what wasn't. Fact rows live in platform-facts.md.
-     This file does not name a model. The dashboard row is filled after the last read-through. -->
+     This file does not name a model. -->
 
 **Version 1.0.0, adapted from the Hebrew edition 2.1.0.**
 
@@ -9,7 +9,7 @@
 |---|---|
 | Package and site files | Built and checked with `tools/build.py` and `tools/check.py`, Dec 24, 2026 |
 | US facts | Read at official pages through a page reader. Each one in `references/us-system.md` has its link and date |
-| Dashboard | [BUILDER: opened on a computer with an invented record, date after stage 13] |
+| Dashboard | Opened in Chrome on a Mac with an invented record on Dec 24, 2026. Saving to a real folder and opening it on a phone: not yet tried |
 | Conversations in English | None were run |
 | Setup in Claude, ChatGPT or Grok Bot | Not walked for this edition |
 | Project Instructions field | Never confirmed to hold 7,000 characters, in any language |

@@ -11,7 +11,7 @@ The dashboard is one file, `dashboard.html`, that sits in your records folder. I
 
 **The dashboard is made for a computer.** It needs a browser that can open a folder, such as Chrome or Edge on a computer. On a phone, work in the chat with one record file, `my-record.md`.
 
-**Status of this edition:** its parsing and text cleanup are checked with `tools/dash_check.mjs` on an invented record. Opened on a computer: not yet. Opened on a phone: no.
+**Status of this edition:** its parsing and text cleanup are checked with `tools/dash_check.mjs` on an invented record. Opened in Chrome on a Mac on Dec 24, 2026, with an invented record in a real folder: it showed the record. Saving to a real folder: not yet tried. Opened on a phone: no.
 
 **You don't need the dashboard.** Everything also works in the chat alone. If this feels like too much, keep talking to your assistant, and it will help you save one file at a time.
 
@@ -103,7 +103,7 @@ It doesn't use the network. It doesn't send anything to anyone. It doesn't delet
 # Support matrix
 
 <!-- What was checked for this edition, and what wasn't. Fact rows live in platform-facts.md.
-     This file does not name a model. The dashboard row is filled after the last read-through. -->
+     This file does not name a model. -->
 
 **Version 1.0.0, adapted from the Hebrew edition 2.1.0.**
 
@@ -111,7 +111,7 @@ It doesn't use the network. It doesn't send anything to anyone. It doesn't delet
 |---|---|
 | Package and site files | Built and checked with `tools/build.py` and `tools/check.py`, Dec 24, 2026 |
 | US facts | Read at official pages through a page reader. Each one in `references/us-system.md` has its link and date |
-| Dashboard | [BUILDER: opened on a computer with an invented record, date after stage 13] |
+| Dashboard | Opened in Chrome on a Mac with an invented record on Dec 24, 2026. Saving to a real folder and opening it on a phone: not yet tried |
 | Conversations in English | None were run |
 | Setup in Claude, ChatGPT or Grok Bot | Not walked for this edition |
 | Project Instructions field | Never confirmed to hold 7,000 characters, in any language |

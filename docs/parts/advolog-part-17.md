@@ -43,11 +43,16 @@ async function flushSingle(){
 }
 async function fileExists(name){ try{ await dir.getFileHandle(name); return true; }catch(e){ return false; } }
 async function write(name,text,silent){
+  var before=files[name];
   files[name]=text;
-  if(singleFile){ await flushSingle(); if(!silent) toast('Saved: my-record.md'); return; }
-  var h=await dir.getFileHandle(name,{create:true});
-  var w=await h.createWritable(); await w.write(text); await w.close();
-  if(!silent) toast('Saved: '+name); }
+  try{
+    if(singleFile) await flushSingle();
+    else { var h=await dir.getFileHandle(name,{create:true});
+      var w=await h.createWritable(); await w.write(text); await w.close(); }
+  }catch(e){ /* not on disk, so not in memory either: a second try must not find it "already in the records" */
+    if(before===undefined) delete files[name]; else files[name]=before;
+    throw e; }
+  if(!silent) toast('Saved: '+(singleFile?'my-record.md':name)); }
 async function loadAll(){
   singleFile=false; singleLead=''; loadNote='';
   var hasSingle=await fileExists('my-record.md');
@@ -212,7 +217,6 @@ function scrubRender(){
   var leg=$('scrubLeg'); leg.innerHTML=''; leg.hidden=false;
   var total=0; Object.keys(SCRUB_LABELS).forEach(function(t){ if(counts[t]){ total+=counts[t];
     var s=document.createElement('span'); s.textContent=SCRUB_LABELS[t]+' · '+counts[t]; leg.appendChild(s); }});
-  if(!total){ var s=document.createElement('span'); s.textContent='No identifiers found. It can miss some, so read the text yourself.'; leg.appendChild(s); }
 ===== END package/dashboard.html (4/5) =====
 
 ===== END PART 17 =====

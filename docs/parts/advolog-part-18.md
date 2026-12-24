@@ -2,6 +2,7 @@ Part 18 of 25. Open this part when using the dashboard. This part continues part
 Files in this part: package/dashboard.html (5/5)
 
 ===== FILE package/dashboard.html (5/5) =====
+  if(!total){ var s=document.createElement('span'); s.textContent='No identifiers found. It can miss some, so read the text yourself.'; leg.appendChild(s); }
   $('scrubOut').querySelectorAll('mark').forEach(function(mk){ mk.onclick=function(){
     var r=scrubRanges[+mk.dataset.i]; r.on=!r.on; scrubRender(); };});
   $('scrubCopyBtn').hidden=false; $('scrubNote').hidden=false;
