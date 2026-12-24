@@ -72,10 +72,14 @@
 <div class="waypoints"><a href="#does">What Advolog does</a><a href="#sources">Sources</a></div></div>
 <svg aria-hidden="true" focusable="false" class="scene" viewBox="0 0 460 294"><use href="assets/guide-art.svg#months"/></svg></div></div>
 <div class="wrap reading">
-<!-- Film slot. Stays hidden until the film is placed. -->
-<div class="film" id="film-film1" hidden>
-  <!-- film:film1 --><!-- /film:film1 -->
-  <p id="film-film1-text">Film, 43 seconds, music and captions, no voice. A patient waits weeks for an appointment and forgets the one question. The next time, the question is typed into the chat that night, and it's on the page at the visit.</p>
+<div class="film" id="film-film1">
+<!-- film:film1 -->
+  <video controls preload="none" playsinline width="720" height="1280" poster="media/film1-poster.jpg" src="media/film1-web.mp4" aria-labelledby="film-film1-title" aria-describedby="film-film1-text"></video>
+  <div>
+    <p class="film-title" id="film-film1-title">This time, I asked</p>
+    <p id="film-film1-text">Film, 43 seconds, music and captions, no voice. A patient waits weeks for an appointment and forgets the one question. The next time, the question is typed into the chat that night, and it's on the page at the visit.</p>
+  </div>
+<!-- /film:film1 -->
 </div>
 <div class="story"><p>Everyone says AI can help. But for it to really help, you have to write it instructions, organize files, and remember what you already told it. It is almost a career change into tech, and nobody should have to do that while sick or caring for someone. Advolog does that work once, for you, and you just talk.</p></div>
 <nav class="jump four" aria-label="On this page">

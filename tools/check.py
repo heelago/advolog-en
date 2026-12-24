@@ -580,7 +580,7 @@ def _link_target(path: Path, href: str) -> Path | None:
 
 
 def check_links(errors: list[str]) -> None:
-    href_re = re.compile(r'(?:href|src)="([^"]+)"')
+    href_re = re.compile(r'(?:href|src|poster)="([^"]+)"')
     pages = list((ROOT / "docs").glob("*.html"))
     pages += list((ROOT / "package").glob("*.html"))
     for path in pages:
