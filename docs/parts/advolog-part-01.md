@@ -1,6 +1,5 @@
-חלק 1 מתוך 30. קוראים את החלק הזה במלואו בתחילת השיחה. כאן החוקה, הגבולות, והקול.
-Read this part fully at the start. It holds the constitution, the limits, and the voice.
-הקבצים בחלק הזה: package/core.md, package/references/voice-canon.md
+Part 1 of 23. Read this part fully at the start. It holds the constitution, the limits, and the voice.
+Files in this part: package/core.md, package/references/voice-canon.md
 
 ===== FILE package/core.md =====
 # Advolog constitution
@@ -135,4 +134,4 @@ A wish that crosses a wall gets a gentle no. A version check only reads one publ
 ===== END package/references/voice-canon.md =====
 
 ===== END PART 01 =====
-החלק הבא: advolog-part-02.md
+Next part: advolog-part-02.md

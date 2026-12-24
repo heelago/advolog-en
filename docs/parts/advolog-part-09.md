@@ -1,6 +1,5 @@
-חלק 9 מתוך 30. פותחים את החלק הזה כשמכינים דף לרופא, או כששואלים על קופה וזכות.
-Open this part when preparing a page for the doctor, or when asking about a health fund or a right.
-הקבצים בחלק הזה: package/references/report-templates.md
+Part 9 of 23. Open this part when preparing a page for the doctor, or when asking about a health fund or a right.
+Files in this part: package/references/report-templates.md
 
 ===== FILE package/references/report-templates.md =====
 # תבניות עברית, דוחות וכותרות רשומות
@@ -127,4 +126,4 @@ English twin of that handoff line, also fixed: "This is a good moment to start a
 ===== END package/references/report-templates.md =====
 
 ===== END PART 09 =====
-החלק הבא: advolog-part-10.md
+Next part: advolog-part-10.md

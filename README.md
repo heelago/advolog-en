@@ -1,71 +1,71 @@
 # Advolog
 
-Advolog עוזרת למטופלים ולמלווים להגיע לרופא עם עמוד אחד מסודר: מה קרה, מה נוסה, ואילו שאלות חשוב לשאול. הקבצים נפתחים ב־Claude, ב־ChatGPT או בעוזר האישי שכבר יש לכם. השיחות נשמרות בחשבון הזה. לא מאבחנת, לא ממליצה על טיפול, לא שירות חירום.
+Advolog helps patients and caregivers walk into an appointment with one orderly page: what happened, what was tried, and which questions are worth asking. The files open in the Claude, ChatGPT, or personal agent you already have. The chats stay in that account. It does not diagnose, recommend treatment, or handle emergencies.
 
-לא צריך ללמוד רפואה כדי להגיע לרופא מוכנים.
+You shouldn't have to study medicine to walk into an appointment prepared.
 
-## איך מתחילים
+## How to start
 
-אם כבר התקנתם את הערכה, היא לא תתעדכן מעצמה. כדי לעבור לגרסה 2.1.0, שמרו עותק של הרשומה שלכם והשתמשו בהנחיות ובקבצים מאותה גרסה. התבנית של Grok Bot מתעדכנת בנפרד.
+Existing installations do not update automatically. To switch to version 1.0.0, back up your record and use instructions and files from that same version. The Grok Bot template updates separately.
 
-**סוכן עם תיקייה, הדרך הראשונה.** נותנים לסוכן כמו Claude Code, Codex או Grok Bot גישה לתיקייה אחת והרשאה להוריד אליה. הוא מוריד את החבילה, פותח אותה ועושה את כל השאר. הטקסט הקצר להעתקה: [`docs/start.html`](docs/start.html).
+**An agent with a folder, the first path.** Give an agent such as Claude Code, Codex, or Grok Bot access to one folder and permission to download into it. It downloads the package, unpacks it, and does the rest. The short text to copy: [`docs/start.html`](docs/start.html).
 
-**צ׳אט רגיל.** כשעוד לא נבחר כלי, Claude הוא המשטח הראשי. בודקים אם יש פרויקט Claude: שיחה ראשית אחת, והיא מפעילה את העבודה בצד. שיחה ארוכה אחת נעשית כבדה. אם המסך עדיין מראה פרויקט עם שדה הנחיות, גם זה עובד. לא מורידים zip ביד.
+**A plain chat.** When no tool is picked yet, Claude is the primary surface. Check whether you have a Claude Project: one main conversation, and it starts the side work. One long session gets heavy. If the screen still shows a project with an Instructions field, that still works. You do not download a zip by hand.
 
-מדביקים את הבלוק העברי ב־`package/web/setup-from-repo.md` בשיחה חדשה. העוזרת שואלת אם לקרוא את החבילה הציבורית. <!-- switch:flow-readme-he -->אחר כך שואלים כמה לשתף, ואיפה להתחיל.<!-- /switch:flow-readme-he -->
+Paste the English block in `package/web/setup-from-repo.md` into a new chat. The assistant asks whether to read the public package. <!-- switch:flow-readme-en -->Then you are asked how much to share, and where to start.<!-- /switch:flow-readme-en -->
 
-אם לעוזרת אין גישה לאינטרנט: מדביקים את `package/core.md` (עד 7,000 תווים) ומעלים את `package/web/advolog-modules.md`. ה־zip נשאר גיבוי לתיקייה שכבר מורידים ביד.
+If the assistant cannot open the web: paste `package/core.md` (at most 7,000 characters) and upload `package/web/advolog-modules.md`. The zip remains a fallback for a folder you already download by hand.
 
-הפירוט, והספירה שטרם נמדדה בריצה חיה: [`docs/start.html`](docs/start.html).
+Details, including counts that have not yet been measured on a live run: [`docs/start.html`](docs/start.html).
 
-## מה אפשר לבקש
+## What you can ask
 
-במילים רגילות: דף לתור מחר, שאלות עם נימוק, רישום של מה שכואב, סידור כשאין כוח, מכתב מהקופה, סיפור לרופא חדש, עדכון אחרי הפסקה. הרשימה: [`docs/gallery.html`](docs/gallery.html).
+In ordinary words: a page for tomorrow's visit, questions with a reason, a line about what hurts, a place to drop things when organizing is too much, a letter from the health fund, the story for a new doctor, a catch-up after a gap. The list: [`docs/gallery.html`](docs/gallery.html).
 
-## העקרונות שלא מתגמשים
+## The principles that do not bend
 
-- שאלות, לעולם לא עצות: שום אבחנה, שום המלצה טיפולית, שום מינון.
-- רובדי ראיות מסומנים תמיד, לעולם לא מעורבבים: **מקורות רשמיים · פרסומים מדעיים · דיווחי מטופלים**.
-- שום ציטוט מומצא. מקור שאי אפשר לאמת מושמט, בקול.
-- ברגעי מצוקה: משאבים אמיתיים (101 · ער"ן 1201 · סה"ר), בלי שיטות, בלי בהלה.
-- המשתמש/ת בשליטה, והכלי לעולם לא שולח דבר.
+- Questions, never advice: no diagnosis, no treatment recommendation, no dose.
+- Evidence tiers always labeled, never blended: **Official sources · Scientific publications · Patient reports**.
+- No invented citation. What cannot be verified is dropped, out loud.
+- In distress: real resources (in Israel: 101, ERAN 1201, Sahar), no methods, no alarm.
+- The user decides, and the tool never sends anything.
 
-## פרטיות
+## Privacy
 
-שלוש שורות: שום דבר לא מגיע אל Advolog. השיחות נשמרות אצל החברה שכבר יש לכם. הערכה מוסיפה הרגלים, לא הבטחת סודיות. [כל הפרטים](docs/privacy.html).
+Three lines: nothing reaches Advolog. Conversations stay with the company you already use. The toolkit adds habits, not a promise of secrecy. [The full page](docs/privacy.html).
 
-## על המפתחת
+## About the developer
 
-את Advolog בנתה הילה גורן, PhD. במסגרת [h2eapps](https://h2eapps.com/about) היא מפתחת כלים פתוחים שעובדים בלי מומחיות טכנית ובלי להחליף שיקול דעת אנושי.
+Advolog was built by Heela Goren, PhD. Through [h2eapps](https://h2eapps.com/about) she builds open tools that work without technical expertise and without replacing human judgment.
 
-## תודות ומקורות השראה
+## Credits
 
-Advolog לא נבנתה בחלל ריק. אלה העבודות שהיא נשענת עליהן, ועוד כמה שכדאי להכיר.
+Advolog was not built in a vacuum. These are the works it draws on, and a few more worth knowing.
 
-**ש־Advolog נשענת עליהן**
+**Advolog draws on**
 
-- [כל־זכות](https://www.kolzchut.org.il/he/): מאגר המידע החינמי על זכויות תושבי ישראל והדרך למימושן. העמודים שלו הם המקור לשכבה הישראלית של Advolog, למשל תרופות שאינן בסל וביטוח בריאות פרטי.
-- [Ask Me 3](https://www.ihi.org/resources/tools/ask-me-3-good-questions-your-good-health) של Institute for Healthcare Improvement: שלוש שאלות לכל ביקור. הן הרצפה של דף ההכנה כשאין עדיין כמעט רשומה.
-- [QuestionBuilder](https://www.ahrq.gov/questions/question-builder/index.html) של AHRQ: אפליקציה חינמית להכנת שאלות לפני ביקור, שהמידע בה נשאר במכשיר. הרעיון של שאלה שאפשר לתרגל מגיע משם.
-- [Patients Use AI](https://patientsuseai.substack.com/) של Dave deBronkart: כתיבה של מטופלים על שימוש ב־AI מול מערכת הבריאות. הרעיון של רשימת בקשות פשוטות ומוכחות בעמוד «מה אפשר לבקש» מגיע משם.
-- [Agent Skills](https://agentskills.io/specification): פורמט פתוח ליכולות של עוזרי AI. המיומנויות של Advolog כתובות בו.
+- [Kol Zchut](https://www.kolzchut.org.il/en/Main_Page): the free database of the rights of Israeli residents and how to exercise them. Its pages are the source for Advolog's Israel layer, for example drugs outside the basket and private health insurance.
+- [Ask Me 3](https://www.ihi.org/resources/tools/ask-me-3-good-questions-your-good-health), Institute for Healthcare Improvement: three questions for every visit. They are the floor of the prep sheet when there is hardly any record yet.
+- [QuestionBuilder](https://www.ahrq.gov/questions/question-builder/index.html), AHRQ: a free app for preparing questions before a visit, where what you enter stays on your device. The idea of a question you can rehearse comes from there.
+- [Patients Use AI](https://patientsuseai.substack.com/), Dave deBronkart: patient-led writing on using AI with the health system. The idea of a list of plain, proven requests on the "What you can ask" page comes from there.
+- [Agent Skills](https://agentskills.io/specification): an open format for AI assistant capabilities. Advolog's skills are written in it.
 
-**עבודות דומות שכדאי להכיר**
+**Similar work worth knowing**
 
-- [האגודה לזכויות החולה בישראל](https://www.patients-rights.org/): עמותה שנותנת מידע על זכויות רפואיות ומקבלת פניות לסיוע. כשצריך אדם ולא כלי, זו כתובת.
-- [CareGivers Israel](https://www.caregivers.org.il/): הארגון לבני משפחה מטפלים, עם מידע, ייעוץ וליווי אישי. קשור למסלול של מי שמתעדת בשביל מישהו קרוב.
-- [Open Notes Labs](https://www.opennotes.org/): מעבדה אקדמית שחוקרת מה קורה כשמטופלים קוראים את הרשומות שלהם. אותה אמונה: מי שקורא את הרשומה שלו מבין יותר ומגלה טעויות.
-- [AI Rights for Patients](https://lightcollective.org/2024/04/08/advocacy-leaders-publish-first-of-its-kind-governance-framework-for-artificial-intelligence-ai-rights-for-patients/) של Light Collective: מסגרת עקרונות ל־AI בבריאות, שנכתבה בידי מטופלים.
-- [Society for Participatory Medicine](https://participatorymedicine.org/): קהילה שמקדמת שותפות של מטופלים, מטפלים ואנשי מקצוע ברפואה.
-- [Fight Health Insurance](https://fighthealthinsurance.com/) ([קוד](https://github.com/fighthealthinsurance/fighthealthinsurance)): כלי חינמי שמנסח ערעור על דחייה של ביטוח בריאות בארצות הברית. אותו עיקרון: ה־AI מנסח, ואתם מחליטים ושולחים.
-- [Fasten](https://github.com/fastenhealth/fasten-onprem): מנהל רשומה רפואית אישית ומשפחתית בקוד פתוח, לאחסון עצמי. המאגר בארכיון. Advolog בחרה בקבצי טקסט פשוטים במקום חיבור למערכות.
-- [medical-appointment-advocate](https://github.com/mohitagw15856/pm-claude-skills/blob/main/skills/medical-appointment-advocate/SKILL.md): מיומנות פתוחה, באותו פורמט, להכנה לתור אצל רופא, בשבילכם או בשביל מישהו קרוב.
-- [F-Cancer](https://github.com/petergyang/fuck-cancer) של Peter Yang: מיומנות פתוחה, ברישיון MIT, לדף קצר על המטופל ולשאלות לתור, למי שמטפלת במישהו קרוב.
+- [Israel Patients' Rights Association](https://www.patients-rights.org/): a nonprofit that gives information on medical rights and takes requests for help. When you need a person, not a tool.
+- [CareGivers Israel](https://www.caregivers.org.il/): the organization for family caregivers, with information, counseling and personal guidance. Related to Advolog's path for keeping a record for someone close.
+- [Open Notes Labs](https://www.opennotes.org/): an academic lab studying what happens when patients read their own records. The same belief: people who read their record understand more and catch errors.
+- [AI Rights for Patients](https://lightcollective.org/2024/04/08/advocacy-leaders-publish-first-of-its-kind-governance-framework-for-artificial-intelligence-ai-rights-for-patients/), Light Collective: a governance framework for AI in health, written by patients.
+- [Society for Participatory Medicine](https://participatorymedicine.org/): a community promoting partnership between patients, caregivers and health professionals.
+- [Fight Health Insurance](https://fighthealthinsurance.com/) ([code](https://github.com/fighthealthinsurance/fighthealthinsurance)): a free tool that drafts appeals of US health insurance denials. The same principle: the AI drafts, you decide and send.
+- [Fasten](https://github.com/fastenhealth/fasten-onprem): an open-source, self-hosted personal and family medical record manager. The repository is archived. Advolog chose plain text files over system integrations.
+- [medical-appointment-advocate](https://github.com/mohitagw15856/pm-claude-skills/blob/main/skills/medical-appointment-advocate/SKILL.md): an open skill, in the same format, for preparing for a doctor's appointment, for yourself or someone you care for.
+- [F-Cancer](https://github.com/petergyang/fuck-cancer), Peter Yang: an open-source caregiver skill, MIT, for a one-page patient brief and appointment questions.
 
-אם אתם מכירים עבודה שחסרה כאן, אפשר לספר על כך ב־GitHub.
+Know of work that belongs here? Open an issue on GitHub.
 
-## רישיון
+## License
 
-MIT (`LICENSE`). הכלי אינו ייעוץ רפואי.
+MIT (`LICENSE`). This tool is not medical advice.
 
-גרסה 2.1.0. מה השתנה: [`CHANGELOG.md`](CHANGELOG.md). אנגלית: [`README.en.md`](README.en.md).
+Version 1.0.0. What changed: [`CHANGELOG.md`](CHANGELOG.md).

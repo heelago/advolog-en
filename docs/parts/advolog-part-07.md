@@ -1,6 +1,5 @@
-חלק 7 מתוך 30. פותחים את החלק הזה כשכותבים מכתב, או כשמסבירים מסמך.
-Open this part when writing a letter, or when explaining a document.
-הקבצים בחלק הזה: package/skills/bridge/SKILL.md, package/skills/paperwork/SKILL.md
+Part 7 of 23. Open this part when writing a letter, or when explaining a document.
+Files in this part: package/skills/bridge/SKILL.md, package/skills/paperwork/SKILL.md
 
 ===== FILE package/skills/bridge/SKILL.md =====
 ---
@@ -86,4 +85,4 @@ Identifiers in the document are never repeated into any output.
 ===== END package/skills/paperwork/SKILL.md =====
 
 ===== END PART 07 =====
-החלק הבא: advolog-part-08.md
+Next part: advolog-part-08.md

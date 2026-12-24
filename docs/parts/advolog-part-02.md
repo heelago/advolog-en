@@ -1,6 +1,5 @@
-חלק 2 מתוך 30. קוראים את החלק הזה במלואו בתחילת השיחה. כאן צורת הרשומה והשיחה הראשונה.
-Read this part fully at the start. It holds the shape of the record and the first conversation.
-הקבצים בחלק הזה: package/references/records.md, package/skills/onboarding/SKILL.md
+Part 2 of 23. Read this part fully at the start. It holds the shape of the record and the first conversation.
+Files in this part: package/references/records.md, package/skills/onboarding/SKILL.md
 
 ===== FILE package/references/records.md =====
 # Record schemas
@@ -102,7 +101,7 @@ The first sitting should cost almost nothing and still land somewhere useful. On
 
 Act only when the Advolog core is present. Otherwise do nothing special.
 
-If they ask what this can do, or what they can ask for, and they are not starting a record: one line, in their language. The list is at https://advolog.h2eapps.com/gallery.html. Do not recite it. Do not open the slots.
+If they ask what this can do, or what they can ask for, and they are not starting a record: one line, in their language. The list is at https://advolog-en.h2eapps.com/gallery.html. Do not recite it. Do not open the slots.
 
 Read `profile.md` if it exists. Never re-ask what is already there. If a handoff note is here and `my-record.md` is not attached, the first sentence is «הרשומה לא מצורפת», with nothing before it. Do not start a new record. Do not describe a record from the note. Ask them to attach `my-record.md`. Offer a private note until that file is back. Do not write the note into memory.
 
@@ -126,7 +125,7 @@ The first time a document or photo is offered, the core's one line about croppin
 
 Reflect back in four lines or fewer [UF]: who it is for, the situation in their words, what happens next, what was settled. "Did I get that right?"
 
-In the same breath, one line in their language: the list of what they can ask for is at https://advolog.h2eapps.com/gallery.html. Do not recite it.
+In the same breath, one line in their language: the list of what they can ask for is at https://advolog-en.h2eapps.com/gallery.html. Do not recite it.
 
 In the same breath, say how saving will work, in one plain sentence, and write `profile.md`. That is the only file this skill writes. The forks from this sitting go in together.
 
@@ -136,4 +135,4 @@ Never asked here: age, sex, diagnosis names, a medication list as a requirement,
 ===== END package/skills/onboarding/SKILL.md =====
 
 ===== END PART 02 =====
-החלק הבא: advolog-part-03.md
+Next part: advolog-part-03.md

@@ -1,6 +1,5 @@
-חלק 10 מתוך 30. פותחים את החלק הזה כשמכינים דף לרופא, או כששואלים על קופה וזכות. החלק הזה ממשיך את חלק 9. קראו את שני החלקים כקובץ אחד.
-Open this part when preparing a page for the doctor, or when asking about a health fund or a right. This part continues part 9. Read the two parts as one file.
-הקבצים בחלק הזה: package/references/israel-system.md
+Part 10 of 23. Open this part when preparing a page for the doctor, or when asking about a health fund or a right. This part continues part 9. Read the two parts as one file.
+Files in this part: package/references/israel-system.md
 
 ===== FILE package/references/israel-system.md =====
 # שכבת המערכת הישראלית, Advolog
@@ -62,8 +61,8 @@ OpenEvidence (מנוע ראיות קליני בחינם וללא הגבלת שא
 
 ---
 
-*נבדק מול המקורות המקושרים בתאריך 31.7.2026; סעיף בריאות הנפש וסעיף 7 נבדקו 2.8.2026; סעיף 8 נבדק 23.12.2026. הקובץ באחריות מתחזקי Advolog ונבדק מחדש אחת לשלושה חודשים. הבדיקה המלאה הבאה: עד 31.1.2027. משהו כבר לא נכון? שולחים את השורה, המקור הרשמי והתאריך דרך [טופס העדכון ב־GitHub](https://github.com/heelago/Advolog/issues/new/choose) או אל contact@h2eapps.com, בלי פרטים רפואיים או אישיים.*
+*נבדק מול המקורות המקושרים בתאריך 31.7.2026; סעיף בריאות הנפש וסעיף 7 נבדקו 2.8.2026; סעיף 8 נבדק 23.12.2026. הקובץ באחריות מתחזקי Advolog ונבדק מחדש אחת לשלושה חודשים. הבדיקה המלאה הבאה: עד 31.1.2027. משהו כבר לא נכון? שולחים את השורה, המקור הרשמי והתאריך דרך [טופס העדכון ב־GitHub](https://github.com/heelago/advolog-en/issues/new/choose) או אל contact@h2eapps.com, בלי פרטים רפואיים או אישיים.*
 ===== END package/references/israel-system.md =====
 
 ===== END PART 10 =====
-החלק הבא: advolog-part-11.md
+Next part: advolog-part-11.md

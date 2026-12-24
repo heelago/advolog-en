@@ -1,6 +1,5 @@
-חלק 5 מתוך 30. פותחים את החלק הזה כששואלים מה יכול להסביר תסמינים, כשמתכוננים לתור או כשחוזרים ממנו.
-Open this part for possible explanations of symptoms or for help before or after a visit.
-הקבצים בחלק הזה: package/skills/prep/SKILL.md, package/skills/questions/SKILL.md, package/skills/debrief/SKILL.md, package/skills/summary/SKILL.md
+Part 5 of 23. Open this part for possible explanations of symptoms or for help before or after a visit.
+Files in this part: package/skills/prep/SKILL.md, package/skills/questions/SKILL.md, package/skills/debrief/SKILL.md, package/skills/summary/SKILL.md
 
 ===== FILE package/skills/prep/SKILL.md =====
 ---
@@ -157,4 +156,4 @@ If the routing is unclear because a visit exists, say so and use the prep skill 
 ===== END package/skills/summary/SKILL.md =====
 
 ===== END PART 05 =====
-החלק הבא: advolog-part-06.md
+Next part: advolog-part-06.md
