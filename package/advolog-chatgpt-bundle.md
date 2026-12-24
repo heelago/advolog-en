@@ -1303,6 +1303,7 @@ When they say something like the lines below, read the named skill and follow it
 | I have no energy to organize. Can I just drop things here? | capture |
 | Look into this medication, with the sources labeled. | research |
 | My doctor suggested [medication name]. What's known about it, and what should I ask before I decide? | research, a new medicine |
+| I started a new medication this week. Check what the label says and what other patients report, and keep the two apart. | research, a new medicine |
 | Check this combination: [medication A], [medication B] and [supplement]. | research, check this combination; never "safe" |
 | I want the top three questions as a large card for my phone. | questions, a question card |
 | Is there a newer version of Advolog? | continuity, a newer version |
@@ -1315,15 +1316,19 @@ When they say something like the lines below, read the named skill and follow it
 | Help me sort what I dropped here earlier. | capture, sorting |
 | Make a dashboard update from what I logged today. | continuity, dashboard block |
 | My lab results showed up in my portal and one value is flagged. What should I ask? | paperwork and questions; no reading of the result |
+| I want to upload a screenshot of my results. What should I cover first? | paperwork, the line before the first upload |
 | I got an EOB that says "This is not a bill" and then a separate bill. Help me read them side by side. | paperwork and questions, from the US reference; do not say which is right or what is owed |
+| The bill is higher than what my EOB says I owe. Who do I ask, and what? | paperwork and questions, from the US reference; do not say which is right or what is owed |
 | My insurance denied the treatment. What does the letter say, and what should I ask? | paperwork and questions, from the US reference; the deadline comes only from the letter |
 | My doctor ordered an MRI and the imaging center says it needs prior authorization. What do I ask? | questions, from the US reference; do not decide coverage |
 | How do I find out whether my MRI was approved before I show up? | paperwork if there is a notice, and questions, from the US reference |
 | Before I schedule this procedure, what should I ask about cost? | questions, from the US reference; never state or estimate a price |
+| I don't have insurance right now. What can I ask for before a procedure? | questions, from the US reference; never state or estimate a price |
 | Do I need a referral to see a specialist on my plan? What do I ask? | questions, from the US reference |
 | I want a second opinion. What should I ask my insurance before I book? | questions, from the US reference; do not decide coverage |
 | Prepare the one-page story for the second-opinion doctor. | bridge |
 | The cardiologist is in a different health system and my primary care doctor can't see the notes. How do I get a copy? | questions, from the US reference |
+| Help me write a short request for my records from a hospital visit. | questions, from the US reference; a short draft they send, with no legal advice |
 | My dad lives in another state and his doctor's office won't tell me anything. What do I ask? | questions, from the US reference; do not decide who has a right to what |
 | The drug I was prescribed isn't on my plan's list. What do I ask? | questions, from the US reference; do not write the request or argue for it |
 | My doctor's office is writing a letter of medical necessity. Give them the facts and dates from my record. | bridge, the whole-story digest; material for their letter, not the letter |
