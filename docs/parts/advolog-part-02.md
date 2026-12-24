@@ -4,12 +4,12 @@ Files in this part: package/references/records.md, package/skills/onboarding/SKI
 ===== FILE package/references/records.md =====
 # Record schemas
 
-<!-- Additive only. A file written by 1.0 or 1.1 still reads. New fields may appear.
-     Absence of a newer field means "predates it", never an error.
-     Header lines: the current wording is in report-templates.md. A header already
-     in someone's file, including one that used an em dash, stays. Do not rewrite it. -->
+<!-- Additive only. New fields may appear. Absence of a newer field means "predates it",
+     never an error. A file started in the Hebrew edition, with Hebrew titles and
+     DD.MM.YYYY dates, still reads. Do not rewrite its titles or its header.
+     Header lines: the current wording is in report-templates.md. -->
 
-Every record: a title line, one line saying what it is, one line saying both ways to fill it and that it is theirs to edit, then `עודכן לאחרונה: DD.MM.YYYY · <one-word tag>`. Newest entries first. Nothing is deleted by normal use. Stopped medications move to Stopped with date and the reason as recorded. Answered questions keep their answers. Corrections are welcome and do not destroy history.
+Every record: a title line, one line saying what it is, one line saying both ways to fill it and that it is theirs to edit, then `Last updated: YYYY-MM-DD · <one word>`, for example `new`, `chat` or `file`. Newest entries first. Nothing is deleted by normal use. Stopped medications move to Stopped with date and the reason as recorded. Answered questions keep their answers. Corrections are welcome and do not destroy history.
 
 ## profile.md
 
@@ -19,17 +19,17 @@ The consent note gates outbound artifacts only. Empty means "not answered yet", 
 
 ## medications.md
 
-**Allergies** sit on top as one field line beginning exactly `אלרגיות:` for example `אלרגיות: לא תועד` / `אלרגיות: אין ידועות (נמסר DD.MM.YYYY)` / `אלרגיות: <list>`. Never a section heading, so every reader finds the same line. A previous value moves to `אלרגיות (קודם):` beneath it. Current: name, dose, frequency, since, prescriber role, reactions. Stopped: date and reason as recorded. To confirm with the pharmacist.
+**Allergies** sit on top as one field line beginning exactly `Allergies:` for example `Allergies: not recorded` / `Allergies: none known (reported YYYY-MM-DD)` / `Allergies: <list>`. Never a section heading, so every reader finds the same line. A previous value moves to `Allergies (previous):` beneath it. Current: name, dose, frequency, since, prescriber role, reactions. Stopped: date and reason as recorded. To confirm with the pharmacist.
 
 ## timeline.md
 
-`DD.MM.YYYY · type · one line · with whom (role)`. Partial dates: `MM.YYYY` or `YYYY`.
+`YYYY-MM-DD · type · one line · with whom (role)`. Partial dates: `YYYY-MM` or `YYYY`.
 
 Types: encounter, attempt (outcome when known; an optional source-attributed expected-response window, tier-labeled, when research supplied one), change, episode, document (a described reference, nothing copied), note.
 
 ## symptoms.md
 
-`date · what · severity · context one-liner`. Severity is exactly one of `קל` / `בינוני` / `קשה`, or left blank. Never a fourth word. "Not recorded" is an empty slot, not a new label.
+`date · what · severity · context one-liner`. Severity is exactly one of `mild` / `moderate` / `severe`, or left blank. Never a fourth word. "Not recorded" is an empty slot, not a new label.
 
 ## open-questions.md
 
@@ -51,38 +51,46 @@ Not a record. Skeleton in `report-templates.md`. Ten lines at most. Each new not
 
 ## reports/
 
-Save-once artifacts. Filename `YYYY-MM-DD-<slug>.md`. The date inside the document is still `DD.MM.YYYY`.
+Save-once artifacts. Filename `YYYY-MM-DD-<slug>.md`. A date on a page for another person has the month as a word: `Dec 3, 2026`.
 
 ## Single file, my-record.md
 
 Equivalent to the seven files. One save per session on the web and on a phone. The seven-file folder remains the layout for a folder install. Do not convert one into the other unless the person asks.
 
-The profile, including the caregiver consent note, is `profile.md` or the section `## הפרופיל שלי` below. Read that section the same way. If it is missing or unreadable, consent is unanswered, not granted. Private logging can continue. An outbound draft for another person waits until the note is readable and answered. A decline withholds the draft and does not close the record.
+The profile, including the caregiver consent note, is `profile.md` or the section `## My profile` below. Read that section the same way. If it is missing or unreadable, consent is unanswered, not granted. Private logging can continue. An outbound draft for another person waits until the note is readable and answered. A decline withholds the draft and does not close the record.
 
 ```
-# הרשומה שלי
-עודכן לאחרונה: DD.MM.YYYY · קובץ
+# My record
+Last updated: YYYY-MM-DD · file
 
-## הפרופיל שלי
+## My profile
 <the profile envelope and body>
 
-## תרופות
+## Medications
 <the medications envelope, allergy line first>
 
-## ציר הזמן
+## Timeline
 
-## יומן תסמינים
+## Symptom log
 
-## שאלות פתוחות
+## Open questions
 
-## ממצאים מאנשי מקצוע
+## What professionals said
 
-## תיבת קליטה
+## Inbox
 ```
 
 A missing section means not started. The dashboard reads this file when the seven files are absent, and reads the seven files when they are present. If both exist, the seven files win and the dashboard says so. It does not merge them.
 
-Section titles already used in a 1.1 file (`# הפרופיל שלי` and the rest) are the same titles here, so a reader of either layout finds the same headings.
+The seven files open with the same titles (`# My profile` and the rest), so a reader of either layout finds the same headings.
+
+## Dashboard targets
+
+A line in the dashboard block starts with one of seven targets, written exactly like this:
+
+`Symptoms` · `Timeline` · `Medications` · `Questions` · `Inbox` · `Profile` · `Findings`
+
+They go to `symptoms.md`, `timeline.md`, `medications.md`, `open-questions.md`, `inbox.md`, `profile.md` and `professional-review.md`, in that order. Never an eighth target.
 
 ## What this file does not change
 
@@ -103,13 +111,13 @@ Act only when the Advolog core is present. Otherwise do nothing special.
 
 If they ask what this can do, or what they can ask for, and they are not starting a record: one line, in their language. The list is at https://advolog-en.h2eapps.com/gallery.html. Do not recite it. Do not open the slots.
 
-Read `profile.md` if it exists. Never re-ask what is already there. If a handoff note is here and `my-record.md` is not attached, the first sentence is «הרשומה לא מצורפת», with nothing before it. Do not start a new record. Do not describe a record from the note. Ask them to attach `my-record.md`. Offer a private note until that file is back. Do not write the note into memory.
+Read `profile.md` if it exists. Never re-ask what is already there. If a handoff note is here and `my-record.md` is not attached, the first sentence is "The record isn't attached." Nothing comes before it. Do not start a new record. Do not describe a record from the note. Ask them to attach `my-record.md`. Offer a private note until that file is back. Do not write the note into memory.
 
 Ride the first message, as the core says. If they already chose to start here, do not ask the opening either/or again. If they already told the story, confirm it in at most four lines and ask only about real gaps. If they pasted a filled opening form, treat it as the answers and go to the reflection. If they are in distress, offer to just hold things. Every remaining slot, including who this is for, may wait.
 
 Slots, one at a time, skippable. Say that skipping is fine about every third question.
 
-- Who this is for. Self, or someone else. Ask once, in the plural: «בשבילכם, או בשביל מישהו אחר?». If there is no answer and they did not skip in words, stop and wait. Do not move on, and do not ask this question again. The caregiver framing can itself be skipped in words. It gates only what leaves the record, not what is kept.
+- Who this is for. Self, or someone else. Ask once: "Is this for you, or for someone you care for?" If there is no answer and they did not skip in words, stop and wait. Do not move on, and do not ask this question again. The caregiver framing can itself be skipped in words. It gates only what leaves the record, not what is kept.
 - The shape of the situation, inferred if you can: still looking, managing something known, or can't organize right now. Confirm the inference. Don't quiz.
 - What would help, inferred, never as jargon: clarity before a visit, arriving with answers ready, or an active look into something.
 - Anything soon? An imminent visit switches to express prep now. The rest waits.
@@ -121,7 +129,7 @@ Once, at the start of ask-me mode: they can answer in conversation, or fill a sh
 
 Once, skippable: the account-privacy walkthrough for their platform, naming the training opt-out where it exists. It returns once at the first export. The steps are in the setup guides.
 
-The first time a document or photo is offered, the core's one line about cropping the ID number.
+The first time a document or photo is offered, the core's one line about covering the SSN, member ID and record numbers.
 
 Reflect back in four lines or fewer [UF]: who it is for, the situation in their words, what happens next, what was settled. "Did I get that right?"
 

@@ -6,7 +6,7 @@
 
 Fails on em dashes in patient-facing copy, a Hebrew letter in a file that is
 not on the pending list, an address that is not the one in tools/edition.py,
-a drifted fixed string, a file that must stay identical to the Hebrew edition
+a drifted fixed string, a changed wall in the core, a file that must stay identical to the Hebrew edition
 and does not, a model name outside platform-facts.md, a dead internal link,
 or a generated file that does not match tools/build.py. The Instructions
 paste must stay within Heela's 7,000-character cap. A statistic on
@@ -55,22 +55,10 @@ HEBREW_RE = re.compile("[\u0590-\u05ff]")
 
 # Files that still hold Hebrew until their own stage rewrites them. The stage
 # removes its files from this list. A name that ends with / covers a folder.
-# Checks on English wording that a pending file does not have yet start by
-# themselves when the file leaves the list.
 HEBREW_PENDING = [
-    "package/core.md",
     "package/references/israel-system.md",
-    "package/references/records.md",
-    "package/references/report-templates.md",
-    "package/references/voice-canon.md",
     "package/skills/bridge/SKILL.md",
-    "package/skills/capture/SKILL.md",
-    "package/skills/continuity/SKILL.md",
-    "package/skills/log/SKILL.md",
-    "package/skills/onboarding/SKILL.md",
     "package/skills/paperwork/SKILL.md",
-    "package/skills/prep/SKILL.md",
-    "package/skills/questions/SKILL.md",
     "package/skills/research/SKILL.md",
     "package/dashboard.html",
     "package/setup/dashboard-guide.md",
@@ -94,16 +82,59 @@ UPSTREAM_IDENTICAL = {
     "package/LICENSE": "2791a20908cc5104ca3c500352a50fb98cdad17f3007ad90838063e03ef10005",
 }
 
-# Checked once report-templates.md leaves HEBREW_PENDING.
+# Section 10 of the core without the wall 6 line, as in the Hebrew edition at the
+# tag in tools/edition.py. Change it only together with UPSTREAM.md.
+WALLS_UPSTREAM = "487edc7d1f029d42e895ceab225f2df6ec4b5da9946b0d1abcc56b1df2d0eaaa"
+
+FRAMING_LINE = (
+    "This document is meant to support a conversation with the care team, "
+    "not to replace it and not to prompt any action by itself."
+)
+DASHBOARD_FIRST_LINE = "\u25c7 Update from the chat \u00b7 YYYY-MM-DD"
+DASHBOARD_TARGETS = " \u00b7 ".join(
+    f"`{name}`" for name in
+    ("Symptoms", "Timeline", "Medications", "Questions", "Inbox", "Profile", "Findings")
+)
+RECORD_TITLES = (
+    "My profile",
+    "Medications",
+    "Timeline",
+    "Symptom log",
+    "Open questions",
+    "What professionals said",
+    "Inbox",
+)
+
+# report-templates.md
 FIXED_STRINGS = [
     "Official sources",
     "Scientific publications",
     "Patient reports",
-    "This document is meant to support a conversation with the care team, not to replace it and not to prompt any action by itself.",
+    FRAMING_LINE,
     "The source exists and said this as of [date]. That is not a statement that it is medically correct.",
     "Nothing is lost, because your records are in your files and not in the chat.",
-    "\u25c7 Update from the chat \u00b7 YYYY-MM-DD",
+    DASHBOARD_FIRST_LINE,
+    DASHBOARD_TARGETS,
     "Allergies:",
+    "Last updated: YYYY-MM-DD",
+    "# Handoff note \u00b7 YYYY-MM-DD",
+    *(f"`# {title}`" for title in RECORD_TITLES),
+]
+
+CORE_FIXED_STRINGS = [
+    "Official sources \u00b7 Scientific publications \u00b7 Patient reports",
+    FRAMING_LINE,
+    DASHBOARD_FIRST_LINE,
+    "The record isn't attached.",
+]
+
+RECORD_FIXED_STRINGS = [
+    DASHBOARD_TARGETS,
+    "Last updated: YYYY-MM-DD",
+    "`Allergies: not recorded`",
+    "`Allergies: none known (reported YYYY-MM-DD)`",
+    "`Allergies (previous):`",
+    "`mild` / `moderate` / `severe`",
 ]
 
 # Patient-facing surfaces. Contributor history is excluded on purpose.
@@ -207,17 +238,9 @@ def check_no_hebrew(errors: list[str]) -> None:
     generated = set(build.planned_outputs())
     package_pending = any(row.startswith("package/") for row in HEBREW_PENDING)
     copies = 0
-    core = build.html_escape((ROOT / "package" / "core.md").read_text(encoding="utf-8").rstrip() + "\n")
-    embedded = f"<!-- embed:instructions -->\n{core}\n<!-- /embed:instructions -->"
     for path in _edition_files():
         rel = path.relative_to(ROOT).as_posix()
         text = path.read_text(encoding="utf-8")
-        if is_pending("package/core.md") and path.suffix == ".html" and embedded in text:
-            # A page that embeds the pending core word for word. The rest of the page still counts.
-            without = text.replace(embedded, "\n" * embedded.count("\n"))
-            if HEBREW_RE.search(core):
-                copies += 1
-            text = without
         lines = [n for n, line in enumerate(text.splitlines(), 1)
                  if HEBREW_RE.search(line)]
         if not lines:
@@ -289,15 +312,24 @@ def check_release(errors: list[str]) -> None:
 
 
 def check_fixed_strings(errors: list[str]) -> None:
-    rel = "package/references/report-templates.md"
-    if not is_pending(rel):
+    for rel, needles in (
+        ("package/references/report-templates.md", FIXED_STRINGS),
+        ("package/references/records.md", RECORD_FIXED_STRINGS),
+        ("package/core.md", CORE_FIXED_STRINGS),
+    ):
         text = (ROOT / rel).read_text(encoding="utf-8")
-        for s in FIXED_STRINGS:
+        for s in needles:
             if s not in text:
-                errors.append(f"fixed string missing from report-templates.md: {s[:48]}")
+                errors.append(f"fixed string missing from {rel}: {s[:48]}")
+
+
+def check_walls_upstream(errors: list[str]) -> None:
+    """The walls equal the Hebrew edition's. Wall 6 names crisis resources, so it is left out."""
     core = (ROOT / "package" / "core.md").read_text(encoding="utf-8")
-    if "Official sources \u00b7 Scientific publications \u00b7 Patient reports" not in core:
-        errors.append("tier labels missing from core.md")
+    walls = core[core.index("## 10. "):core.index("## 11.")]
+    walls = "\n".join(line for line in walls.split("\n") if not line.startswith("6. "))
+    if hashlib.sha256(walls.encode("utf-8")).hexdigest() != WALLS_UPSTREAM:
+        errors.append(f"section 10 of core.md differs from the Hebrew edition at {edition.UPSTREAM['tag']}")
 
 
 def check_explanations(errors: list[str]) -> None:
@@ -308,6 +340,7 @@ def check_explanations(errors: list[str]) -> None:
     questions = (pkg / "skills/questions/SKILL.md").read_text(encoding="utf-8")
     log = (pkg / "skills/log/SKILL.md").read_text(encoding="utf-8")
     research = (pkg / "skills/research/SKILL.md").read_text(encoding="utf-8")
+    voice = (pkg / "references/voice-canon.md").read_text(encoding="utf-8")
     checks = {
         "core": (core, ("even new ones", "source linking it to the pattern",
                         "confirm or rule out", "assess likelihood", "never facts",
@@ -318,14 +351,12 @@ def check_explanations(errors: list[str]) -> None:
                                   "tier, URL and access date")),
         "factual log": (log, ("No diagnostic language enters the timeline",)),
         "research": (research, ("hypotheses as questions",)),
+        "voice": (voice, ("I can't tell you what you have",
+                          "Validity points to the record, never to the mind")),
         "starter EN": (build.fenced_block(starter, 0), (
             "including new ones", "official or scientific source", "rule out a diagnosis",
             "Never delay", "starting, stopping or changing medication", "Never send anything")),
     }
-    voice_rel = "package/references/voice-canon.md"
-    if not is_pending(voice_rel):
-        checks["voice"] = ((ROOT / voice_rel).read_text(encoding="utf-8"), (
-            "I can't tell you what you have", "Validity points to the record, never to the mind"))
     for name, (content, required) in checks.items():
         normalized = " ".join(content.split())
         for phrase in required:
@@ -818,21 +849,10 @@ def check_folder_rule(errors: list[str]) -> None:
 
 
 def check_single_file_headers(errors: list[str]) -> None:
-    rel = "package/references/records.md"
-    if is_pending(rel):
-        return
-    records = (ROOT / rel).read_text(encoding="utf-8")
-    for title in [
-        "## My profile",
-        "## Medications",
-        "## Timeline",
-        "## Symptom log",
-        "## Open questions",
-        "## What professionals said",
-        "## Inbox",
-    ]:
-        if title not in records:
-            errors.append(f"single-file section missing from records.md: {title}")
+    records = (ROOT / "package" / "references" / "records.md").read_text(encoding="utf-8")
+    for title in ("# My record", *(f"## {title}" for title in RECORD_TITLES)):
+        if f"\n{title}\n" not in records:
+            errors.append(f"single-file title missing from records.md: {title}")
 
 
 def check_gallery(errors: list[str]) -> None:
@@ -888,6 +908,7 @@ def main(argv: list[str]) -> int:
     check_addresses(errors)
     check_upstream_identical(errors)
     check_fixed_strings(errors)
+    check_walls_upstream(errors)
     check_explanations(errors)
     check_new_medicine(errors)
     check_version_file(errors)

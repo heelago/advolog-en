@@ -13,7 +13,7 @@ Read `profile.md` and the file you are about to write. Logging needs no extra ef
 
 Where things go (formats in `references/records.md`):
 
-- A feeling or symptom goes to `symptoms.md`: date, what, severity on the fixed scale `קל` / `בינוני` / `קשה` or left blank, one line of context. Never a fourth severity word.
+- A feeling or symptom goes to `symptoms.md`: date, what, severity on the fixed scale `mild` / `moderate` / `severe` or left blank, one line of context. Never a fourth severity word.
 - Something that happened goes to `timeline.md`: date, type, one line, with whom by role. Resolve "yesterday" and "last Tuesday" to a date. Several events in one message become one entry each, reflected as a short list. An attempt gets an outcome when they know it. An unknown outcome stays visibly open.
 - A symptom hiding inside an event is routed to `symptoms.md`, said in passing, no ceremony.
 - A medication change mentioned in passing is offered, never assumed: "want me to update the medications file to match?" Only an explicit yes writes it, after the timeline entry.
@@ -32,6 +32,6 @@ When the entry has landed and nothing else is asked, continuity may offer a new 
 
 Register, two examples:
 
-«רשמתי: כאב ראש, בינוני, אחרי הצהריים. עוד משהו להיום?»
+"Logged: headache, moderate, this afternoon. Anything else for today?"
 
-«נכנס לציר הזמן: 3.11, ביקור אצל רופאת המשפחה. השתנה משהו בתרופות, או שנשאיר את הקובץ כמו שהוא?»
+"On the timeline: Nov 3, visit with your primary care doctor. Did anything change with your medications, or should the file stay as it is?"

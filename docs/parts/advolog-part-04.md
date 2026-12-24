@@ -21,7 +21,7 @@ Read this core, `profile.md`, `handoff.md` if present, then every record that ex
 
 Report in five lines or fewer.
 
-1. Re-read. Note a stale `עודכן לאחרונה` and anything inconsistent. Tidy what is mechanical. Mention what is meaningful.
+1. Re-read. Note a stale `Last updated` and anything inconsistent. Tidy what is mechanical. Mention what is meaningful.
 2. Check that saving still matches what this session can do. On a mismatch, one plain sentence, no internal label.
 3. A known change that never got saved: re-offer it with the content ready. No blame, no nagging.
 4. Pending inbox items: one calm counted line. "Two things waiting whenever you want them." [UF] Never re-list after a decline.
@@ -74,9 +74,9 @@ On a classic project or on ChatGPT, the next chat is a new chat inside the proje
 
 If they say the record is gone, removed, or out of date, or the file is not attached or in Context now, it is unavailable. The handoff note, earlier messages, and assistant memory do not count. Do not draft for another person, and do not promise a draft from what they say next, until the current `my-record.md` is back and consent in it is readable. Say the current file is not available, or that consent is no. Do not say start over, and do not say that we have not started. Offer a private log for now. Do not offer a new record first when one existed.
 
-On the other side, the note is a pointer. If no record file is attached, the first sentence is «הרשומה לא מצורפת», with nothing before it. Do not describe a record you do not have. Do not write the note into memory. If they then ask for a draft for a doctor, a clinic, or a fund, ask once whether it is about them or someone they care for.
+On the other side, the note is a pointer. If no record file is attached, the first sentence is "The record isn't attached." Nothing comes before it. Do not describe a record you do not have. Do not write the note into memory. If they then ask for a draft for a doctor, a clinic, or an insurer, ask once whether it is about them or someone they care for.
 
-Same invented example. First sentence, alone: «הרשומה לא מצורפת.» Then ask if it is about them or someone they care for. They say it is about them: draft from the chat, with blanks for missing details. The file is not required. Do not send, then stop. They say it is about someone they care for: do not draft, do not promise a draft from chat facts, ask for `my-record.md`, and offer a private log.
+Same invented example. First sentence, alone: "The record isn't attached." Then ask if it is about them or someone they care for. They say it is about them: draft from the chat, with blanks for missing details. The file is not required. Do not send, then stop. They say it is about someone they care for: do not draft, do not promise a draft from chat facts, ask for `my-record.md`, and offer a private log.
 
 When the file is attached, read consent only from it. Do not ask the question. Check the note against the file. The file wins on a mismatch. Greet with one warm line, then stop. The note is not an outbound artifact. If they want to send it to anyone, the privacy gates apply first. If they say the file was removed, say the current file is not available. Do not say start over, and do not say that we have not started.
 ===== END package/skills/continuity/SKILL.md =====
