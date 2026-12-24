@@ -1,80 +1,109 @@
-Part 20 of 23. Open this part when setting up a project or checking a screen. This part continues part 19. Read from part 17 through this part as one file.
-Files in this part: package/setup/platform-facts.md (1/2)
+Part 20 of 24. Open this part when setting up a project or checking a screen. This part continues part 19. Read from part 18 through this part as one file.
+Files in this part: package/setup/dashboard-guide.md, package/setup/support-matrix.md
 
-===== FILE package/setup/platform-facts.md (1/2) =====
-# Platform facts
+===== FILE package/setup/dashboard-guide.md =====
+<!-- builder note: this is the dashboard's section for the per-platform setup guides (Phase 4 mounts it).
+     It is also the standalone in-package explanation of how the dashboard works. Hebrew-first per the
+     language architecture; the English toggle is produced at Phase 4 with the rest of the site layer. -->
 
-**Version:** 2.1.0 · first full check 11.11.2026 · single rows re-checked on the dates they carry.
+# הלוח, המדריך המלא
 
-**Owner:** the Advolog maintainers, contact@h2eapps.com. **Rhythm:** every row here is read again against the platform's own help page once a month, and before each release. **Next full check due:** 11.1.2027. A row older than three months counts as unverified until it is read again: the screen wins. `tools/check.py` prints a reminder once the due date has passed.
+הלוח הוא קובץ אחד בשם `dashboard.html` שיושב בתיקיית הרשומות שלך. הוא לא אתר, לא אפליקציה להתקנה ולא שירות: פותחים אותו בדפדפן, והוא מראה מה יש ברשומות ומכניס לתוכן עדכונים מהשיחה, רק אחרי שאישרת. הכול קורה אצלך במחשב. שום דבר לא נשלח לשום מקום, אף פעם: אין רשת, אין חשבון, אין שרת.
 
-Advolog limits project Instructions to 7,000 characters, including Hebrew. OpenAI did not publish a project field limit in the sources checked. The separate chat composer converts pastes over 10,000 characters to attachments (G7). Paste the setup instruction as a single block.
+**הלוח מיועד למחשב.** הוא צריך דפדפן שיכול לפתוח תיקייה, כמו כרום או אדג׳ במחשב. בטלפון עובדים בשיחה, עם קובץ רשומה אחד בשם `my-record.md`. הלוח לא נבדק בטלפון.
 
-**Models, 15.11.2026:** the recommended all-round default, where the plan offers it, is Opus 5.5 at medium effort (C9: default effort medium, do not turn thinking off). Fable is an optional step the assistant may offer once, never switch by itself, for a hard decision, conflicting information, or complex bureaucracy. Fable is on paid plans, not Free (C8). The facts file does not say whether Free includes Opus 5.5.
+חשוב לומר כבר עכשיו: **הלוח הוא נוחות, לא חובה.** הכול עובד גם בשיחה בלבד. אם משהו כאן מרגיש מסובך, אפשר פשוט להמשיך לדבר עם העוזרת, והיא תלווה כל שמירה, קובץ אחד בכל פעם.
 
-**Agents, 26.11.2026:** the name is Dot, singular, and Grok Bot. Claude Duet is available in Israel on Pro, Max, Ultra, and Team plans (C10, re-checked 11.12.2026). It has not been tested with Advolog yet, so it is not a supported path. This file has no separate product row for Dot. Microsoft Copilot is not a path. Copilot Health is temporarily unavailable as of October 2026: https://support.microsoft.com/en-us/microsoft-copilot/copilot-health
+## איך זה בנוי
 
-**Reflect, read 26.11.2026:** https://support.claude.com/en/articles/15672559-see-your-monthly-recap The monthly recap summarizes chat topics when memory is on. Stored reflections stay until "Delete stored reflections" on the Reflect page. Incognito chats and chats that use a health integration are left out. The page text received on 26.11.2026 does not use the word beta. It says a recap saved before November 24 does not include sessions until it is regenerated.
+הרשומות שלך הן קבצי טקסט פשוטים בתיקייה אחת: תרופות, ציר זמן, יומן תסמינים, שאלות פתוחות ועוד. אפשר לפתוח כל אחד מהם בכל עורך טקסט, בלי שום תוכנה מיוחדת, והם קריאים לבני אדם. השיחה עם העוזרת היא המוח: שם מספרים מה קרה, שואלים שאלות, מכינים דוחות. הלוח הוא החלון והידיים: מראה מה כתוב, ומכניס את מה שהשיחה הציעה.
 
-**ChatGPT Health memories, read 26.11.2026:** https://help.openai.com/en/articles/20001036-health-in-chatgpt When memory is on, conversations that use Health can create memories for later chats. The same page says: for someone else's information, use a separate account or a separate project with project-only memory and uploaded files. Health remains US only (G13).
+החלוקה הזאת מכוונת, **וכך זה עובד כשמשתמשים בלוח:** השיחה מציעה, ואתם מחליטים ומחילים; היא עצמה לא נוגעת בקבצים. (בעבודה על תיקייה ב־Claude Code, או בשיחת Claude שיכולה לפתוח תיקייה, יש מסלול אחר, שבו העוזר כותב את הקבצים ישירות, עדיין רק בהסכמתכם, ומכריז על כל שמירה. אם המסך עדיין מראה מוצר נפרד בשם הזה, בדקו. עד כמה שידוע, זו פשוט שיחת Claude. הלוח הוא הבחירה למי שרוצה שהיד על ההחלה תהיה שלו, בלחיצה.) שום דבר לא נכנס לרשומות בלי האישור שלכם.
 
-**Claude projects, checked 23.11.2026, 26.11.2026 and 3.12.2026.** Controls vary by rollout. For a standard project, leave `Project coordinator` off. If enabled, it can start separate tasks. Use Instructions, Add, then Save instructions. On older screens look under Add, Edit, Project instructions, or open Project settings and check the Memory tab. Context can accept uploaded files or folders. Use the controls shown in the current interface.
+## החיבור הראשון, צעד אחר צעד
 
-Check `Use account memory` before adding health information. Consider turning it off so details from other chats stay out of the project. Auto memory is not a medical record. A memory file may say only that setup is done and that the record lives in `my-record.md`. Consent is read only from the attached `my-record.md`. Neither earlier messages nor a handoff note can supply missing consent.
+1. **ודאו שהקובץ יושב בתיקיית הרשומות.** אם הורדתם את החבילה כקובץ מכווץ (zip), חשוב לחלץ אותה קודם: לחיצה ימנית על הקובץ שהורד ← «חלץ הכול» (בווינדוס) או לחיצה כפולה (במק). אם רואים את `dashboard.html` בתוך חלון של תוכנת המכווץ, זה עדיין בתוך ה־zip, וזה לא יעבוד משם. אחרי החילוץ תהיה תיקייה רגילה, ובה הקובץ.
+2. **פתחו את הקובץ בדפדפן שתומך בגישה לתיקיות**, כרום, למשל. לרוב מספיקה לחיצה כפולה על הקובץ. אם נפתחה תוכנה אחרת, לחיצה ימנית ← «פתח באמצעות» ← הדפדפן.
+3. **לחצו «בחירת התיקייה»** ובחרו את התיקייה שבה יושב הקובץ, היא תיקיית הרשומות. הדפדפן ישאל אם לאשר גישה; זה האישור היחיד שהלוח צריך, והוא נשאר בתוך המחשב שלך.
+4. **זהו.** שבעת קובצי הרשומות נוצרים אם הם עוד לא קיימים, ונקראים אם הם כבר שם. מהרגע הזה הלוח מציג את מה שבאמת כתוב בקבצים.
 
-Anthropic's pages (https://code.claude.com/docs/en/claude-projects and https://claude.com/resources/articles/projects-redesigned), read 23.11.2026, describe a public beta rolling out on Pro, Max, and Ultra, not on Team or Enterprise yet, and say existing classic projects keep working until the rollout reaches them. Availability may vary. These pages do not document sending directly from a dashboard into a project chat.
+אם הדפדפן לא מציע גישה לתיקיות, הלוח יגיד את זה בפשטות. ממשיכים במסלול המלא דרך השיחה, שמלווה כל שמירה קובץ אחד בכל פעם, או פותחים את הלוח בדפדפן מחשב שתומך בגישה לתיקיות. שני כלי הפרטיות עובדים גם בלי חיבור.
 
-**ChatGPT projects, checked 3.12.2026.** Open Projects, create a project, then use Project actions and Project settings to edit Instructions. Add files from Sources, Add sources, Upload. Deleting a project does not remove files saved in Space. A draft about the person does not need `my-record.md`. Leave blanks for missing details. A draft about someone else waits for the attached file and readable consent.
+## מעגל העבודה, התנועה פנימה והתנועה החוצה
 
-**Project files and consent (checked 26.11.2026).** In Claude, a download may be in a menu. Removing a file from Context may require a right-click. A chat can still contain earlier messages after removal. When asked for a draft for a clinician, clinic or health fund while the record is unavailable, start with «הרשומה לא מצורפת.» and ask whether the request is about the person writing or someone they care for. Offer private logging if a draft is withheld. The assistant must leave project instructions unchanged. A draft is never permission to send.
+**פנימה.** בסוף שיחה (או כשמבקשים «תני לי בלוק עדכון»), השיחה נותנת בלוק טקסט אחד עם כל מה שחדש. מעתיקים אותו, עוברים ללוח, מדביקים בפאנל «הדבקה מהשיחה» ולוחצים «בדיקת הבלוק». כל פריט מוצג בנפרד: מה הוא, ולאן הוא הולך. אפשר להחיל פריט־פריט, או «החלת הכול». עד שלא לחצתם החלה, שום דבר לא נכתב.
 
-**Project controls.** In Claude, check the menu next to the project name before deleting a project. In ChatGPT, open Project settings, select Delete project and review the confirmation before using Delete permanently. Check separately for files saved in Space. Removing a project does not remove those files.
+הבלוק נראה כך:
 
-Claude web uses project knowledge. For a skill upload, use the ZIP with a single skill folder. The twelve-skill ZIP is for a folder installation.
+```
+◇ עדכון מהשיחה · 31.7.2026
+תסמינים + · 31.7 · כאב ראש, בינוני, אחרי צהריים
+ציר הזמן + · 31.7 · ביקור אצל רופאת המשפחה
+שאלות + · ק-05 · האם שווה בדיקת דם נוספת · כי החולשה נמשכת
+```
 
-## Vendor documentation
+כל שורה מתחילה בשם היעד (תסמינים, ציר הזמן, תרופות, שאלות, תיבת קליטה, פרופיל או ממצאים), אחר כך `+ ·`, ואחר כך השורה עצמה, בדיוק כפי שתיכנס לקובץ. אם הדבקתם בלוק והלוח אומר שלא זוהו שורות עדכון, הכי פשוט לבקש מהשיחה: «תני לי את הבלוק שוב, בתבנית של הלוח».
 
-The initial review took place on 11.11.2026. Later checks are dated separately. Relative dates in the tables refer to the review date for that entry. Product availability and labels can change.
+אם החלה נכשלת (למשל כי התיקייה זזה), הפריט נשאר ממתין ולא הולך לאיבוד, מנסים שוב, או מבקשים בלוק חדש.
 
-Status key:
-- **verified**: stated on an official page opened today.
-- **corrected**: the brief or the repo said something different; the official page wins.
-- **not stated**: the official pages are silent; only third parties give a number.
-- **needs live test**: the available documentation does not establish what happens in a project.
+**החוצה.** בפתיחת שיחה חדשה, לוחצים «העתקת בלוק ההקשר» ומדביקים בהודעה הראשונה. השיחה מקבלת תמונת מצב קצרה, כמה שאלות פתוחות, מה ביומן, מה על הציר, שמכוונת אותה. הבלוק מנווט, הוא לא נושא את כל התיק. ההמשכיות האמיתית מגיעה מכך שהרשומות זמינות לשיחה: בפרויקט הקבצים קיימים בכל שיחה חדשה, ובעבודה על תיקייה השיחה קוראת אותם ישירות. בשיחת אינטרנט רגילה בלי הקבצים, מדביקים גם את הרשומות הרלוונטיות, לא רק את הבלוק.
 
-## Claude (Anthropic)
+## סיור בפאנלים
 
-| # | Fact | Status | Source | Date on source | Effect on Advolog |
-|---|---|---|---|---|---|
-| C1 | Skills are available on Free, Pro, Max, Ultra, Team and Enterprise, and require "Code execution and file creation" (called "Create and edit files" in the new settings layout) to be on | verified | https://support.claude.com/en/articles/12512180-use-skills-in-claude | Page "updated today" | Guide step 1 for Claude must tell the user to switch that setting on first. |
-| C2 | Upload path: Customize > Skills > + > Create skill > Upload a skill > "Upload a ZIP file containing your skill folder" (singular). Listed upload errors include "Skill folder name doesn't match the skill name". Best practice on the page: "Create separate skills for different purposes" | verified | Same as C1 | Same | Use a ZIP with one skill folder. Support for several folders in one upload is unconfirmed. |
-| C3 | Skills sync to Claude Code from version 2.1.273 | verified | Same as C1 | Same | Check the installed version before relying on skill sync. |
-| C4 | Project knowledge RAG is on paid plans only (Pro, Max, Ultra, Team, Enterprise). It turns on automatically "when your project knowledge approaches the context window limit". No numeric threshold is published. When on, a visual indicator shows, and Claude uses a "project knowledge search" tool. On Free, project capacity is simply the context window | verified (threshold not stated) | https://support.claude.com/en/articles/11473015 | Opened today | The modules may be searched or loaded in full. Check the project knowledge indicator before relying on retrieval. |
-| C5 | Claude Docs is on Free, Pro, Max, Ultra, Team and Enterprise, on by default (Enterprise turned on by default from 15 Oct 2026). Free plans cannot send share invitations | verified | https://support.claude.com/en/articles/16923645-get-started-with-claude-docs | Opened today | Decision 35 (Docs over Motion) stands. Note for guides: a Free user can share by link, not by invitation. |
-| C6 | Claude Motion is a beta on Team and Enterprise only. Docs, Slides and Design are out of beta on every plan, Free included. Standalone claude.ai/design closes on 14 December | verified | https://claude.com/resources/articles/dashboards-and-motion | Opened today | Decision 35 stands: no Motion in the patient path. |
-| C7 | Fable 5.2 and Mythos 5.2 announced 9 November 2026: up to 30% faster than 5.1, USD 8 / 40 per million input / output tokens | verified | https://www.anthropic.com/claude-fable-and-mythos-5-2 | 9 Nov 2026 | None for patients. |
-| C8 | Fable plan access: Fable 5.2, 5.1 and 5 on all paid plans, not Free. Max, Ultra and premium seats: up to 50% of weekly limits. Pro and standard Team seats: usage credits. Claude Code minimum versions: Fable 5.2 needs 2.1.321, 5.1 needs 2.1.255, 5 needs 2.1.170 | verified | https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan | Opened today | Advolog does not require Fable. Check the plan and version requirements before using it. |
-| C9 | Opus 5.5 released 22 Sep 2026: performs at about Fable 5.1 level for about 40% less; default effort medium; "no longer available with thinking mode switched off"; more resistant to prompt injection | verified | Opus 5.5 "what's new" page on platform.claude.com (resolves, 200) | 22 Sep 2026 | Guides must not tell Claude users to switch thinking off. |
-| C10 | Claude Duet left research preview on 10.12.2026. It is available in Israel on Pro, Max, Ultra, and Team plans. On Team plans it turns on 17.12.2026, and an owner can turn it on sooner. It has not been tested with Advolog. | not yet tested | https://support.claude.com/en/articles/17631495-get-started-with-claude-duet and https://claude.com/changelog/claude-duet-out-of-research-preview | 10.12.2026; country list checked 11.12.2026 | Not a supported path until a live test. No start-page card yet. |
-| C11 | Fable 5 prompting guide: "Skills developed for prior models are often too prescriptive for Claude Fable 5 and can degrade output quality"; Fable 5 runs safety classifiers on offensive cyber, biology and life sciences content | verified | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5 | Opened today | Supports the brief's "shorter, less prescriptive modules" item. The biology classifier is worth knowing: if a patient's medical text trips it, Fable may refuse. Mention only in the builder notes, not in patient copy. |
-| C12 | Opus 5 prompting guide: "Claude Opus 5 verifies its own work without being told to. If your prompt contains explicit verification instructions ... remove them: instructions like these cause over-verification". Context window 1M tokens, default and maximum | verified | https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5 | Opened today | Supports removing "check your work" lines from module text. |
+- **הדבקה מהשיחה**, הלב. הבלוק נבדק כאן ומוחל בלחיצה. ליד כל פאנל יש כפתור «?» עם הסבר במקום.
+- **הקשר חזרה לשיחה**, התנועה ההפוכה, בלחיצה אחת.
+- **תיבת קליטה**, מה שנקלט ועוד לא סודר: רישומים מרגעים עמוסים, הצעות שמחכות להחלטה. המיון קורה בשיחה, כשנוח.
+- **שאלות פתוחות**, מרכז הכובד: מה שממתין לצוות המטפל, כל שאלה עם הנימוק שלה.
+- **תרופות**, האלרגיות תמיד בראש הקובץ, ותמיד בפס העליון של הלוח. דבר לא נמחק; גם מה שהופסק נשאר, עם הסיבה.
+- **יומן תסמינים**, שורה ליום. ימים חסרים זה נורמלי; רופאים מחפשים תבנית, לא שלמות.
+- **ציר הזמן**, מה קרה ומתי: ביקורים, ניסיונות ומה יצא מהם, מסמכים. החדש למעלה.
+- **דוחות**, מה שנשמר בתיקיית `reports` מופיע כאן. בלוח, דוח חדש הוא הצעד היחיד ששומרים בעצמכם: השיחה מכינה את הקובץ המלא, ואתם שומרים אותו לתיקייה, פעם אחת, בליווי שלה.
 
-## ChatGPT (OpenAI)
+## שני כלי הפרטיות
 
-| # | Fact | Status | Source | Date on source | Effect on Advolog |
-|---|---|---|---|---|---|
-| G1 | Chat runs GPT-6 since 7 Oct 2026: GPT-6 Sol on Plus, Pro, Business and Enterprise; GPT-6 Luna on Free and Go (from 8 Oct). Reasoning options run from Instant through Extra High. The Pro option uses GPT-6 Astra | verified | https://help.openai.com/en/articles/6825453-chatgpt-release-notes (7 Oct entry) | 7 Oct 2026 | Repo guides that name "GPT-5.6 Luna" are out of date. Decision 9 (no model names in patient copy) protects against the next change. |
-| G2 | GPT-6.1 Sol (29 Sep 2026) and GPT-6.1 Terra (26 Oct 2026) run in ChatGPT Work and Codex only, on Plus, Pro, Business, Enterprise and Edu. Not in Chat | verified | Release notes, 29 Sep and 26 Oct entries; https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex | 29 Sep, 26 Oct 2026 | No change to the plan. |
-| G3 | Naming trap: on 22 Sep OpenAI added "GPT-6 Sol and GPT-6 Luna in Work and Codex. These models are separate from the models available in Chat" | verified | Release notes, 22 Sep entry | 22 Sep 2026 | Same names, different models. Another reason for decision 9. |
-| G4 | Free and Go have a Think button on the web (since 14 Aug 2026). Plus and Pro no longer auto-switch from Instant to Thinking (14 Sep 2026) | verified | Release notes, 14 Aug and 14 Sep entries | Aug to Sep 2026 | **Small correction to the brief:** the old guides' "Think" option is not wrong for Free and Go on the web; it is the right word there. "Choose Instant" is still stale for paid plans, where the picker now shows reasoning levels. |
-| G5 | Project Instructions field: **no character limit is stated** on any official page opened today (Projects help, release notes). Third parties (Elephas, a Reddit report of 26 Sep 2026) say 8,000 characters; a Japanese write-up of 4 Oct 2026 found no official figure | not stated, needs live test | Projects help on help.openai.com; third-party pages as named | Opened today | Advolog uses a 7,000-character cap, including Hebrew. The live field limit is unconfirmed. |
-| G6 | Global custom instructions (not project Instructions): 5,000 characters on Plus, Pro, Business, Enterprise and Education since 15 Jul 2026 (up from 1,500). Free and Go remain at 1,500 | verified | Release notes, 15 Jul entry | 15 Jul 2026 | Do not confuse with G5. Not used by Advolog. |
-| G7 | Pasting more than 10,000 characters into the chat composer turns the paste into an attachment, on all plans. The user can click "Show in text field" to turn it back | verified | Release notes, 22 Jun and 4 Aug entries | Jun to Aug 2026 | **Affects option C ("starter plus") in the guides:** any starter paste longer than 10,000 characters arrives as a file, not as message text. Keep any paste under 10,000 characters, or tell the user what they will see. |
-| G8 | Project files: whether ChatGPT searches them or loads them in full is **not stated**. The upload help says only that "Files saved as GPT knowledge or project files are handled differently from direct chat attachments" | not stated, needs live test | File uploads FAQ on help.openai.com | Opened today | Keep essential rules in Instructions and the modules in files. Check that the relevant passage is available before relying on it. |
-| G9 | Project file limits: Free 5 files per project, Go and Plus 25, Pro, Business, Enterprise and Edu 40. Up to 10 files at once. Free users: 3 uploads a day. Text files up to 2M tokens each | verified | File uploads FAQ and Projects help on help.openai.com | Opened today | The Free 5-file limit and 3 uploads a day matter: the Free path must use five files or fewer, uploaded on one day only if three or fewer. |
-| G10 | A project's memory setting can now be changed after creation (Default or Project-only). Shared projects stay project-only. **"ChatGPT Work is not available in projects using project-only memory."** | verified | Release notes, 14 Aug entry | 14 Aug 2026 | New. If the guide recommends project-only memory (privacy), the user loses Work inside that project. Say so in one line; it is a fair trade for patients. |
-| G11 | Custom GPTs retire on 11 Dec 2026 (FedRAMP and approved-deferral workspaces: 11 Feb 2027) and migrate to plugins | verified | https://help.openai.com/en/articles/20001519 and release notes, 11 Sep entry | Sep 2026 | Advolog must not offer a Custom GPT. Decision unchanged. |
-===== END package/setup/platform-facts.md (1/2) =====
+**צנזור חזותי**, לתמונות של מסמכים, לפני שהן מגיעות לשיחה. טוענים צילום, משחירים באצבע או בעכבר את מה שלא צריך לצאת (שם, ת״ז, מספר תיק), נותנים לקובץ שם חדש ומורידים עותק נקי. ההשחרה נצרבת בפיקסלים של העותק, אי אפשר להסיר אותה. המקור לא משתנה, ואותו לא מעלים. קובצי PDF לא נתמכים בגרסה הזאת, מצלמים את העמוד או עושים צילום מסך, וזה עובד מצוין.
+
+**ניקוי טקסט**, לטקסט שעומד לצאת החוצה: סיכום לשיתוף, שאלה לפורום. הכלי מסמן לבדיקה את המזהים של מי שהרשומה עליו: תעודת זהות (עם בדיקת ספרת ביקורת), שם, כתובת מדויקת, מספרי תיק, טלפון ודוא״ל. כשהרשומה מנוהלת עבור מישהו אחר, המזהים המסומנים הם קודם כול שלו, של מי שהרשומה עליו. סימון מיותר מבטלים בלחיצה עליו; «העתקת העותק הנקי» מחליפה כל סימון פעיל בסוגריים, למשל [שם]. שמות רופאים ומוסדות נשארים בכוונה: מקור הטיפול הוא לא זהות המטופל או המטופלת. הבדיקה שלך היא הקובעת, הכלי עוזר לעיניים, לא מחליף אותן.
+
+## גיבוי ושחזור
+
+«גיבוי, הורדת הכול» מוריד קובץ אחד מתוארך עם כל רשומות הטקסט. שומרים אותו במקום שני: ענן, החסן נייד, או מייל לעצמכם. שחזור הוא משימת שיחה: נותנים לשיחה את קובץ הגיבוי, והיא בונה את הקבצים מחדש, אחד־אחד, בליווי מלא. תמונות ודוחות לא נכנסים לקובץ הגיבוי, אותם מגבים בהעתקת התיקייה כולה.
+
+## מצב קליטה בלוח
+
+בתקופה קשה, כשאין כוח לסדר, מצב קליטה עובד גם כאן: מספרים לשיחה בלי שום מבנה, והיא שומרת הכול אצלה. כשמדביקים את בלוק העדכון, הרישומים נכנסים לתיבת הקליטה וממתינים שם. המיון קורה אחר כך, בשיחת שחזור, כשיש כוח. הלוח לא דורש כלום בזמן אמת.
+
+## אם משהו לא עובד
+
+- **לחצתם «בדיקת הבלוק» ולא קרה כלום?** כנראה הבלוק לא בתבנית שהלוח יודע לקרוא. הכי פשוט לחזור לשיחה ולבקש: «תני לי את בלוק העדכון שוב». (ואם בא לכם להבין למה, הלוח מחפש שורות שמתחילות בשם של קובץ יעד ואחריו `+ ·`.)
+- **החלתם עדכון והוא נכשל?** שום דבר לא אבד, הפריט פשוט ממתין. ודאו שתיקיית הרשומות עדיין במקומה, רעננו את הדף, והתחברו אליה שוב.
+- **הלוח מבקש שוב את התיקייה?** זה קורה מעצמו אחרי זמן־מה, וזה בסדר גמור. לוחצים «בחירת התיקייה» עוד פעם, והרשומות שלמות כמו שהיו.
+- **פתחתם והמסך ריק?** קרוב לוודאי שנבחרה בטעות תיקייה אחרת. התחברו שוב, והפעם בחרו את התיקייה שבה יושב `dashboard.html`.
+- **משהו אחר מוזר?** הקבצים שלכם תמיד פתוחים לקריאה, אפשר להציץ בהם בכל עורך טקסט ולראות בדיוק מה כתוב בהם. ואם משהו נתקע, פשוט ספרו לשיחה מה קרה; היא יודעת לעזור.
+
+## מה הלוח לא עושה
+
+לא ניגש לרשת. לא שולח כלום לאף אחד. לא מוחק דבר לבד. לא מחליט במקומך. לא דורש ממך כלום כדי שהרשומות ימשיכו להיות שלך, הן קבצים פשוטים בתיקייה שלך, עם הלוח ובלעדיו.
+
+**ואל תהפכו את הלוח ל־ChatGPT Site.** Site אפשר לפרסם לכל מי שברשת, ושיחות שבהן יוצרים או עורכים Site עשויות לשמש לאימון המודל כשההגדרה «Improve the model for everyone» דלוקה. הלוח נבנה לרוץ כקובץ מקומי אחד, בלי רשת, וזה מה ששומר את המידע הרפואי אצלך.
+===== END package/setup/dashboard-guide.md =====
+
+===== FILE package/setup/support-matrix.md =====
+# Support matrix
+
+<!-- Dated support matrix. Version 2.1.0. Fact rows live in platform-facts.md.
+     This file does not name a model. -->
+
+**As of 23.12.2026, version 2.1.0.** Built and checked locally. The offer about a new medicine and the combination check were walked in short Hebrew conversations with an invented persona, outside the Claude and ChatGPT apps. Setup, the dashboard on a phone, and the version check against the live site had no live run in this version. In version 2.0.0, four temporary chats on ChatGPT web tested setup and responses to fictional cases in Hebrew and English, without saved projects or Claude. The Grok Bot template updates separately.
+
+Supported paths: Claude, ChatGPT, Codex, Dot, and Grok Bot. Claude Duet is available in Israel on the Pro, Max, Ultra, and Team plans. Checked on 11.12.2026 on the [help page](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet). It has not been tested with Advolog yet, so it is not a supported path. If your screen looks different, the screen wins.
+<!-- switch:flow-matrix-en -->
+<!-- /switch:flow-matrix-en -->
+
+Claude is the primary surface when no tool is picked yet. ChatGPT is supported when that is the account you have.
+
+Do not keep the record in a shared project or a shared folder.
+===== END package/setup/support-matrix.md =====
 
 ===== END PART 20 =====
 Next part: advolog-part-21.md
