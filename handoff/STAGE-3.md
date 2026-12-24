@@ -9,7 +9,7 @@
 - The issue form is now `us-system-update.md`.
 
 **How the pages were read**
-- With a page reader, not a browser: this session's network can't reach the sites. The reader often returns a saved copy. The ledger gives each copy's date. The oldest dated one is Poison Help, 2026-10-26.
+- With a page reader, not a browser: this session's network can't reach the sites. The reader often returns a saved copy. The ledger gives each copy's date. The oldest dated ones are the records rule text, 2026-10-16, and Poison Help, 2026-10-26.
 - N2, the HHS quote on the Privacy page, came back cut short. Look at it in a browser before stage 7 uses it, or use the short wording in the plan.
 
 **Facts that changed against the notes**
