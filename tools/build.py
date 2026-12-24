@@ -105,7 +105,7 @@ FACT_BLOCKS = {
         "and only for a hard decision, conflicting information, or complex bureaucracy. "
         "The assistant offers it once and does not switch it itself. "
         "In Claude, open the model picker and choose Fable. "
-        "Checked against the plan-access page on 11.11.2026. Your screen wins."
+        "Checked against the plan-access page on Nov 11, 2026. Your screen decides."
     ),
     "uploads-claude": (
         "Checked Nov 11, 2026: an exportable document exists on every plan, including Free, "
@@ -581,7 +581,7 @@ def apply_fact_blocks(text: str) -> str:
 # A release that fixes something in the safety walls adds a row to SAFETY_FIXES:
 # {"version": "1.0.1", "text": "..."}. Rows are never removed.
 SAFETY_FIXES: list[dict[str, str]] = []
-WHATS_NEW = "An offer to check what is known about a new medicine, a check of medicine combinations, a question card for the phone, and a shorter setup."
+WHATS_NEW = "The first American English edition, adapted from the Hebrew edition 2.1.0."
 
 
 def version_document() -> str:

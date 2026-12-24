@@ -62,7 +62,6 @@ HEBREW_PENDING = [
     "package/skills/research/SKILL.md",
     "package/dashboard.html",
     "package/setup/dashboard-guide.md",
-    "package/setup/platform-facts.md",
     "package/prompts/gallery.md",
     "CHANGELOG.md",
     "CONTRIBUTING.md",
@@ -80,7 +79,6 @@ COUNTRY_PENDING = [
     "docs/privacy.html",
     "docs/start.html",
     "docs/why.html",
-    "package/starter/starter-prompt.md",
     "marketing/copy.md",
     "CONTRIBUTING.md",
     "README.md",
@@ -695,7 +693,9 @@ SETUP_NEEDLES = (
     "public package",
     "Project instructions",
     "Use account memory",
-    "26.11.2026",
+    "Nov 26, 2026",
+    "Social Security number",
+    "Medicare or insurance member ID",
     "best available setup",
     "The yes is for reading the public package",
     "side thread",
@@ -910,8 +910,8 @@ def check_recordings(errors: list[str]) -> None:
             errors.append(f"recording {product}: files exist but RECORDED_ON has no date")
         if date and not all(present):
             errors.append(f"recording {product}: RECORDED_ON has a date but the files are missing")
-        if date and not re.fullmatch(r"\d{1,2}\.\d{1,2}\.\d{4}", date):
-            errors.append(f"recording {product}: RECORDED_ON should look like 6.12.2026")
+        if date and not re.fullmatch(r"[A-Z][a-z]{2} \d{1,2}, \d{4}", date):
+            errors.append(f"recording {product}: RECORDED_ON should look like Dec 6, 2026")
 
 
 def check_folder_rule(errors: list[str]) -> None:

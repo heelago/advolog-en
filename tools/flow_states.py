@@ -27,7 +27,7 @@ STATES = [
     ("recordings off", {"RECORDINGS": "False"}, False),
     (
         "recordings on, with media and a date",
-        {"RECORDED_ON": '{"claude": "6.12.2026", "chatgpt": "6.12.2026"}'},
+        {"RECORDED_ON": '{"claude": "Dec 6, 2026", "chatgpt": "Dec 6, 2026"}'},
         True,
     ),
     (

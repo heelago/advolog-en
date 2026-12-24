@@ -91,16 +91,25 @@ Files in this part: package/setup/dashboard-guide.md, package/setup/support-matr
 ===== FILE package/setup/support-matrix.md =====
 # Support matrix
 
-<!-- Dated support matrix. Version 2.1.0. Fact rows live in platform-facts.md.
-     This file does not name a model. -->
+<!-- What was checked for this edition, and what wasn't. Fact rows live in platform-facts.md.
+     This file does not name a model. The dashboard row is filled after the last read-through. -->
 
-**As of 23.12.2026, version 2.1.0.** Built and checked locally. The offer about a new medicine and the combination check were walked in short Hebrew conversations with an invented persona, outside the Claude and ChatGPT apps. Setup, the dashboard on a phone, and the version check against the live site had no live run in this version. In version 2.0.0, four temporary chats on ChatGPT web tested setup and responses to fictional cases in Hebrew and English, without saved projects or Claude. The Grok Bot template updates separately.
+**Version 1.0.0, adapted from the Hebrew edition 2.1.0.**
 
-Supported paths: Claude, ChatGPT, Codex, Dot, and Grok Bot. Claude Duet is available in Israel on the Pro, Max, Ultra, and Team plans. Checked on 11.12.2026 on the [help page](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet). It has not been tested with Advolog yet, so it is not a supported path. If your screen looks different, the screen wins.
+| What | State |
+|---|---|
+| Package and site files | Built and checked with `tools/build.py` and `tools/check.py`, Dec 24, 2026 |
+| US facts | Read at official pages through a page reader. Each one in `references/us-system.md` has its link and date |
+| Dashboard | [BUILDER: opened on a computer with an invented record, date after stage 13] |
+| Conversations in English | None were run |
+| Setup in Claude, ChatGPT or Grok Bot | Not walked for this edition |
+| Project Instructions field | Never confirmed to hold 7,000 characters, in any language |
+
+Screen labels and click paths in the guides come from the Hebrew edition's checks, on the dates beside them. If your screen looks different, your screen decides.
+
+Written setup paths: Claude, ChatGPT, Codex, Dot, and Grok Bot. Claude is the primary surface when no tool is picked yet. ChatGPT is supported when that is the account you have. Claude Duet is available in the US on the Pro, Max, Ultra, and Team plans, read Dec 24, 2026 on the [help page](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet). It has not been tested with Advolog, so it is not a supported path.
 <!-- switch:flow-matrix-en -->
 <!-- /switch:flow-matrix-en -->
-
-Claude is the primary surface when no tool is picked yet. ChatGPT is supported when that is the account you have.
 
 Do not keep the record in a shared project or a shared folder.
 ===== END package/setup/support-matrix.md =====
