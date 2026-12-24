@@ -26,7 +26,7 @@ t=open('package/prompts/gallery.md').read()
 [print(c['id'],p) for c in d['cases'] if c.get('country') for p in c['prompts'] if p not in t]"
 ```
 
-Result so far: 14 of 19 match. Five are waiting for stage 4 to add them.
+Result: all 19 US prompts are in the table, letter for letter. Change one, and the same row changes there.
 
 **Looked at** at 390 px and 1280 px in a headless browser: no sideways scroll, no script errors. Filter, search, clear and links to a card were used once at each width.
 
