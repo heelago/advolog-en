@@ -12,7 +12,7 @@
 <!-- Defense-in-depth: this file never talks to the network. The CSP blocks any external
      fetch/script/beacon, so even if crafted text slipped past the textContent rendering
      it could not exfiltrate the record folder. Inline script/style are self-contained here;
-     data:/blob: images are the censor tool's own local pixels.
+     data:/blob: images are the redaction tool's own local pixels.
      frame-ancestors is omitted: a meta CSP ignores it, and the console warns. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'">
 <title>Advolog · Dashboard</title>
@@ -104,7 +104,7 @@
 
   <div class="tabs" role="tablist" data-anchor="tabs">
     <button class="tab" role="tab" data-v="board" aria-selected="true">Dashboard</button>
-    <button class="tab" role="tab" data-v="censor" aria-selected="false">Redact an image</button>
+    <button class="tab" role="tab" data-v="redact" aria-selected="false">Redact an image</button>
     <button class="tab" role="tab" data-v="scrub" aria-selected="false">Clean up text</button>
     <button class="tab" role="tab" data-v="help" aria-selected="false">Help</button>
   </div>
@@ -275,8 +275,8 @@
     </div>
   </section>
 
-  <!-- ================= CENSOR VIEW ================= -->
-  <section class="view" id="v-censor" data-anchor="censor">
+  <!-- ================= REDACT VIEW ================= -->
+  <section class="view" id="v-redact" data-anchor="redact">
     <div class="panel">
       <h3>Redact an image before anyone sees it</h3>
       <p class="sub">Load a photo of a document, black out what shouldn't be shared, rename the file, and download a clean copy. It all happens on this computer. The original file doesn't change, and nothing is sent anywhere. Upload the clean copy to the chat, not the original.</p>
@@ -775,7 +775,7 @@ $('scrubCopyBtn').onclick=function(){
   copyText(out,"Clean version copied. The original text didn't change.");
 };
 
-/* @anchor: censor, client-side visual redaction + rename; independent of folder access */
+/* @anchor: redact, client-side visual redaction + rename; independent of folder access */
 var cv=$('cv'), cx=cv.getContext('2d'), img=null, rects=[], drag=null, base=null;
 $('cfile').onchange=function(){ var f=this.files[0]; if(!f) return;
   var u=URL.createObjectURL(f); img=new Image();

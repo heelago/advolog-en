@@ -1,11 +1,8 @@
 <!doctype html>
-<!-- Advolog — onboarding form (scope item 9; Phase 4 site asset).
-     Fill → ONE copy block → pasted as the first message; the interview parses it
-     as a structured opening (P-31 fork) and asks only about true gaps.
-     Fields mirror the interview's routing slots ONLY (S1/S2/S2b/S3/S5/S6/language
-     + free-tell). Deliberately absent, per the deferred-by-design list: age/sex,
-     diagnosis names, medication lists, ID numbers. Everything optional.
-     Fully client-side; nothing leaves the page. -->
+<!-- Advolog, the starting form. It builds one block to paste as the first message.
+     The fields match what the opening interview asks. Left out on purpose: age, sex,
+     diagnosis names, medication lists and ID numbers. Every field is optional.
+     It runs in the page, and nothing leaves it. -->
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
@@ -14,20 +11,24 @@
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="canonical" href="https://advolog-en.h2eapps.com/form.html">
+<title>Start with a form</title>
+<meta name="description" content="Answer a few questions on a page and paste the result into your chat as your first message.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Advolog">
-<meta property="og:title" content="Onboarding form, Advolog">
-<meta property="og:description" content="A free, open toolkit that turns months of coping into one page your doctor can read, inside the AI you already use.">
+<meta property="og:title" content="Start with a form">
+<meta property="og:description" content="Answer a few questions on a page and paste the result into your chat as your first message.">
 <meta property="og:url" content="https://advolog-en.h2eapps.com/form.html">
-<meta property="og:image" content="https://advolog-en.h2eapps.com/assets/og-image.png">
-<meta property="og:image:width" content="2400">
-<meta property="og:image:height" content="1260">
+<meta property="og:image" content="https://advolog-en.h2eapps.com/assets/og-advolog-en.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The words &quot;What do you want to ask your doctor?&quot; beside a small figure in a terracotta coat holding one page.">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Onboarding form, Advolog">
-<meta name="twitter:description" content="A free, open toolkit that turns months of coping into one page your doctor can read, inside the AI you already use.">
-<meta name="twitter:image" content="https://advolog-en.h2eapps.com/assets/og-image.png">
-<title>Onboarding form, Advolog</title>
+<meta name="twitter:title" content="Start with a form">
+<meta name="twitter:description" content="Answer a few questions on a page and paste the result into your chat as your first message.">
+<meta name="twitter:image" content="https://advolog-en.h2eapps.com/assets/og-advolog-en.png">
+<meta name="twitter:image:alt" content="The words &quot;What do you want to ask your doctor?&quot; beside a small figure in a terracotta coat holding one page.">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js"></script>
 <link rel="stylesheet" href="assets/field-guide.css">
@@ -36,7 +37,6 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-
 <header class="topbar">
   <div class="inner">
     <a class="brand" href="index.html" dir="ltr"><img src="assets/brand/mark.svg" alt="" width="33" height="33">Advolog</a>
@@ -67,15 +67,14 @@
     </div>
   </div>
 </header>
-
 <main id="main" class="wrap utility form">
 <div class="task-lead"><div>
-  <h1>Onboarding form</h1>
+  <h1>Start with a form</h1>
   <p class="lead">
-    Prefer a form to being interviewed? Fill only what feels comfortable (no field is required), copy the block it builds below, and open a new conversation with it, together with <a href="start.html#starter">the starter prompt</a>, or on its own in an installed project. The conversation continues from there without re-asking what you answered, and you can always skip the form and just tell it.
+    Answer a few questions here and paste the result into your chat as your first message. Fill in only what feels comfortable. No field is required. Paste it with <a href="start.html#starter">the starter prompt</a>, or on its own in a project that's already set up. The conversation continues from there without asking again what you answered.
   </p></div><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-page"/></svg></div>
   <p class="notice">
-    The form runs entirely in this page. Nothing is sent anywhere. Copy-and-paste is the only way anything leaves. A small tip: a first name is enough. ID numbers and addresses are never needed.
+    The form runs in this page and sends nothing. Copying and pasting is the only way anything leaves it. A first name is enough. Leave out your date of birth, address, Social Security number and insurance member ID.
   </p>
 
   <form id="obForm">
@@ -87,16 +86,16 @@
     </fieldset>
 
     <label for="story">What is going on? In your own words</label>
-    <p class="hint">A few words or a few lines, whatever there is. Leaving it empty and telling the conversation works too.</p>
+    <p class="hint">A few words or a few lines, whatever there is. You can also leave it empty and say it in the chat.</p>
     <textarea id="story" name="story"></textarea>
 
     <fieldset>
       <legend>Where do things stand?</legend>
       <label class="radio"><input type="radio" name="shape" value="seeking"><span>Still looking for answers, something unresolved</span></label>
       <label class="radio"><input type="radio" name="shape" value="managing"><span>Managing a known, long-term situation</span></label>
-      <label class="radio"><input type="radio" name="shape" value="cant"><span>Cannot organize anything right now, just collect</span></label>
+      <label class="radio"><input type="radio" name="shape" value="cant"><span>I can't organize anything right now, just collect</span></label>
       <label class="radio"><input type="radio" name="shape" value="" checked><span class="muted">Skip</span></label>
-      <p class="hint">More than one true? Pick the closest, the conversation can hold several paths.</p>
+      <p class="hint">More than one true? Pick the closest one.</p>
     </fieldset>
 
     <fieldset>
@@ -109,7 +108,7 @@
 
     <fieldset>
       <legend>Is there an appointment in the next few days?</legend>
-      <label class="radio"><input type="radio" name="appt" value="yes"><span>Yes, starting from express prep makes sense</span></label>
+      <label class="radio"><input type="radio" name="appt" value="yes"><span>Yes</span></label>
       <label class="radio"><input type="radio" name="appt" value="no"><span>No</span></label>
       <label class="radio"><input type="radio" name="appt" value="" checked><span class="muted">Skip</span></label>
     </fieldset>
@@ -121,19 +120,15 @@
       <label class="radio"><input type="radio" name="clin" value="" checked><span class="muted">Skip</span></label>
     </fieldset>
 
-    <fieldset>
-      <legend>Working language</legend>
-      <label class="radio"><input type="radio" name="lang" value="en" checked><span>English</span></label>
-    </fieldset>
   </form>
 
   <h2>The block to paste</h2>
-  <p class="hint">Updates as you fill. Skipped fields simply do not appear, and the conversation asks only where it truly matters.</p>
+  <p class="hint">It updates as you fill in the form. Skipped fields don't appear.</p>
   <div class="starterbox">
     <pre id="outBlock" aria-live="polite"></pre>
     <div class="copybar">
-      <button class="btn" type="button" data-copy="#outBlock">Copy the block</button>
-      <span class="muted small">Then: new chat ← paste the starter prompt with this block right after it, or the block alone, in an installed project.</span>
+      <button class="btn ink" type="button" data-copy="#outBlock">Copy the block</button>
+      <span class="muted small">Then open a new chat and paste the starter prompt with this block right after it. In a project that's already set up, paste the block alone.</span>
     </div>
   </div>
 </main>
@@ -163,7 +158,7 @@ These are US numbers. Anywhere else, call your local emergency number.
           <a href="gallery.html">Examples</a>
           <a href="why.html">Why</a>
           <a href="guides.html">Setup guides</a>
-          <a href="censor.html">Redaction tool</a>
+          <a href="redact.html">Redaction tool</a>
           <a href="about.html">About</a>
           <a data-repo="/blob/main/CONTRIBUTING.md" href="https://github.com/heelago/advolog-en/blob/main/CONTRIBUTING.md">Contribute</a>
         </div>
@@ -181,19 +176,17 @@ These are US numbers. Anywhere else, call your local emergency number.
 </footer>
 
 <div id="toast" role="status" aria-live="polite"></div>
-
 <script>
 (function(){
   var t = {
-    head: "◇ Onboarding form · Advolog",
+    head: "◇ Starting form · Advolog",
     who: "For whom", who_self: "For myself", who_other: "For someone I care for",
     story: "The situation in short",
-    shape: "Where things stand", shape_seeking: "Still looking for answers", shape_managing: "Managing a known long-term situation", shape_cant: "Cannot organize right now, just collect",
+    shape: "Where things stand", shape_seeking: "Still looking for answers", shape_managing: "Managing a known long-term situation", shape_cant: "Can't organize right now, just collect",
     intent: "What would help now", intent_clarity: "Understand and prepare for a visit", intent_rehearsal: "Practice what I'll tell the doctor", intent_invest: "Look things up and form questions",
     appt: "Appointment soon", appt_yes: "Yes, within days", appt_no: "No",
     clin: "A trusted professional to ask", clin_yes: "Yes", clin_no: "No",
-    lang: "Language", lang_en: "English",
-    tail: "This is a completed onboarding form. Read it as the interview's answers, reflect briefly what you understood, and ask only about true gaps."
+    tail: "This is a completed starting form. Read it as the interview's answers, reflect briefly what you understood, and ask only about true gaps."
   };
   var form = document.getElementById("obForm"), out = document.getElementById("outBlock");
   function v(name){ var el = form.querySelector('[name="'+name+'"]:checked'); return el ? el.value : ""; }
@@ -206,7 +199,6 @@ These are US numbers. Anywhere else, call your local emergency number.
     var intent = v("intent"); if (intent) lines.push(t.intent + ": " + t["intent_"+intent]);
     var appt = v("appt"); if (appt) lines.push(t.appt + ": " + (appt==="yes"?t.appt_yes:t.appt_no));
     var clin = v("clin"); if (clin) lines.push(t.clin + ": " + (clin==="yes"?t.clin_yes:t.clin_no));
-    lines.push(t.lang + ": " + t.lang_en);
     lines.push("---");
     lines.push(t.tail);
     out.textContent = lines.join("\n");

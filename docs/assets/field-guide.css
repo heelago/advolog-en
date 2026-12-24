@@ -50,9 +50,9 @@ html[dir="ltr"] .opening {background:radial-gradient(ellipse 85% 160% at 75% 2%,
 .opening em {display:block; font-style:normal; color:#ffbc91}
 .reading {padding-top:var(--gap)}
 /* The three instructions form a single reading sequence, even at phone widths. */
-.agent-first {display:grid; grid-template-columns:110px minmax(0,1fr); gap:0 26px; align-items:start; max-width:86ch; margin-inline:auto; padding-block-end:var(--gap); margin-block-end:var(--gap); border-bottom:1px solid var(--hairline)}
+.agent-first {display:grid; grid-template-columns:110px minmax(0,1fr); gap:0 26px; align-items:start; max-width:86ch; margin-inline:auto; padding-block-start:var(--gap); border-top:1px solid var(--hairline)}
 .agent-first .object {width:110px}
-.agent-first h2,.steps-title {margin-top:0}
+.agent-first h2,.start .help h2 {margin-top:0}
 .agent-first p {line-height:1.6; margin-block:12px 0}
 .start .agent-first .copybar .btn {max-width:380px}
 .start .agent-first .promptdetails summary {margin:0; width:max-content}
@@ -69,6 +69,10 @@ html[dir="ltr"] .opening {background:radial-gradient(ellipse 85% 160% at 75% 2%,
 .start .copybar .btn {border:0; background:#9e4323; color:white; display:flex; align-items:center; justify-content:center; gap:12px; border-radius:12px!important; font-size:19px; line-height:1.4; min-height:52px; width:100%; padding:12px}
 .start .copybar .btn:hover {background:#7c3217}
 .start .copybar .btn::before {content:""; display:block; width:12px;height:15px; border:1.8px solid currentColor; border-radius:3px!important; box-shadow:-4px -4px 0 -2px #9e4323,-4px -4px 0 0 currentColor}
+.edition {display:inline-block}
+.guides .tblwrap table {min-width:600px}
+.start #starter .promptdetails summary {margin:0}
+.start .helplinks {display:flex; flex-wrap:wrap; gap:10px; margin-block:16px}
 .start .promptdetails {margin-top:6px}
 .start .promptdetails summary {margin:auto; min-height:42px; display:flex; align-items:center; gap:6px; font-size:16px}
 .start .starterbox pre {padding:14px; overflow-wrap:anywhere; text-align:start}
@@ -168,7 +172,6 @@ html[dir="ltr"] .opening {background:radial-gradient(ellipse 85% 160% at 75% 2%,
   .agent-first {max-width:60ch; grid-template-columns:60px 1fr; gap:0 12px}
   .agent-first .object {width:64px; margin:2px -3px}
   .start .agent-first .copybar .btn {max-width:none}
-  .steps-title {max-width:60ch; margin:0 auto 22px}
   .step {display:grid; grid-template-columns:60px 1fr; gap:0 12px}
   .step .object {grid-column:1; width:64px; margin:2px -3px; max-width:none}
   .step h2 {grid-column:2; align-self:center}

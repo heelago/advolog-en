@@ -1,8 +1,6 @@
 <!doctype html>
-<!-- Advolog — setup guides page.
-     The same content as package/setup/*.md (setup-claude, setup-chatgpt,
-     dashboard-guide, support-matrix), for readers. Platform screenshots are specced
-     slots (produced with the video batch); dashboard screenshots are real. -->
+<!-- Advolog, the setup guides. The same content as package/setup/*.md, shorter and for
+     readers. The dashboard section follows dashboard-guide.md. -->
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
@@ -11,20 +9,24 @@
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="canonical" href="https://advolog-en.h2eapps.com/guides.html">
+<title>Advolog setup guides</title>
+<meta name="description" content="Step-by-step setup in Claude and ChatGPT, with the date each screen was checked.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Advolog">
-<meta property="og:title" content="Setup guides, Advolog">
-<meta property="og:description" content="A free, open toolkit that turns months of coping into one page your doctor can read, inside the AI you already use.">
+<meta property="og:title" content="Advolog setup guides">
+<meta property="og:description" content="Step-by-step setup in Claude and ChatGPT, with the date each screen was checked.">
 <meta property="og:url" content="https://advolog-en.h2eapps.com/guides.html">
-<meta property="og:image" content="https://advolog-en.h2eapps.com/assets/og-image.png">
-<meta property="og:image:width" content="2400">
-<meta property="og:image:height" content="1260">
+<meta property="og:image" content="https://advolog-en.h2eapps.com/assets/og-advolog-en.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The words &quot;What do you want to ask your doctor?&quot; beside a small figure in a terracotta coat holding one page.">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Setup guides, Advolog">
-<meta name="twitter:description" content="A free, open toolkit that turns months of coping into one page your doctor can read, inside the AI you already use.">
-<meta name="twitter:image" content="https://advolog-en.h2eapps.com/assets/og-image.png">
-<title>Setup guides, Advolog</title>
+<meta name="twitter:title" content="Advolog setup guides">
+<meta name="twitter:description" content="Step-by-step setup in Claude and ChatGPT, with the date each screen was checked.">
+<meta name="twitter:image" content="https://advolog-en.h2eapps.com/assets/og-advolog-en.png">
+<meta name="twitter:image:alt" content="The words &quot;What do you want to ask your doctor?&quot; beside a small figure in a terracotta coat holding one page.">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js"></script>
 <link rel="stylesheet" href="assets/field-guide.css">
@@ -33,7 +35,6 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-
 <header class="topbar">
   <div class="inner">
     <a class="brand" href="index.html" dir="ltr"><img src="assets/brand/mark.svg" alt="" width="33" height="33">Advolog</a>
@@ -64,7 +65,6 @@
     </div>
   </div>
 </header>
-
 <main id="main" class="field guides">
 <div class="opening"><div class="wrap"><div class="intro">
 <h1>Setup guides</h1>
@@ -72,73 +72,66 @@
 </div>
 <svg aria-hidden="true" focusable="false" class="scene" viewBox="0 0 460 294"><use href="assets/guide-art.svg#tools"/></svg></div></div>
 <div class="wrap reading">
-
-
   <nav class="jump" aria-label="Guide navigation">
     <a href="#can"><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-ask"/></svg><span>What you can ask</span></a>
     <a href="#claude"><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-after-visit"/></svg><span>Claude</span></a>
     <a href="#chatgpt"><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-questions"/></svg><span>ChatGPT</span></a>
     <a href="#dashboard"><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-board"/></svg><span>Dashboard</span></a>
     <a href="#privacy"><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-sharing"/></svg><span>Privacy</span></a>
-    <a href="#automations"><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-calendar"/></svg><span>Automations</span></a>
+    <a href="#automations"><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-calendar"/></svg><span>Regular checks</span></a>
   </nav>
 
-  <!-- ════════════════ WHAT YOU CAN ASK ════════════════ -->
+  <p>The quickest way to set up is the <a href="start.html">three steps on the Start page</a>. These guides are for doing it by hand, or for checking a detail. The click paths were checked for the Hebrew edition, on English-language screens, on one account, on the dates beside them. They weren't walked again for this edition.</p>
+
   <section class="guide" id="can">
     <h2>What you can ask it to do</h2>
-    <p>Each ability steps in on its own at the right moment. There are no names to remember and no menu to navigate. Here is the full picture, grouped by situation:</p>
+    <p>There are no names to remember and no menu. Say what's going on, and your assistant offers the right step. Here is the full picture, by situation:</p>
     <ul>
-      <li><b>Getting started, or when organizing is too much:</b> <a href="gallery.html">a gentle opening interview</a> · <a href="gallery.html">just collect things with no structure</a> (words, photos, half-sentences) · <a href="gallery.html">turn a pile of notes into an organized record, later</a> · <a href="gallery.html">catch a new conversation up on where things stood</a> · <a href="gallery.html">close a chat and carry on in a new one, with nothing lost</a>.</li>
-      <li><b>Keeping your record current:</b> <a href="gallery.html">a short check-in on how you are doing</a> · <a href="gallery.html">log an event or symptom in a line</a> · <a href="gallery.html">sum up a stretch of time, what changed</a> · <a href="gallery.html">a clear medications chart</a>.</li>
-      <li><b>Around an appointment:</b> <a href="gallery.html">build questions, each with its reasoning</a> · <a href="gallery.html">a one-page prep sheet</a> · <a href="gallery.html">fast prep when the visit is a day or two away</a> · <a href="gallery.html">a quick debrief right after</a>.</li>
-      <li><b>Digging deeper &amp; professional context:</b> <a href="gallery.html">research a question with sources labeled by type</a> · <a href="gallery.html">make sense of a form or document</a> (Tofes 17, referrals) · <a href="gallery.html">prepare something to bring to a doctor or a trusted clinician</a>.</li>
+      <li><b>Getting started, or when organizing is too much:</b> <a href="gallery.html#getting-started-01">a short opening interview</a> · <a href="gallery.html#low-energy-01">just collect things, with no structure</a> (words, photos, half-sentences) · <a href="gallery.html#low-energy-02">turn a pile of notes into an organized record, later</a> · <a href="gallery.html#continuity-01">catch a new conversation up on where things stood</a> · <a href="gallery.html#continuity-02">close a chat and carry on in a new one</a>.</li>
+      <li><b>Keeping your record current:</b> <a href="gallery.html#tracking-01">log an event or symptom in a line</a> · <a href="gallery.html#tracking-02">sum up what changed over a stretch of time</a> · <a href="gallery.html#meds-02">a clear medication list</a>.</li>
+      <li><b>Around an appointment:</b> <a href="gallery.html#upcoming-visit-02">build questions, each with its reason</a> · <a href="gallery.html#upcoming-visit-01">quick prep when the visit is a day or two away</a> · <a href="gallery.html#after-visit-01">a short debrief right after</a>.</li>
+      <li><b>Going deeper:</b> <a href="gallery.html#deeper-look-01">research a question, with sources labeled by type</a> · <a href="gallery.html#letters-docs-01">make sense of a form or a letter</a> (an Explanation of Benefits, a denial) · <a href="gallery.html#new-doctor-01">prepare the whole story for a new doctor</a>.</li>
     </ul>
-    <p class="notice">No need to remember any of this. Just tell it what is going on, and the assistant offers the right step when the moment comes.</p>
   </section>
 
-  <!-- ════════════════ CLAUDE ════════════════ -->
   <section class="guide" id="claude">
     <h2>Setup in Claude</h2>
-    <p>Claude is the primary surface. Paste the setup instruction from the home page. <!-- switch:express-guides-en -->The assistant asks whether to read the package, then how much to share and where to start.<!-- /switch:express-guides-en --> If it cannot open the web, paste the instructions and upload one file.</p>
-    <h3>The primary path, if you have a Claude Project</h3>
-    <p>Check whether the menu has a Claude Project. If it does, that is the path. When you create it, checked 3.12.2026, Project coordinator is off by default. Leave it off. The screen can show a card, Let Claude coordinate this project. Leave that card unclicked. On opens a Claude Code style project. Off gives a normal project. A side thread starts on its own only if that switch stays on. There is only one yes, and it downloads the public package. If the Project is not on the screen, do not assume it exists.</p>
-    <p>On the new-project form, checked 3.12.2026: Project coordinator is off by default. Leave it off. On opens a Claude Code style project. Off gives a normal project. The screen can show a card, Let Claude coordinate this project. Leave that card unclicked. Use account memory may be on. In plain words, it lets the project use the account's saved memory, which can bring details in from other chats. For a medical project, consider turning it off. Check the screen.</p>
-    <p>After the download, the instructions are saved on the path checked 3.12.2026, on the project page, in the right panel: Instructions, then Add, which opens Set project instructions, then Save instructions. The row then shows Edit. If the screen still shows Add, then Edit, then Project instructions, that is the 26.11.2026 path. If the screen still shows a gear, Project settings, and a Memory tab, that is the 23.11.2026 path. That field then showed 16,000 characters, and 7,000 were saved. Files, checked 3.12.2026: the Context Add menu offers Upload from device (Files or Folder), Add text content, GitHub, and Drive. To delete a project: the chevron next to the project name in the header, then Delete. Stay in the main conversation. On a project with one chat, continue there. The handoff note is for a move to another place, not a new chat here. A memory file, such as MEMORY.md, may say only that setup is done and the record lives in my-record.md. Do not copy consent or medical details into it. It does not change the project instructions without a yes. The file is named exactly my-record.md. If a prefix was added, rename it. Downloading, checked 23.11.2026 on one account: the control was in a hidden menu. Check the screen. Removing a file from Context was a right-click. Check the screen.</p>
+    <p>Copy the text on the <a href="start.html">Start page</a> and paste it into a new chat. <!-- switch:express-guides-en -->The assistant asks whether to read the package, then how much to share and where to start.<!-- /switch:express-guides-en --> If it can't open the web, paste the instructions and upload one file. If your screen looks different, your screen decides.</p>
+    <!-- switch:recordings-claude --><!-- Recording slot, claude: empty until docs/media/setup-claude.mp4 and docs/media/setup-claude.png exist and RECORDED_ON in tools/setup_flow.py has a date. --><!-- /switch:recordings-claude -->
 
-    <h3>Folder fallback</h3>
-    <p>Only when the repository cannot be read or files cannot be created. Then download the zip and let the assistant extract it. This is not the primary path.</p>
+    <h3>A Claude project</h3>
+    <p>A project keeps the instructions and your files in one place, for ongoing use.</p>
     <ol>
-      <li>Install the Claude desktop app (or Claude Code) and sign in.</li>
-      <li>Download the package zip from the home page and leave it in your Downloads. There is no need to extract it yourself.</li>
+      <li><b>Create a new project,</b> not shared with anyone. Any name works, "My medical file," for example. Checked Dec 3, 2026: Project coordinator is off by default. Leave it off. If you see a card, Let Claude coordinate this project, leave it unclicked.</li>
+      <li><b>Check Use account memory.</b> It may be on. It lets the project use the account's saved memory, which can bring details in from other chats. For a medical project, consider turning it off.</li>
+      <li><b>Save the instructions.</b> On the <a href="start.html#package">Start page</a>, click "Copy the instructions". Checked Dec 3, 2026: on the project page, in the right panel, choose Instructions, then Add. That opens Set project instructions. Paste, then Save instructions. The text starts with # Advolog constitution.</li>
+      <li><b>Upload one file,</b> <a href="download/v1.0.0/advolog-modules.md" download><code>advolog-modules.md</code></a>. Checked Dec 3, 2026: the Add menu under Context, then Upload from device. Upload the file itself, not a zip. If you already have <code>my-record.md</code>, add it the same way.</li>
+      <li><b>Say hello, or just start telling.</b> The interview goes on from there, one question at a time.</li>
+    </ol>
+    <p>If the screen shows Add, then Edit, then Project instructions, that's the path from Nov 26, 2026. If it shows a gear, Project settings and a Memory tab, that's the one from Nov 23, 2026. <a href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects" rel="noopener">Claude's help page on projects</a></p>
+    <figure class="shot screen detail" style="border-style:solid">
+      <img src="img/claude-create-project.png" alt="The create project dialog in claude.ai: a name field, a description field and the Create project button" width="530" loading="lazy">
+      <figcaption class="small">An older new-project dialog on claude.ai. Yours may look different.</figcaption>
+    </figure>
+    <p><b>With no project,</b> use a regular chat and <a href="start.html#starter">the starter prompt</a>. It needs no files.</p>
+
+    <h3>A folder on your computer</h3>
+    <p>An agent that can open a folder can download the package itself. Use <a href="start.html#agent">the text for the agent</a>. If it can't download, do this:</p>
+    <ol>
+      <li>Install the Claude desktop app or Claude Code, and sign in.</li>
+      <li>Download the <a href="download/v1.0.0/advolog.zip" download>folder package (zip)</a> and leave it in your Downloads. You don't need to extract it.</li>
       <li>Open a conversation in Claude Code, or in an app that can open a folder, and paste this line:</li>
     </ol>
     <div class="starterbox">
-      <pre id="gInstallEn" dir="ltr" lang="en">Find advolog.zip in my Downloads folder, unzip it into a new project folder, then read the CLAUDE.md file inside and follow it, set it up for me and walk me through onboarding, one step at a time.</pre>
+      <pre id="gInstallEn" dir="ltr" lang="en">Find advolog.zip in my Downloads folder, unzip it into a new folder used only for this, then read the CLAUDE.md file inside and follow it, set it up for me and walk me through onboarding, one step at a time.</pre>
       <div class="copybar">
         <button class="btn ink" type="button" data-copy="#gInstallEn">Copy the install line</button>
       </div>
     </div>
-    <p>That is it. The assistant extracts the file, reads the map itself, and starts walking you through, one question at a time, saving records straight into the folder, each save in one calm line.</p>
-    <p class="notice"><b>Prefer to do it by hand?</b> Download, extract (right-click ← "Extract All" on Windows, double-click on Mac), and open the extracted folder in Claude. The assistant reads the map itself from there.</p>
+    <p class="notice"><b>By hand:</b> download the zip and extract it. On Windows, right-click it and choose "Extract All". On a Mac, double-click it. Then open the extracted folder in Claude.</p>
 
-    <h3>If an Instructions field is still there, or there is no web access</h3>
-    <p>Check whether the screen still shows a project with an Instructions field. If it does, that is the path on this account. If it cannot open the web, do these same steps by hand.</p>
-    <ol>
-      <li>Go to claude.ai and sign in (the free tier is fine to start).</li>
-      <li>In the side menu: <b>Projects</b> ← <b>New project</b>. Any name, "My medical file," for example.</li>
-      <li>In the project settings, find the instructions area.</li>
-      <li>Open the raw address of <code>web/instructions.md</code> in the browser, select all, copy, and paste. The chat does not retype or summarize the file. The text starts with # Advolog constitution.</li>
-      <li>In Project knowledge, upload <b>one file</b>: <code>package/web/advolog-modules.md</code> (also at <a href="download/v1.0.0/advolog-modules.md">download/advolog-modules.md</a>). Not a zip.</li>
-      <li>Open a new chat inside the project and say hello, or just start telling. The interview leads from there, one question at a time.</li>
-    </ol>
-    <figure class="shot screen detail" style="border-style:solid">
-      <img src="img/claude-create-project.png" alt="The create project dialog in claude.ai: a name field, a description field and the Create project button" width="530" loading="lazy">
-      <figcaption class="small">This is an older new-project dialog on claude.ai. Check whether your screen still looks like this. If you see a main conversation instead, use Project instructions.</figcaption>
-    </figure>
-    <p class="notice"><b>The no-install alternative:</b> a regular chat + pasting <a href="start.html#starter">the starter prompt</a>. A light, complete version, no files.</p>
-    <p><b>Where are the records?</b> The record files live on your machine, in one folder you choose, and the conversation walks every save with you, or open <code>dashboard.html</code> from that folder and it applies updates on a click (<a href="#dashboard">dashboard guide</a>). On mobile, keep the seed in the conversation and move it to files at a computer.</p>
-
-    <p class="notice"><b>On a computer install:</b> you can also upload one prepared skill, if you already use that. Nothing to do up front. The primary path stays the instruction on the home page.</p>
+    <h3>Where the records are</h3>
+    <p>The record files are on your computer, in one folder you choose. Your assistant helps you save each one, or you open <code>dashboard.html</code> from that folder and apply updates with a click (<a href="#dashboard">the dashboard guide</a>). On the web and on a phone, the record is one file, <code>my-record.md</code>, saved once at the end. Keep that exact name. If a download adds a prefix, rename it.</p>
 
     <h3>Effort</h3>
     <p><!-- facts:models-en -->
@@ -147,240 +140,185 @@ The recommended default, where the plan offers it: Opus 5.5 at medium effort. Do
 
     <h3>Uploading documents and photos</h3>
     <ul>
-      <li><b>Before any upload: crop or cover the ID number (teudat zehut).</b> The simplest way is the <a href="censor.html">visual censor</a>, or a strip of paper over the number before you photograph. The tool never needs it.</li>
-      <li><b>A scanned PDF is read in full up to 100 pages.</b> In a file of up to 100 pages Claude reads the text and whatever appears as an image, so a scanned discharge letter too. In a longer file (up to 1,000 pages) only the text is read; split a long scanned document.</li>
+      <li><!-- facts:us-identifiers -->
+Before you upload a document, crop or cover the name, date of birth, Social Security number, Medicare or insurance member ID, and any account or record number. Your assistant doesn't need them.
+<!-- /facts:us-identifiers --> The <a href="redact.html">redaction tool</a> helps, or put a strip of paper over them before you take the photo.</li>
+      <li><b>A scanned PDF is read in full up to 100 pages.</b> In a longer file, only the text is read. Split a long scanned document.</li>
     </ul>
 
-    <h3>A file to hand the doctor, Claude Docs</h3>
-    <p>Checked 11.11.2026: that document exists on every plan, including Free. The prep sheet and the medications chart are produced there when the session can, and exported to Word or PDF. You hand over a file, not a screenshot.</p>
-    <p class="notice"><b>The document is private until you share it.</b> On the Free plan, sharing is by link, not by invitation. For the doctor, export a file. Before any sharing, the checklist.</p>
+    <h3>A file to hand the doctor</h3>
+    <p>Checked Nov 11, 2026: Claude Docs is on every plan, including Free. When the chat can make a document, the prep sheet and the medication list are made there, and you export them to Word or PDF. The document stays private until you share it. For the doctor, export a file.</p>
 
-    <h3>Continue in the same chat, and a note for a move</h3>
-    <p>After a log entry, or after two or three tasks, the assistant may write a handoff note. On a Claude Project with one chat, stay in it. The note is for a move: a new project, another assistant, or a chat without the file. Do not say "new chat" inside this project. The note has no name, alias, role, consent, or medical detail. If the file is not attached, the first sentence says the record is not attached. A side thread may appear on its own, and you do not need to manage it. <b>Nothing is lost only if the continuation opens the same record file, and the instructions are already saved.</b> The note alone is not enough. What remains only in the history is not the record. If the file is only in a temporary sandbox, download a copy before you move.</p>
-    <p>If New chat is still there, that is the path on an older account and on ChatGPT: open it, attach my-record.md, and paste the note. On a computer the note is saved as handoff.md. In the new place one word is enough: "catch up".</p>
+    <h3>Continuing, and a note for a move</h3>
+    <p>In a project with one main chat, stay in it. For a move to a new project, another assistant or a chat without the file, your assistant can write a handoff note. The note holds no name, consent or medical detail. In the new place, attach <code>my-record.md</code>, paste the note and say "catch up".</p>
+    <p>The note alone isn't enough, and what's only in the chat history isn't the record. If the file isn't on your computer, download a copy before you move.</p>
 
-    <h3>An important note on Memory</h3>
-    <p>Claude has cross-conversation memory too. Check whether it is enabled in your project. A medical record wants one source of truth: your files.</p>
+    <h3>Memory</h3>
     <ul>
-      <li><b>Each project has its own memory.</b> What is said in the medical project is kept in that project's memory, separate from other projects and from chats outside projects.</li>
-      <li><b>Health, and other sensitive topics, stay out of memory by default.</b> Settings ← Memory has a switch called <b>"Include sensitive topics in memory"</b>. The recommendation: <b>leave it off.</b> Your files are the record.</li>
-      <li><b>For caregivers, plainly:</b> turning that switch on lets Claude keep your relative's diagnosis and medications in memory. In regular chats, outside a project, that memory comes along to every chat on the account, including chats that have nothing to do with the record. It is another person's information; better that it stays in the files.</li>
-      <li><b>Incognito chats are not available inside projects</b>, only in chats outside a project. Want one chat with no memory? In a new chat, before the first message: "+" ← turn <b>Memory</b> off. You can also pause memory entirely in Settings ← Memory.</li>
+      <li><b>Each project has its own memory.</b> What's said in the medical project stays in that project's memory, separate from other projects and from chats outside projects.</li>
+      <li><b>Health topics aren't saved to memory by default.</b> The switch is Include sensitive topics in memory. Leave it off. Your files are the record.</li>
+      <li><b>For caregivers:</b> turning that switch on lets Claude keep your relative's diagnosis and medications in memory. In regular chats, outside a project, that memory comes along to every chat on the account, including chats that have nothing to do with the record. It is another person's information; better that it stays in the files.</li>
+      <li><b>Incognito chats aren't available inside projects,</b> only outside them. You can also pause memory: Settings, then Your Claude (Memory on the older screen).</li>
     </ul>
+
+    <h3>Claude's health features</h3>
+    <p>In the US, Claude offers health features in beta on the Pro, Max and Ultra plans, which can read Apple Health or Health Connect on your phone if you allow it. Advolog works without them and doesn't rely on them: your record stays in your own files. Help pages for <a href="https://support.claude.com/en/articles/11869619-use-claude-with-ios-apps" rel="noopener">iPhone</a> and <a href="https://support.claude.com/en/articles/11869629-use-claude-with-android-apps" rel="noopener">Android</a>, read Dec 24, 2026.</p>
   </section>
 
-  <!-- ════════════════ CHATGPT ════════════════ -->
   <section class="guide" id="chatgpt">
     <h2>Setup in ChatGPT</h2>
-    <p>Claude is the primary surface. This is the path when the chat is ChatGPT. Paste the same setup instruction from the home page. If it cannot open the web, it says so and moves to the fallback. The download waits for a yes. A zip by hand is the fallback, not the primary path.</p>
+    <p>Copy the same text on the <a href="start.html">Start page</a> and paste it into a new chat. If it can't open the web, it says so, and you paste the instructions and upload one file. If your screen looks different, your screen decides.</p>
+    <!-- switch:recordings-chatgpt --><!-- Recording slot, chatgpt: empty until docs/media/setup-chatgpt.mp4 and docs/media/setup-chatgpt.png exist and RECORDED_ON in tools/setup_flow.py has a date. --><!-- /switch:recordings-chatgpt -->
 
-    <h3>Fallback, a folder or Codex</h3>
-    <p>Only when the repository cannot be read. Codex is a supported path, and it reads <code>AGENTS.md</code>.</p>
+    <h3>A ChatGPT project</h3>
     <ol>
-      <li>Download the package zip from the home page and leave it in your Downloads.</li>
-      <li>Open a conversation in a folder-capable ChatGPT app (or in Codex) and paste:</li>
+      <li><b>Create a new project.</b> Checked Dec 3, 2026: the + next to Projects in the sidebar (it may also show Add new project), which opens Create project. Don't keep the record in a shared project.</li>
+      <li><b>Save the instructions.</b> On the <a href="start.html#package">Start page</a>, click "Copy the instructions". Checked Dec 3, 2026: Project actions, next to Share, then Project settings. Paste into Instructions, then Save. The text starts with # Advolog constitution.</li>
+      <li><b>Upload one file,</b> <a href="download/v1.0.0/advolog-modules.md" download><code>advolog-modules.md</code></a>. Checked Dec 3, 2026: the Sources tab beside Chats, Add sources, the Upload tile. The drag zone may not work. ChatGPT can't read a zip there. If the file isn't read, use <a href="download/v1.0.0/advolog-chatgpt-bundle.md" download>the single combined file</a>. If you already have <code>my-record.md</code>, add it too.</li>
+      <li><b>Choose Project-only memory</b> in Project settings, under Memory. Checked Nov 26, 2026. It may take a few hours. ChatGPT Work isn't available inside that project.</li>
+      <li><b>Start a new chat in the project.</b> The message box says New chat in, then the project name. There is no correct opening line.</li>
     </ol>
+    <p>Paste the setup text and the instructions separately. A chat paste over 10,000 characters becomes an attachment. <a href="https://help.openai.com/en/articles/10169521-projects-in-chatgpt" rel="noopener">ChatGPT's help page on projects</a></p>
+    <p><b>With no project,</b> use a regular chat and <a href="start.html#starter">the starter prompt</a>.</p>
+
+    <h3>A folder, or Codex</h3>
+    <p>Codex reads <code>AGENTS.md</code>. Use <a href="start.html#agent">the text for the agent</a>. If it can't download, get the <a href="download/v1.0.0/advolog.zip" download>folder package (zip)</a>, leave it in your Downloads, and paste this line:</p>
     <div class="starterbox">
-      <pre id="cgInstallEn" dir="ltr" lang="en">Find advolog.zip in my Downloads folder, unzip it into a new project folder, then read the AGENTS.md file inside and follow it, set it up for me and walk me through onboarding, one step at a time.</pre>
+      <pre id="cgInstallEn" dir="ltr" lang="en">Find advolog.zip in my Downloads folder, unzip it into a new folder used only for this, then read the AGENTS.md file inside and follow it, set it up for me and walk me through onboarding, one step at a time.</pre>
       <div class="copybar">
         <button class="btn ink" type="button" data-copy="#cgInstallEn">Copy the install line</button>
       </div>
     </div>
 
-    <h3>Way two, a project on chatgpt.com (web)</h3>
-    <ol>
-      <li>Go to chatgpt.com and sign in.</li>
-      <li>Side menu: the + next to Projects (it may also show Add new project), which opens Create project. The fields are Project name and Default memory. Checked 3.12.2026. Not a shared project.</li>
-      <li>Instructions: Project actions, next to Share, then Project settings. The dialog has Project name, Instructions, Memory with a Default button, and Space access. Edit Instructions, then Save. Open the raw address of <code>web/instructions.md</code> in the browser, select all, copy, and paste. The chat does not retype or summarize it. The text starts with # Advolog constitution. This part applies on every turn. Files: the Sources tab beside Chats, Add sources, the Upload tile. The drag zone may not work. A new chat: the composer says New chat in, then the project name. Project actions is on the project's row in the sidebar. The project page has Share and a ... button. The Project actions menu shows Project settings and Pin project. Delete: the Delete project button inside Project settings, then Delete permanently. Files saved in Space are not deleted.</li>
-      <li>Where the plan allows several uploads a day, upload four files, <code>modules-1-start.md</code> through <code>modules-4-deeper.md</code>, from <a href="download/v1.0.0/modules-1-start.md">download/</a>. If GitHub cannot be reached, or the zip cannot be read, upload two files: <code>web/instructions.md</code> and <code>web/advolog-modules.md</code>. <code>web/instructions.md</code> is the same text as <code>core.md</code>. On the Free plan that is 2 of the 3 uploads. If room remains, upload one file: <a href="download/v1.0.0/advolog-modules.md"><code>advolog-modules.md</code></a>. If that does not fit, use <a href="download/v1.0.0/advolog-chatgpt-bundle.md">the single combined file</a>.</li>
-      <li>A chat paste over 10,000 characters becomes an attachment. The copy button copies one block, under that. Do not paste the starting text and the instructions together.</li>
-      <li>Do not keep the record in a shared project. On a phone, save one file at the end of the session, <code>my-record.md</code>.</li>
-      <li>A new chat inside the project, and start talking. There is no correct opening line.</li>
-    </ol>
-    <p class="notice"><b>The no-install alternative:</b> a regular chat + <a href="start.html#starter">the starter prompt</a>.</p>
-
     <h3>Effort</h3>
-    <p>The ordinary default is enough for all of this work. Do not raise effort only because this is visit prep. The stronger optional model, and how to switch to it, is in the Claude guide.</p>
+    <p>The ordinary default is enough for all of this work. Don't raise effort only because this is visit prep.</p>
 
     <h3>Uploading documents and photos</h3>
     <ul>
-      <li><b>Before any upload: crop or cover the ID number (teudat zehut).</b> The simplest way is the <a href="censor.html">visual censor</a>, or a strip of paper over the number before you photograph.</li>
-      <li><b>Upload a scanned letter as a photo, not as a PDF.</b> From a PDF, ChatGPT reads only the digital text and discards the images inside it (on every plan except Enterprise). A scanned discharge letter is really an image inside a PDF, so uploaded as a PDF it is simply invisible. Photograph the page or save it as an image (JPG / PNG), and upload the image.</li>
-      <li><b>On the Free plan: 3 file uploads a day.</b> Choose in advance what to upload; what does not fit today can wait for tomorrow, or simply type in the lines that matter.</li>
+      <li>Cover the same details before any upload. The <a href="redact.html">redaction tool</a> helps.</li>
+      <li><b>Upload a scanned letter as a photo, not as a PDF.</b> A scanned PDF may arrive empty, because the page inside it is an image. Take a photo of the page, or save it as a JPG or PNG.</li>
+      <li><b>On the Free plan: 3 file uploads a day,</b> checked Nov 11, 2026. Choose what to upload first, or type in the lines that matter.</li>
     </ul>
-    <p class="notice"><b>The dashboard stays a file on your computer, not a ChatGPT Site.</b> Do not turn the dashboard into a Site: a Site can be published to anyone on the internet, and chats in which you create or edit a Site may be used for model training when "Improve the model for everyone" is on. The visit prep sheet also stays as it was: one complete file, to save and print.</p>
 
-    <h3>An important note on Memory</h3>
-    <p>ChatGPT has cross-conversation memory. A medical record wants one source of truth, your files: testing caught a case where general "memory" knowledge blended into sourced claims, and the instructions require every number and threshold to come only from a source retained in that run. <b>The recommendation for sensitive work: project-only memory</b>, so the medical project neither draws from nor feeds your general account memory. You can choose it when creating the project, and also change it later on an existing project that is not shared: open the project, Project actions next to Share, then Project settings. Under Memory choose Project-only memory, then Save. The change may take a few hours to take effect; there is no need to create a new project. Or turn Memory off entirely (Settings ← Personalization ← Memory). The principle: the record outranks the memory.</p>
-    <p>OpenAI says this itself, on the Health in ChatGPT page read on 26.11.2026: for someone else's information, a separate account or a separate project with project-only memory and uploaded files. For health chats, a separate project with that same memory. That matches Advolog's setup, and the path for keeping a record for someone close, only with consent. <a href="https://help.openai.com/en/articles/20001036-health-in-chatgpt" rel="noopener">The page</a>.</p>
-    <!-- screenshot slot: project memory setting in Project settings (to be retaken; the old creation-dialog shot said the setting could not be changed later, which is no longer true) -->
+    <h3>Memory</h3>
+    <p>A medical record needs one source of truth, your files. In an earlier Hebrew test, general knowledge from memory blended into sourced claims, so the instructions now require every number to come from a source open in that conversation. With project-only memory, the medical project neither draws from nor feeds your account's general memory.</p>
+    <p>OpenAI's Health in ChatGPT page, read Nov 26, 2026, says to use a separate account, or a separate project with project-only memory and uploaded files, for someone else's information. That matches this setup for keeping a record for someone close, with their consent. <a href="https://help.openai.com/en/articles/20001036-health-in-chatgpt" rel="noopener">The page</a></p>
     <figure class="shot screen detail" style="border-style:solid">
       <img src="img/chatgpt-memory-settings.png" alt="The Memory area in ChatGPT settings: the Enable memory switch and the Manage button" width="503" loading="lazy">
-      <figcaption class="small">The full-off alternative: Settings ← Personalization ← Memory, turn Memory off entirely.</figcaption>
+      <figcaption class="small">To turn memory off for the whole account: Settings, Personalization, Memory.</figcaption>
     </figure>
 
-    <h3>A new chat inside the project</h3>
-    <p>After a log entry, or after two or three tasks, the assistant will suggest starting a new chat. The reason, in one line: long chats get heavy, and early details start to slip. <b>Nothing is lost only if the next chat opens the same record file, and the project instructions are already saved.</b> The handoff note alone is not enough.</p>
-    <p>Projects ← your project ← <b>New chat</b> inside it, and paste the handoff note as the first message. Opening word: "catch up."</p>
+    <h3>A new chat in the project</h3>
+    <p>Long chats get heavy, and early details start to slip. After a log entry, or after two or three tasks, your assistant may suggest a new chat. Open one in the same project, check that <code>my-record.md</code> is attached, paste the handoff note and say "catch up". The note alone isn't enough.</p>
+
+    <h3>Health in ChatGPT</h3>
+    <p>In the US, ChatGPT may show Health to users 18 and older on the Free, Go, Plus and Pro plans, and you can choose to connect medical records or Apple Health to it. Advolog works without Health and doesn't rely on it: your record stays in your own files. <a href="https://openai.com/index/health-in-chatgpt/" rel="noopener">OpenAI's page</a>, read Dec 24, 2026.</p>
   </section>
 
-  <!-- ════════════════ DASHBOARD (mounted from package/setup/dashboard-guide.md) ════════════════ -->
+  <!-- The dashboard section carries package/setup/dashboard-guide.md. Pictures come later. -->
   <section class="guide" id="dashboard">
-    <h2>The dashboard, the full guide</h2>
-    <p>The dashboard is one file named <code>dashboard.html</code> sitting in your records folder. It is not a website, not an app to install, not a service: you open it in a browser, it shows what is in the records and applies updates from the conversation, only after you approve. Everything happens on your machine. Nothing is ever sent anywhere: no network, no account, no server.</p>
-    <p><b>The dashboard is made for a computer.</b> It needs a browser that can open a folder, such as Chrome or Edge on a computer. On a phone, work in the chat, with one record file named <code>my-record.md</code>. The dashboard has not been tested on a phone.</p>
-    <p class="notice">Worth saying up front: <b>the dashboard is a convenience, not a requirement.</b> Everything also works in conversation alone. If any of this feels complicated, just keep talking to the assistant and it will walk every save with you, one file at a time.</p>
-
-    <h3>How it is built</h3>
-    <p>Your records are plain text files in one folder: medications, timeline, symptom log, open questions, and more. Any text editor opens them, no special software, and they read as human documents. The conversation is the brain: there you tell what happened, ask questions, prepare reports. The dashboard is the window and the hands: it shows what is written, and applies what the conversation proposed.</p>
-    <p>That split is deliberate. The conversation never touches your files itself; it proposes, and you decide. Nothing enters the records without your approving click.</p>
-
-    <h3>The first connection, step by step</h3>
-    <ol>
-      <li><b>Make sure <code>dashboard.html</code> sits in your records folder.</b> If you installed with the one-line prompt, it already does. If you downloaded a zip and haven't extracted it, extract it first (right-click ← "Extract All" on Windows, double-click on Mac), and the file will be in the extracted folder.</li>
-      <li><b>Open the file in a folder-capable browser</b>, Chrome, for instance. A double-click usually does it. If another program opened: right-click ← "Open with" ← the browser.</li>
-      <li><b>Click "choose the folder"</b> and pick the folder the file sits in, that is the records folder. The browser asks to approve access; that is the only approval the dashboard needs, and it stays inside your machine. Dragging the folder onto the window works too.</li>
-      <li><b>That is it.</b> The seven record files are created if they do not exist yet, and read if they do. If the folder has only <code>my-record.md</code>, the dashboard reads that and does not create the seven files. If both are present, the seven are shown, with no merge. From that moment the dashboard shows what is really written.</li>
-    </ol>
-    <figure class="shot screen detail" style="border-style:solid">
-      <img src="img/dashboard-gate.png" alt="The dashboard's opening screen: a card for connecting a folder, with a button to choose the folder and a hint about dragging it" width="668" loading="lazy">
-      <figcaption class="small">The starting point, pick one folder; the browser's approval stays inside your machine.</figcaption>
-    </figure>
-    <figure class="shot screen" style="border-style:solid">
-      <img src="img/dashboard-board.png" alt="The dashboard after connecting: the allergies strip on top, open questions, medications, the timeline and the inbox" width="1280">
-      <figcaption class="small">The dashboard after connecting, the records in one place, allergies always on top.</figcaption>
-    </figure>
-    <p>If the browser does not offer folder access, continue through the complete conversation path, which guides each save one file at a time, or open the dashboard in a folder-capable desktop browser. Both privacy tools work without a folder connection.</p>
-
-    <h3>The working loop, in and out</h3>
-    <p><b>In.</b> At the end of a conversation (or on "give me an update block"), the conversation hands one text block with everything new. Copy it, switch to the dashboard, paste into the "paste from the conversation" panel, click "check the block." Each item shows separately: what it is and where it goes; apply item by item or "apply all." Until you click apply, nothing is written.</p>
-    <pre class="block">◇ Update from the chat · 2026-07-31
-Symptoms + · 2026-07-31 · headache, moderate, in the afternoon
-Timeline + · 2026-07-31 · visit with the family doctor
-Questions + · Q-05 · is another blood test worth doing · because the weakness continues</pre>
-    <p>Every line starts with the target name (symptoms, timeline, medications, questions, intake box, profile, or findings), then <code>+ ·</code>, then the line itself, exactly as it will land in the file. Pasted and the dashboard says no update lines found? Simplest ask: "give me the block again, in the dashboard's format." If an apply fails (say the folder moved), the item stays pending and is not lost.</p>
-    <figure class="shot screen detail" style="border-style:solid">
-      <img src="img/dashboard-sync.png" alt="The paste panel after checking the block: three items waiting, an apply button beside each one, and a line saying nothing has been written yet" width="792" loading="lazy">
-      <figcaption class="small">The same block after "check the block", each item waits separately; until you click apply, nothing is written.</figcaption>
-    </figure>
-    <figure class="shot screen detail" style="border-style:solid">
-      <img src="img/dashboard-sync-applied.png" alt="The paste panel after one apply: two items still waiting, and the applied item is no longer in the list" width="792" loading="lazy">
-      <figcaption class="small">After one apply, that item lands in its file, the rest keep waiting. Item by item, at your pace.</figcaption>
-    </figure>
-    <p><b>Out.</b> When opening a new conversation, click "copy the context block" and paste it as the first message. The conversation gets a short snapshot that orients it. Note: the block points the way, it does not carry the whole record. Real continuity comes from the records themselves being available to the conversation, in a project (the files are uploaded as project sources and persist across every new chat in it), or in folder-based work (the conversation reads the files directly). In a plain web chat without the files, paste the relevant records too, not just the block.</p>
-    <figure class="shot screen" style="border-style:solid">
-      <img src="img/dashboard-context.png" alt="The panel for bringing context back to the conversation, with the button that copies the context block" width="792" loading="lazy">
-      <figcaption class="small">Before a new conversation, "copy the context block": a short snapshot that orients; it does not carry the whole record.</figcaption>
-    </figure>
-
-    <h3>A tour of the panels</h3>
-    <ul>
-      <li><b>Paste from the conversation</b>, the heart. The block is checked here and applied on a click. Every panel has a "?" button with help in place.</li>
-      <li><b>Context back to the conversation</b>, the reverse motion, one click.</li>
-      <li><b>Intake box</b>, what was captured and not yet sorted. Sorting happens in conversation, when convenient.</li>
-      <li><b>Open questions</b>, the center of gravity: what waits for the care team, each question with its reasoning.</li>
-      <li><b>Medications</b>, allergies always top the file and the top strip. Nothing is deleted; stopped items stay, with the reason.</li>
-      <li><b>Symptom log</b>, a line per day. Missing days are normal; doctors look for a pattern, not completeness.</li>
-      <li><b>Timeline</b>, what happened and when: visits, attempts and their outcomes, documents. Newest on top.</li>
-      <li><b>Reports</b>, whatever is saved in the <code>reports</code> folder shows here. A new report is the one step you save yourself: the conversation prepares the complete file, you save it, once, walked through.</li>
-    </ul>
-
-    <h3>The two privacy tools</h3>
-    <p><b>Visual censor</b>, for document photos, before they reach a conversation. Load a photo, black out what must not leave (name, ID, file number) by finger or mouse, rename, download a clean copy. The redaction is burned into the copy's pixels, it cannot be removed. The original is untouched, and it is the copy you upload. PDFs are not supported in this version, photograph or screenshot the page instead, which works fine. The tool is also available <a href="censor.html">here on the site</a>, package or not.</p>
-    <p><b>Text scrub</b>, for text about to go out: a summary to share, a forum question. It marks, for your review, the record subject's identifiers: ID number (checksum-verified), name, exact address, file numbers, phone, email. When the record is kept for someone else, the marked identifiers are first of all theirs. Click an unneeded mark to clear it; "copy the clean version" replaces each active mark with brackets, e.g. [name]. Clinician names and institutions stay by design: the provenance of care is not the patient's identity. Your review decides, the tool helps the eyes, it does not replace them.</p>
-    <figure class="shot screen" style="border-style:solid">
-      <img src="img/dashboard-scrub.png" alt="The text clean-up tab in the dashboard: a box for pasting text that is about to leave, before identifiers are marked" width="780" loading="lazy">
-      <figcaption class="small">Text scrub, identifiers marked for your review; "copy the clean version" replaces each mark with brackets.</figcaption>
-    </figure>
-
-    <h3>Backup and restore</h3>
-    <p>"Backup, download everything" saves one dated file with all the text records. Keep it somewhere second: cloud, USB drive, or an email to yourself. Restore is a conversation task: hand the backup file to the conversation and it rebuilds the files one by one, fully walked. Photos and reports are not in the backup file, back those up by copying the whole folder.</p>
-
-    <h3>Capture mode and the dashboard</h3>
-    <p>In a hard period, when there is no energy to organize, capture mode works here too: tell the conversation with no structure at all, and it holds everything. When the update block is pasted, the entries land in the intake box and wait. Sorting happens later, in a reconstruction session, when there is energy. The dashboard demands nothing in real time.</p>
-
-    <h3>If something does not work</h3>
-    <ul>
-      <li><b>Clicked "check the block" and nothing happened?</b> The block probably isn't in the format the dashboard reads. The simplest fix: go back to the conversation and ask, "give me the update block again." (If you'd like to know why, the dashboard looks for lines that start with a target file's name followed by <code>+ ·</code>.)</li>
-      <li><b>Applied an update and it failed?</b> Nothing is lost, the item is simply waiting. Make sure the records folder is still where it was, refresh the page, and reconnect to it.</li>
-      <li><b>The dashboard asking for the folder again?</b> That happens on its own after a while, and it's completely fine. Click "choose the folder" once more, and the records are intact as they were.</li>
-      <li><b>Opened it and the screen is empty?</b> Most likely a different folder got picked by mistake. Reconnect, and this time choose the folder that <code>dashboard.html</code> sits in.</li>
-      <li><b>Something else odd?</b> Your files are always open to read, you can peek at them in any text editor and see exactly what's written. And if something's stuck, just tell the conversation what happened; it knows how to help.</li>
-    </ul>
-    <p class="notice"><b>What the dashboard never does:</b> touch the network. Send anything to anyone. Delete anything on its own. Decide for you. Require anything for the records to stay yours, they are plain files in your folder, dashboard or not.</p>
-    <p class="notice"><b>And do not turn the dashboard into a ChatGPT Site.</b> A Site can be published to anyone on the internet, and chats in which you create or edit a Site may be used for model training when "Improve the model for everyone" is on. The dashboard is built to run as one local file, with no network, which is what keeps the medical information with you.</p>
+    <h2>The dashboard</h2>
+<p>The dashboard is one file, <code>dashboard.html</code>, that sits in your records folder. It isn't a website, an app to install or a service. You open it in a browser, it shows what's in your records, and it adds updates from the chat only after you approve them. It all happens on your computer. The file has no network access, no account and no server.</p>
+<p><b>The dashboard is made for a computer.</b> It needs a browser that can open a folder, such as Chrome or Edge on a computer. On a phone, work in the chat with one record file, <code>my-record.md</code>.</p>
+<p><b>Status of this edition:</b> its parsing and text cleanup are checked on an invented record. It hasn't been opened with a real folder yet, or on a phone.</p>
+<p><b>You don't need the dashboard.</b> Everything also works in the chat alone. If this feels like too much, keep talking to your assistant, and it will help you save one file at a time.</p>
+<h3>How it's built</h3>
+<p>Your records are plain text files in one folder: medications, timeline, symptom log, open questions and more. Any text editor opens them. The chat is where you say what happened, ask questions and prepare reports. The dashboard shows what's written and adds what the chat proposed.</p>
+<p><b>When you use the dashboard, the chat proposes and you apply.</b> The chat doesn't touch the files. If you work with an assistant that can open a folder, there's another way: it writes the files itself, still only with your consent, and says so at every save. The dashboard is for people who want to approve each addition with a click.</p>
+<h3>Connecting for the first time</h3>
+<ol>
+  <li><b>Make sure the file is in your records folder.</b> If you downloaded the package as a zip, extract it first: on Windows, right-click it and choose "Extract All". On a Mac, double-click it. The dashboard won't work from inside the zip.</li>
+  <li><b>Open the file in a browser that supports folder access</b>, such as Chrome or Edge. A double-click is usually enough. If another program opens, right-click the file, choose "Open with", and pick the browser.</li>
+  <li><b>Click "Choose the folder"</b> and pick the folder the file sits in. The browser asks you to approve access. That's the only permission the dashboard needs. Dragging the folder into the window works too.</li>
+  <li><b>You're connected.</b> The seven record files are created if they don't exist, and read if they do. If the folder has only <code>my-record.md</code>, the dashboard reads that and doesn't create the seven files. If both are there, it shows the seven files, says so, and doesn't merge them.</li>
+</ol>
+<p>If your browser doesn't offer folder access, the dashboard says so. Keep working in the chat, or open the dashboard in a computer browser that supports it. "Redact an image" and "Clean up text" work without a folder.</p>
+<p><b>A record that began in the Hebrew edition</b> opens too. If it's a single <code>my-record.md</code>, the first save changes the headings of its seven parts to English. Your own text stays as you wrote it.</p>
+<h3>Day to day</h3>
+<p><b>From the chat to your files.</b> At the end of a chat, ask: "Give me an update block." You get one block of text with everything new. Copy it, paste it into "Paste from the chat", and click "Check the block". Each item shows what it is and where it goes. Apply items one by one, or click "Apply all". Nothing is written until you do.</p>
+<p>The block looks like this:</p>
+<pre class="block">◇ Update from the chat · 2026-12-03
+Symptoms + · 2026-12-03 · headache · moderate · in the afternoon
+Timeline + · 2026-12-03 · encounter · visit with the primary care doctor
+Questions + · Q-05 · Is another blood test worth doing? · the weakness continues</pre>
+<p>Every line starts with a target: Symptoms, Timeline, Medications, Questions, Inbox, Profile or Findings. Then comes <code>+ ·</code>, then the line as it will be saved. A line the dashboard can't read is shown in red and isn't added. If it finds no update lines, ask the chat: "Give me the block again, in the dashboard's format."</p>
+<p>If an item fails to apply, for example because the folder moved, it stays in the list. Try again, or ask for a new block.</p>
+<p><b>From your files to the next chat.</b> Click "Copy the context block" and paste it as the first message of a new chat. It says how many questions are open, how much is in the log and the timeline, and what to read first. It doesn't carry the record itself. The chat needs the record files too: in a project they're already there, with folder access your assistant reads them, and in a regular web chat you attach them.</p>
+<h3>The panels</h3>
+<p>Most panels have a "?" button with a short explanation.</p>
+<ul>
+  <li><b>Allergies</b> sit in the strip at the top. If the strip asks you to check the file, the medications record mentions an allergy somewhere other than its <code>Allergies:</code> line. Ask the chat for an update block that fixes that line.</li>
+  <li><b>Paste from the chat</b> checks the update block and applies it.</li>
+  <li><b>Context for the next chat</b> copies the opening block.</li>
+  <li><b>Message for the chat</b> helps you write a message to copy and paste. The dashboard can't send it.</li>
+  <li><b>Inbox</b> holds what isn't sorted yet. Sorting happens in the chat, when you have the time.</li>
+  <li><b>Regular checks</b> gives you requests to copy into the chat. The results go to your inbox.</li>
+  <li><b>Open questions</b> is what's waiting for your care team, each with its reason.</li>
+  <li><b>Medications</b> lists what's taken now and what was stopped. Nothing is deleted.</li>
+  <li><b>Symptom log</b> has one line a day. Missing days are normal.</li>
+  <li><b>Timeline</b> shows visits, treatments that were tried, and documents, newest first.</li>
+  <li><b>Reports</b> lists what's in the <code>reports</code> folder. You save a new report there yourself: the chat prepares the file, and you put it in the folder.</li>
+</ul>
+<h3>Before you share something</h3>
+<p><b>Redact an image</b> is for photos of documents, before you upload them to a chat. Load the photo, black out what shouldn't be shared, such as a name, a member ID or a barcode, give the file a new name, and download a clean copy. The black is part of the copy's pixels and can't be removed. The original doesn't change. Upload the copy, not the original. It doesn't open PDFs, so take a screenshot of the page instead. The same tool is <a href="redact.html">on this site</a>.</p>
+<p><b>Clean up text</b> is for text you're about to share, such as a summary or a question for a forum. It marks the identifiers it recognizes, for you to review: Social Security and Medicare numbers, member, group, account, claim and record numbers, date of birth, name, street address, phone and email. If you keep the record for someone else, add their name to the names to mark. Click a mark to turn it off. "Copy the clean version" replaces every active mark with brackets, such as [name]. Names of doctors and clinics stay, on purpose, though a clinic's phone number or address gets marked.</p>
+<p>It works by shape and by label, so it can miss an identifier, and it can mark something that isn't one. Read the text yourself before you share it.</p>
+<h3>Backup and restore</h3>
+<p>"Back up, download everything" saves one dated file with all your text records. Keep it in a second place, such as a USB drive. To restore, give the file to the chat, and it rebuilds the record files one at a time. Images and reports aren't in the backup. Copy the whole folder to keep those.</p>
+<h3>Capture mode</h3>
+<p>In a hard stretch, when you don't have the energy to organize, tell the chat what happened in any form. When you paste the update block, those notes go to the inbox and wait there. You sort them later, in the chat.</p>
+<h3>If something doesn't work</h3>
+<ul>
+  <li><b>You clicked "Check the block" and it found nothing.</b> The block probably isn't in the format the dashboard reads. Go back to the chat and ask for the update block again.</li>
+  <li><b>An item failed to apply.</b> It isn't lost. Check that the records folder is where it was. Before you refresh the page, copy the block again so you can paste it back, because refreshing clears the list. Then connect to the folder.</li>
+  <li><b>An allergy line wasn't changed.</b> The dashboard doesn't bring back an earlier allergy value from a block, because the block may be an old one. If the value is right, edit the <code>Allergies:</code> line in the file yourself.</li>
+  <li><b>The dashboard asks for the folder again.</b> That happens every time you open or refresh it. Click "Choose the folder". Your records are as you left them.</li>
+  <li><b>Everything looks empty.</b> You may have picked a different folder. Connect again and choose the one with <code>dashboard.html</code> in it.</li>
+  <li><b>Something else looks wrong.</b> Open the files in any text editor to see exactly what's written, and tell the chat what happened.</li>
+</ul>
+<h3>What the dashboard doesn't do</h3>
+<p>It doesn't use the network. It doesn't send anything to anyone. It doesn't delete records or decide for you. Your records are plain files in your folder, with or without it.</p>
+<p><b>Don't turn the dashboard into a ChatGPT Site.</b> A Site can be published to anyone on the internet, and chats where you create or edit a Site may be used for model training when "Improve the model for everyone" is on. The dashboard is built to run as one file on your computer, with no network.</p>
   </section>
 
-  <!-- ════════════════ PRIVACY WALKTHROUGHS ════════════════ -->
   <section class="guide" id="privacy">
-    <h2>The privacy walkthroughs, platform by platform</h2>
-    <p>The offer to go over this arrives right at install, and repeats once before the first export. Two minutes, once. The exact steps, checked 26.11.2026, are on the <a href="privacy.html#settings">privacy page</a>. Screens change, and what appears in your account is what counts.</p>
+    <h2>Privacy settings</h2>
+    <p>Your assistant offers to go over this during setup, and once more before the first export. The steps are also on the <a href="privacy.html#settings">privacy page</a>. If your screen looks different, your screen decides.</p>
 
     <h3>In a Claude account</h3>
     <ol>
-      <li>Open account Settings ← find the privacy or Data area.</li>
-      <li><b>Using conversations for model training:</b> if such an option appears on your account, decide it consciously. Prefer your conversations not used for training? Turn it off. Defaults differ across account types; if the setting is not where described, search "privacy" or "data" in Settings.</li>
-      <li>Worth knowing the conversation-retention and deletion options too, as shown in the account.</li>
-      <li><b>Monthly recap, Reflect:</b> it left beta on 24.11.2026. When memory is on it summarizes chat topics, and stored reflections stay until Delete stored reflections. Incognito chats and chats that use a health integration are left out. <a href="https://support.claude.com/en/articles/15672559-see-your-monthly-recap" rel="noopener">Source</a>, read 26.11.2026.</li>
+      <li><b>Training:</b> Settings, Privacy, turn off Help Improve our AI models. Checked Nov 26, 2026. The name may differ slightly.</li>
+      <li><b>Monthly recap, Reflect:</b> when memory is on, Claude summarizes chat topics. Stored reflections stay until you choose Delete stored reflections. Incognito chats, and chats that use a health integration, are left out. <a href="https://support.claude.com/en/articles/15672559-see-your-monthly-recap" rel="noopener">Claude's help page</a>, read Nov 26, 2026.</li>
     </ol>
 
     <h3>In a ChatGPT account</h3>
     <ol>
-      <li>Profile picture ← <b>Settings</b> ← <b>Data Controls</b>.</li>
-      <li><b>"Improve the model for everyone":</b> if it appears on your account, decide it consciously; prefer not to feed training, turn it off. Not finding it? Search "data" in Settings.</li>
-      <li>Worth knowing the data-export and chat-deletion options there too.</li>
-      <li><b>Health:</b> from 19.11.2026, Health chats can create general memories when memory is on. Health is available in the United States, not in Israel. <a href="https://help.openai.com/en/articles/20001036-health-in-chatgpt" rel="noopener">Source</a>, read 26.11.2026.</li>
+      <li><b>Training:</b> Settings, Data controls, turn off Improve the model for everyone. On a personal account it's on by default. Checked Nov 26, 2026.</li>
+      <li><b>Health:</b> when memory is on, chats that use Health can create memories for later chats. OpenAI's <a href="https://openai.com/policies/health-privacy-policy/" rel="noopener">Health privacy notice</a>, updated Nov 19, 2026 and read Dec 24, 2026, says data synced from connected accounts doesn't train its foundation models. Chats that mention that data may be used to improve its models, depending on the setting above.</li>
     </ol>
     <figure class="shot screen" style="border-style:solid">
       <img src="img/chatgpt-data-controls.png" alt="The Data controls panel in ChatGPT settings: Improve the model for everyone at the top, export and delete below" width="681" loading="lazy">
-      <figcaption class="small">Settings ← Data Controls, where "Improve the model for everyone" is decided consciously, and where data export and chat deletion live.</figcaption>
+      <figcaption class="small">Settings, Data controls. Export and chat deletion are here too.</figcaption>
     </figure>
-    <h3>Three more things, one line each</h3>
-    <ul>
-      <li><b>Health-data integrations</b>, in Claude and in ChatGPT (Health), are currently available in the United States only, so they do not apply in Israel. Advolog does not rely on them: the record is your files.</li>
-      <li><b>Voice dictation:</b> Hebrew is not on Claude's published list of dictation languages. If dictation is not accurate for you, type, and everything works.</li>
-      <li><b>Custom GPTs are being retired</b> (OpenAI plans to end them on 11.12.2026). Advolog is built on Projects, not GPTs, so nothing changes for you.</li>
-    </ul>
-    <p class="muted">And regardless of settings: the tool never asks for identifiers, and every export passes the checklist first: what is inside, what to remove, where it goes.</p>
+    <p>Advolog never asks for your ID numbers. Before every export your assistant goes over three things: what's inside, what to remove, and where it goes.</p>
   </section>
 
-  <!-- ════════════════ AUTOMATIONS ════════════════ -->
   <section class="guide" id="automations">
-    <h2>Automation recipes</h2>
-    <p class="notice warn"><b>The most change-prone layer in the package.</b> Platform scheduling features change without notice, so each check here also stands <b>as a prompt you paste</b>: paste it into the conversation and the assistant runs the same check, with no dependence on any scheduling feature. Pasting is the guaranteed path; scheduling is just a convenience, for accounts that have a scheduled-tasks feature.</p>
-    <p>Every automation is offered in conversation as a clear card (what it does, reads, writes, how to turn it off) and does not exist without explicit consent. Output always lands in the intake box as a proposal. Nothing enters the records without your approval.</p>
+    <h2>Regular checks</h2>
+    <p>Each check is a prompt you paste into the chat. If your account has scheduled tasks, you can schedule the same text. Those features change without notice, and pasting always works.</p>
+    <p>Your assistant shows what a check does, what it reads and writes, and how to turn it off. Nothing is set up without your yes. The result goes to your inbox as a proposal, and nothing enters the record without your approval.</p>
     <div class="tblwrap"><table>
-      <thead><tr>
-        <th>What</th>
-        <th>The prompt you paste (the guaranteed path)</th>
-        <th>Scheduling, where the account has it</th>
-      </tr></thead>
+      <thead><tr><th>What</th><th>The prompt you paste</th><th>Scheduling</th></tr></thead>
       <tbody>
-        <tr>
-          <td>Research &amp; community sweep</td>
-          <td><code dir="ltr">package/prompts/sweep.md</code><br><span class="small muted">Paste monthly; evidence tiers enforced; "nothing new" is a complete result.</span></td>
-          <td>Claude: a monthly scheduled task that pastes the prompt, where the feature exists. ChatGPT: a monthly Task carrying the same prompt.</td>
-        </tr>
-        <tr>
-          <td>Folder freshness check</td>
-          <td><code dir="ltr">package/prompts/freshness.md</code><br><span class="small muted">Rarely worth scheduling, "catch up" already does it.</span></td>
-          <td>As above, if at all.</td>
-        </tr>
-        <tr>
-          <td>Capabilities &amp; toolkit updates</td>
-          <td><code dir="ltr">package/prompts/capabilities.md</code><br><span class="small muted">Official sources only, every claim linked and dated, ten lines max. If a newer Advolog version is out, it reviews it for you, explains what each improvement could do for you, lets you pick what to adopt, and applies only your picks, backup first, without losing your records (schemas only add).</span></td>
-          <td>A monthly task, as above.</td>
-        </tr>
-        <tr>
-          <td>Session wrap-up / handoff</td>
-          <td><code dir="ltr">package/prompts/wrapup.md</code><br><span class="small muted">Run manually at the end of a sitting, whenever you like. The assistant offers the same thing on her own after a log entry or a few tasks.</span></td>
-          <td>Not scheduled, conversational behavior.</td>
-        </tr>
+        <tr><td>Research and patient reports</td><td><code>package/prompts/sweep.md</code><br><span class="small muted">Paste it once a month. The source types stay separate, and "nothing new" is a complete result.</span></td><td>A monthly task with the same prompt, in Claude or ChatGPT.</td></tr>
+        <tr><td>Is the folder up to date</td><td><code>package/prompts/freshness.md</code><br><span class="small muted">Rarely worth scheduling. "Catch up" already does it.</span></td><td>A monthly task, if at all.</td></tr>
+        <tr><td>Tool and Advolog updates</td><td><code>package/prompts/capabilities.md</code><br><span class="small muted">Official sources only, each claim linked and dated, ten lines at most. If there's a newer Advolog version, it explains the changes and applies only the ones you pick, after a backup.</span></td><td>A monthly task.</td></tr>
+        <tr><td>Closing a session</td><td><code>package/prompts/wrapup.md</code><br><span class="small muted">Run it at the end of a sitting. Your assistant also offers it by itself after a log entry or a few tasks.</span></td><td>Not scheduled.</td></tr>
       </tbody>
     </table></div>
   </section>
 
-  <p><a class="btn line" href="index.html">← Back home</a></p>
+  <p><a class="btn line" href="start.html">Back to Start</a></p>
 </div>
 </main>
 
@@ -409,7 +347,7 @@ These are US numbers. Anywhere else, call your local emergency number.
           <a href="gallery.html">Examples</a>
           <a href="why.html">Why</a>
           <a href="guides.html">Setup guides</a>
-          <a href="censor.html">Redaction tool</a>
+          <a href="redact.html">Redaction tool</a>
           <a href="about.html">About</a>
           <a data-repo="/blob/main/CONTRIBUTING.md" href="https://github.com/heelago/advolog-en/blob/main/CONTRIBUTING.md">Contribute</a>
         </div>

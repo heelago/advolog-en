@@ -102,8 +102,8 @@ Files in this part: package/dashboard.html (2/5)
     </div>
   </section>
 
-  <!-- ================= CENSOR VIEW ================= -->
-  <section class="view" id="v-censor" data-anchor="censor">
+  <!-- ================= REDACT VIEW ================= -->
+  <section class="view" id="v-redact" data-anchor="redact">
     <div class="panel">
       <h3>Redact an image before anyone sees it</h3>
       <p class="sub">Load a photo of a document, black out what shouldn't be shared, rename the file, and download a clean copy. It all happens on this computer. The original file doesn't change, and nothing is sent anywhere. Upload the clean copy to the chat, not the original.</p>

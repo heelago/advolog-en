@@ -112,7 +112,7 @@
   function toast(ok){
     var t = document.getElementById("toast");
     if (!t) return;
-    t.textContent = ok ? "Copied to clipboard" : "Copy blocked — select and copy manually";
+    t.textContent = ok ? "Copied to clipboard" : "Copy blocked. Select and copy manually";
     t.style.opacity = "1";
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function(){ t.style.opacity = "0"; }, 2400);
