@@ -1,4 +1,4 @@
-/* Advolog — shared site behavior: the "Aa" larger-text toggle (landing-notes
+/* Advolog, shared site behavior: the "Aa" larger-text toggle (landing-notes
    accessibility item), copy buttons, mail and repository links.
    No theme toggle: the design brief's dark sections are locked, one look for everyone.
    No network requests; localStorage only for the larger-text toggle. */

@@ -2,6 +2,19 @@ Part 18 of 25. Open this part when using the dashboard. This part continues part
 Files in this part: package/dashboard.html (5/5)
 
 ===== FILE package/dashboard.html (5/5) =====
+  $('scrubOut').querySelectorAll('mark').forEach(function(mk){ mk.onclick=function(){
+    var r=scrubRanges[+mk.dataset.i]; r.on=!r.on; scrubRender(); };});
+  $('scrubCopyBtn').hidden=false; $('scrubNote').hidden=false;
+}
+$('scrubBtn').onclick=function(){
+  scrubText=$('scrubIn').value; if(!scrubText.trim()){ toast('Paste some text first.'); return; }
+  scrubRanges=scrubDetect(scrubText,$('scrubNames').value); scrubRender();
+};
+$('scrubCopyBtn').onclick=function(){
+  var out='', pos=0;
+  scrubRanges.forEach(function(r){ out+=scrubText.slice(pos,r.s);
+    out+= r.on? '['+SCRUB_LABELS[r.t]+']' : scrubText.slice(r.s,r.e); pos=r.e; });
+  out+=scrubText.slice(pos);
   copyText(out,"Clean version copied. The original text didn't change.");
 };
 
