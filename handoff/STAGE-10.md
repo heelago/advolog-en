@@ -13,7 +13,7 @@
 - README, credits: "What you can ask" page became "Examples" page, the page's name in this edition.
 
 **Not done**
-- `HEBREW_PENDING` still names five files. `bridge`, `paperwork`, `research` and `prompts/gallery.md` belong to stage 4, `platform-facts.md` to stage 5. The dashboard is off it (stage 6).
+- `HEBREW_PENDING` still names one file, `platform-facts.md` (stage 5). The dashboard and the four US skills are off it (stages 6 and 4).
 - `COUNTRY_PENDING` still names seven pages (stage 7, and stage 8 for the Examples page) and the starter (stage 5).
 
 **For later stages**
@@ -25,7 +25,7 @@
 **Check output, last lines**
 
 ```
-pending: 13 generated file(s) copy Hebrew from the files above
+pending: 1 generated file(s) copy Hebrew from the files above
 pending: 8 file(s) still give Israeli urgent numbers
 check.py: ok
 ```
