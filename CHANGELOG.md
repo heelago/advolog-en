@@ -2,7 +2,7 @@
 
 What changed in each release, in plain words. An update adds to your records and never rewrites them.
 
-## 1.0.0, date set at release
+## 1.0.0, Dec 24, 2026
 
 The first American English edition. It is based on the Hebrew edition's version 2.1.0 (commit `821bfb2`).
 
