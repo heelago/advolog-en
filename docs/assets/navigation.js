@@ -6,6 +6,7 @@
     var section = document.getElementById(location.hash.slice(1));
     var guide = section && section.querySelector(".read-more");
     if (guide) guide.open = true;
+    if (section && section.tagName === "DETAILS") section.open = true;
   }
   revealSection();
   window.addEventListener("hashchange", revealSection);

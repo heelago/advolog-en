@@ -12,17 +12,17 @@
 <meta property="og:title" content="Examples: what you can ask Advolog">
 <meta property="og:description" content="Everyday situations with ready lines to copy: an appointment tomorrow, a medication list from three doctors, an Explanation of Benefits next to a bill.">
 <meta property="og:url" content="https://advolog-en.h2eapps.com/gallery.html">
-<meta property="og:image" content="https://advolog-en.h2eapps.com/assets/og-advolog-2.png">
+<meta property="og:image" content="https://advolog-en.h2eapps.com/assets/og-advolog-en.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Advolog. What do you want to ask your doctor?">
+<meta property="og:image:alt" content="The words &quot;What do you want to ask your doctor?&quot; beside a small figure in a terracotta coat holding one page.">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Examples: what you can ask Advolog">
 <meta name="twitter:description" content="Everyday situations with ready lines to copy: an appointment tomorrow, a medication list from three doctors, an Explanation of Benefits next to a bill.">
-<meta name="twitter:image" content="https://advolog-en.h2eapps.com/assets/og-advolog-2.png">
-<meta name="twitter:image:alt" content="Advolog. What do you want to ask your doctor?">
+<meta name="twitter:image" content="https://advolog-en.h2eapps.com/assets/og-advolog-en.png">
+<meta name="twitter:image:alt" content="The words &quot;What do you want to ask your doctor?&quot; beside a small figure in a terracotta coat holding one page.">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/gallery.css">
 <script src="assets/site.js"></script>
@@ -37,24 +37,26 @@
     <a class="brand" href="index.html" dir="ltr"><img src="assets/brand/mark.svg" alt="" width="33" height="33">Advolog</a>
     <nav class="topnav" aria-label="Main navigation">
       <a href="index.html">Home</a>
-      <a href="start.html">Start</a>
       <a href="gallery.html" aria-current="page">Examples</a>
+      <a href="how.html">How it's built</a>
       <a href="why.html">Why</a>
+      <a href="start.html">Start</a>
       <a href="privacy.html">Privacy</a>
+      <a href="about.html">About</a>
     </nav>
     <div class="nav-tools">
+      <a class="other-edition" href="https://advolog.h2eapps.com">Hebrew</a>
+      <button id="scaleBtn" class="tbtn" type="button" aria-pressed="false" aria-label="Larger text">Aa</button>
       <details class="nav-more">
-        <summary>More</summary>
-        <nav aria-label="More pages">
-          <a href="guides.html">Setup guides</a>
-          <a href="agents.html">Personal agent</a>
-          <a href="form.html">Onboarding form</a>
-          <a href="censor.html">Redact documents</a>
-          <a href="doctors.html">For doctors</a>
-          <strong>On the homepage</strong>
-          <a href="index.html#does">How it helps</a>
-          <a href="index.html#demo">Sample conversation</a>
-          <a href="index.html#starter">Copy the prompt</a>
+        <summary>Menu</summary>
+        <nav aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="gallery.html" aria-current="page">Examples</a>
+          <a href="how.html">How it's built</a>
+          <a href="why.html">Why</a>
+          <a href="start.html">Start</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="about.html">About</a>
         </nav>
       </details>
     </div>
@@ -246,7 +248,43 @@
 </main>
 <footer>
   <div class="wrap">
-    <p class="crisisline">Crisis lines: <a href="tel:101">101</a> (emergency) · ERAN <a href="tel:1201">1201</a> · <a href="https://sahar.org.il" rel="noopener">Sahar</a>. This tool is not medical advice and not an emergency service.</p>
+    <div class="cols">
+      <div>
+        <p class="brand">Advolog</p>
+        <p>Free and open · none of your information reaches Advolog</p>
+        <p class="muted">This toolkit does not provide medical advice. It is not a substitute for professional medical care, and it will tell you the same thing itself.</p>
+        <p class="crisisline"><!-- facts:us-footer -->
+In the US: emergency <a href="tel:911">911</a> · Suicide &amp; Crisis Lifeline, call or text <a href="tel:988">988</a> · Poison Help <a href="tel:1-800-222-1222">1-800-222-1222</a>
+<!-- /facts:us-footer --></p>
+        <p class="outside"><!-- facts:outside-us -->
+These are US numbers. Anywhere else, call your local emergency number.
+<!-- /facts:outside-us --></p>
+        <p class="muted">This is the American edition. The Hebrew original is at <a href="https://advolog.h2eapps.com">advolog.h2eapps.com</a>.</p>
+      </div>
+      <div>
+        <p class="mono muted">License: MIT</p>
+        <div class="links small">
+          <a data-repo="" href="https://github.com/heelago/advolog-en">GitHub</a>
+          <a href="how.html">How it's built</a>
+          <a href="doctors.html">For doctors</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="gallery.html">Examples</a>
+          <a href="why.html">Why</a>
+          <a href="guides.html">Setup guides</a>
+          <a href="censor.html">Redaction tool</a>
+          <a href="about.html">About</a>
+          <a data-repo="/blob/main/CONTRIBUTING.md" href="https://github.com/heelago/advolog-en/blob/main/CONTRIBUTING.md">Contribute</a>
+        </div>
+        <p><a href="mailto:contact@h2eapps.com">contact@h2eapps.com</a></p>
+        <p><a data-coffee href="https://buymeacoffee.com/h2eapps">If it helped: buy me a coffee</a></p>
+        <p class="mono muted more-from">More from h2eapps</p>
+        <div class="links small">
+          <a href="https://h2eapps.com" target="_blank" rel="noopener">h2eapps.com</a>
+          <a href="https://read-for-real.web.app" target="_blank" rel="noopener">Read for Real</a>
+          <a href="https://h2earts.com" target="_blank" rel="noopener">h2earts.com</a>
+        </div>
+      </div>
+    </div>
   </div>
 </footer>
 <div id="toast" role="status" aria-live="polite"></div>

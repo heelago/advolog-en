@@ -4,8 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="canonical" href="https://advolog-en.h2eapps.com/privacy.html">
 <title>Privacy, honestly</title>
+<meta name="description" content="What stays with you, what your AI account keeps, which settings you can change, and where HIPAA does and doesn't apply.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Advolog">
+<meta property="og:title" content="Privacy, honestly">
+<meta property="og:description" content="What stays with you, what your AI account keeps, which settings you can change, and where HIPAA does and doesn't apply.">
+<meta property="og:url" content="https://advolog-en.h2eapps.com/privacy.html">
+<meta property="og:image" content="https://advolog-en.h2eapps.com/assets/og-advolog-en.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The words &quot;What do you want to ask your doctor?&quot; beside a small figure in a terracotta coat holding one page.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Privacy, honestly">
+<meta name="twitter:description" content="What stays with you, what your AI account keeps, which settings you can change, and where HIPAA does and doesn't apply.">
+<meta name="twitter:image" content="https://advolog-en.h2eapps.com/assets/og-advolog-en.png">
+<meta name="twitter:image:alt" content="The words &quot;What do you want to ask your doctor?&quot; beside a small figure in a terracotta coat holding one page.">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js"></script>
 <link rel="stylesheet" href="assets/field-guide.css">
@@ -14,107 +33,145 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+
 <header class="topbar">
   <div class="inner">
     <a class="brand" href="index.html" dir="ltr"><img src="assets/brand/mark.svg" alt="" width="33" height="33">Advolog</a>
     <nav class="topnav" aria-label="Main navigation">
       <a href="index.html">Home</a>
-      <a href="start.html">Start</a>
       <a href="gallery.html">Examples</a>
+      <a href="how.html">How it's built</a>
       <a href="why.html">Why</a>
+      <a href="start.html">Start</a>
       <a href="privacy.html" aria-current="page">Privacy</a>
+      <a href="about.html">About</a>
     </nav>
     <div class="nav-tools">
+      <a class="other-edition" href="https://advolog.h2eapps.com">Hebrew</a>
+      <button id="scaleBtn" class="tbtn" type="button" aria-pressed="false" aria-label="Larger text">Aa</button>
       <details class="nav-more">
-        <summary>More</summary>
-        <nav aria-label="More pages">
-          <a href="guides.html">Setup guides</a>
-          <a href="agents.html">Personal agent</a>
-          <a href="form.html">Onboarding form</a>
-          <a href="censor.html">Redact documents</a>
-          <a href="doctors.html">For doctors</a>
-          <strong>On the homepage</strong>
-          <a href="index.html#does">How it helps</a>
-          <a href="index.html#demo">Sample conversation</a>
-          <a href="index.html#starter">Copy the prompt</a>
+        <summary>Menu</summary>
+        <nav aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="gallery.html">Examples</a>
+          <a href="how.html">How it's built</a>
+          <a href="why.html">Why</a>
+          <a href="start.html">Start</a>
+          <a href="privacy.html" aria-current="page">Privacy</a>
+          <a href="about.html">About</a>
         </nav>
       </details>
     </div>
   </div>
 </header>
+
 <main id="main" class="field privacy">
 <div class="opening"><div class="wrap"><div class="intro">
-<h1>Privacy, honestly</h1><p>What stays with you, what gets saved in chat, and which settings can you change?</p>
+<h1>Privacy, honestly</h1><p>What stays with you, what your AI account keeps, and which settings you can change.</p>
 <div class="waypoints"><a href="#settings">Go to privacy settings</a></div></div>
 <svg aria-hidden="true" focusable="false" class="scene" viewBox="0 0 460 294"><use href="assets/guide-art.svg#control"/></svg></div></div>
 <div class="wrap reading">
 <div class="control-list">
-<section class="control">
-<div><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-questions"/></svg><h2>Your chat</h2></div><div><p>Advolog has no server and no accounts, and nothing you write to the AI reaches Advolog. The website counts page visits with a cookieless counter (Cloudflare Web Analytics). It sees page views only, never anything you write to the AI. Conversations live in the AI account you already use, under that company's rules. That is the same in a plain chat and here: the toolkit adds no new place for what you write.</p>
-<p>Advolog makes using AI for your health more organized, thorough and clear. It does not make it more private than using the same model normally. What you share is your choice. Telling Grok Bot about your meds and symptoms is no less safe than telling ChatGPT or Claude, and Dot walks you through the privacy options so you can decide knowingly.</p></div>
+<section class="control" id="chat">
+<div><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-questions"/></svg><h2>Your chat</h2></div><div><p>Advolog has no server and no accounts, and nothing you write to the AI reaches Advolog. This website has no visit counter. Conversations live in the AI account you already use, under that company's rules. That is the same in a plain chat and here: the toolkit adds no new place for what you write.</p>
+<p>Advolog makes using AI for your health more organized, thorough and clear. It does not make it more private than using the same model normally.</p>
+<p>What you share is your choice, and you can get help while sharing very little.</p></div>
 </section>
-<section class="control">
-<div><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-sharing"/></svg><h2>Memory and training</h2></div><div><p>On the new-project form, Use account memory may be on. In plain words, it lets the project use the account's saved memory, which can bring details in from other chats. For a medical project, consider turning it off, so the record stays in the files. Check the screen.</p>
-<p>What it adds is habits. Turn off training on chats where the plan allows it. Keep health details out of memory. Crop the ID number before an upload. A first name or initials on anything shared. Read every page before it leaves. It never sends anything.</p></div>
+<section class="control" id="adds">
+<div><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-start"/></svg><h2>What Advolog adds</h2></div><div><p>It adds good habits. Turn off training on your chats where your plan allows it. Keep health details out of long-term memory. Cover names and ID numbers before anything is uploaded. Use a first name or initials on anything you share. Read every page before it leaves your hands. Your assistant never sends anything for you.</p>
+<p><!-- facts:us-identifiers -->
+Before you upload a document, crop or cover the name, date of birth, Social Security number, Medicare or insurance member ID, and any account or record number. Your assistant doesn't need them.
+<!-- /facts:us-identifiers --></p></div>
 </section>
-<section class="control">
-<div><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-notes"/></svg><h2>Your record</h2></div><div><p>The record is files you keep: back them up, off a shared computer, and not in a shared project. A personal agent connected to email sees more than you type. <a href="agents.html">The personal-agent guide</a>.</p></div>
+<section class="control" id="hipaa">
+<div><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-lens"/></svg><h2>HIPAA</h2></div><div><p>Advolog is a set of text files. It has no server and receives nothing. Whether HIPAA covers the AI company and account you use is a question for that company. Nothing on this site is called HIPAA compliant.</p></div>
+</section>
+<section class="control" id="record">
+<div><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-notes"/></svg><h2>Your record</h2></div><div><p>Your record is a set of files on your computer, so protect those too. Back them up, keep them off a shared computer and don't put them in a shared project. A personal agent connected to your email or your files sees more than you type to it. <a href="agents.html">The personal-agent guide</a>.</p></div>
+</section>
+<section class="control" id="memory">
+<div><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-sharing"/></svg><h2>Memory</h2></div><div><p>On the new-project form, Use account memory may be on. In plain words, it lets the project use the account's saved memory, which can bring details in from other chats. For a medical project, consider turning it off, so the record stays in the files. Check the screen.</p>
+<p>When the record is about someone else, it's their information. It's better kept in the files than in your account's memory.</p></div>
 </section>
 </div>
 <div class="settings"><h2 id="settings">Two minutes of settings</h2>
-<p>You can ask that your chats not be used for training, and decide what the assistant remembers. Checked on the official help pages on 26.11.2026. If your screen looks different, your screen wins.</p>
-
-<nav class="jump" aria-label="Settings by tool">
-<a href="#setting-0"><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-after-visit"/></svg><span>In Claude</span></a>
-<a href="#setting-1"><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-questions"/></svg><span>In ChatGPT</span></a>
-<a href="#setting-2"><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-start"/></svg><span>In a personal agent</span></a>
+<p>You can ask that your chats not be used for training, and decide what the assistant remembers. Checked on the official help pages on Dec 24, 2026. If your screen looks different, your screen decides.</p>
+<nav class="jump two" aria-label="Settings by tool">
+<a href="#setting-claude"><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-after-visit"/></svg><span>In Claude</span></a>
+<a href="#setting-chatgpt"><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-questions"/></svg><span>In ChatGPT</span></a>
 </nav>
-<section class="manual" id="setting-0">
+<section class="manual" id="setting-claude">
 <h3>In Claude</h3>
 <ol>
   <li>Your name in the menu, then Settings.</li>
   <li>Privacy.</li>
-  <li>Turn off Help Improve our AI models. The name on your screen may differ slightly.</li>
-  <li>Memory: Your Claude (Memory on the older screen). Health topics are not saved by default. Leave Include sensitive topics in memory off.</li>
-  <li>When creating the project, checked 3.12.2026: Project coordinator is off by default. Leave it off. If the toggle is not there, carry on as usual.</li>
-  <li>On the project's page, in the Memory row, click View, and turn off Use account memory.</li>
+  <li>Turn off Help Improve our AI models. <a href="https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings" rel="noopener">Claude's help page on training</a></li>
+  <li>Memory: Settings, then Your Claude (Memory on the older screen). Health topics are not saved by default. Leave Include sensitive topics in memory off. <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context" rel="noopener">Claude's help page on memory</a></li>
+  <li>When creating the project: if you see Project coordinator, turn it off. <a href="https://support.claude.com/en/articles/9519177-how-can-i-create-and-manage-projects" rel="noopener">Claude's help page on projects</a></li>
+  <li>On the project's page, under Memory, turn off Use account memory.</li>
 </ol>
-<p>Monthly recap, Reflect: it left beta on 24.11.2026. When memory is on, Claude summarizes your chat topics. Stored reflections stay until you delete them with Delete stored reflections on the Reflect page. Incognito chats, and chats that use a health integration, are left out of the recap. Read 26.11.2026.
-<a href="https://support.claude.com/en/articles/15672559-see-your-monthly-recap" rel="noopener">Source</a></p>
-<p class="small">It applies from now on. A thumbs up or down stores the whole conversation for up to five years, and it may be used for training even with the setting off.
-<a href="https://privacy.claude.com/en/articles/12109829-how-do-i-change-my-model-improvement-privacy-settings" rel="noopener">Source</a> · <a href="https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context" rel="noopener">Memory</a></p>
+<p>Monthly recap, Reflect: when memory is on, Claude can summarize your chat topics. To delete the recaps, use Delete stored reflections on the Reflect page. Incognito chats, and chats that use a health integration, are left out. <a href="https://support.claude.com/en/articles/15672559-see-your-monthly-recap" rel="noopener">Claude's help page on the recap</a></p>
+<p class="small">The training setting applies to new chats. If you send a thumbs up or down, the data tied to it is kept for 5 years. <a href="https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data" rel="noopener">Claude's help page on storage</a></p>
 </section>
-<section class="manual" id="setting-1">
+<section class="manual" id="setting-chatgpt">
 <h3>In ChatGPT</h3>
 <ol>
-  <li>Your account menu, then Settings.</li>
-  <li>Data controls.</li>
-  <li>Turn off Improve the model for everyone, then Done. On the phone: the sidebar, your profile picture, and the same setting.</li>
-  <li>Memory: Settings, Personalization, Memory.</li>
-  <li>In the Advolog project: Project actions, next to Share, then Project settings, and under Memory choose Project-only memory. It may take a few hours.</li>
+  <li>Your profile icon, then Settings.</li>
+  <li>Data Controls.</li>
+  <li>Turn off Improve the model for everyone.</li>
 </ol>
-<p>From 19.11.2026, ChatGPT Health chats can create general memories when memory is on. Health is available in the United States, not in Israel. The page was read on 26.11.2026.
-<a href="https://help.openai.com/en/articles/20001036-health-in-chatgpt" rel="noopener">Source</a></p>
-<p class="small">On a personal account, sharing for training is on by default. Turning it off deletes no chats. Here too, a thumbs up or down may send the whole conversation to training. Voice mode has its own setting.
-<a href="https://help.openai.com/en/articles/7730893-data-controls-faq" rel="noopener">Source</a> · <a href="https://help.openai.com/en/articles/8590148-memory-faq" rel="noopener">Memory</a></p>
+<p>Your conversations still appear in your history. New ones aren't used for training. <a href="https://help.openai.com/en/articles/7730893-data-controls-faq" rel="noopener">ChatGPT's help page on data controls</a></p>
 </section>
-<section class="manual" id="setting-2">
-<h3>In a personal agent</h3>
-<ul>
-  <li><b>Dot:</b> the same ChatGPT setting applies. A dot has its own memory that stays on when ChatGPT's memory is off, and you cannot delete a single item from it. Do not tell it health details you would not want kept. <a href="https://help.openai.com/en/articles/20001529-dots-privacy-security-and-safety-faqs" rel="noopener">Source</a></li>
-  <li><b>Grok Bot:</b> What you share is your choice. Telling Grok Bot about your meds and symptoms is no less safe than telling ChatGPT or Claude, and Dot walks you through the privacy options so you can decide knowingly. There is no memory screen: ask it what it remembers, and ask it to forget. <a href="https://docs.grok.com/grok-bot/approvals-security-and-privacy" rel="noopener">Source</a></li>
-</ul>
-<p>The other facts, dated, are in <code>package/setup/platform-facts.md</code>.</p>
-<p><a href="guides.html#privacy">The steps in the guides</a> · <a href="censor.html">Document censor</a></p>
+<section class="manual">
+<p>Your app may offer its own health features. Advolog works without them and doesn't rely on them.</p>
+<p><a href="guides.html#privacy">The steps in the guides</a> · <a href="censor.html">Redaction tool</a></p>
 </section>
 </div>
 </div>
 </main>
+
 <footer>
   <div class="wrap">
-    <p class="crisisline">Crisis lines: <a href="tel:101">101</a> · ERAN <a href="tel:1201">1201</a> · <a href="https://sahar.org.il" rel="noopener">Sahar</a></p>
-    <p>This tool is not medical advice and not an emergency service.</p>
+    <div class="cols">
+      <div>
+        <p class="brand">Advolog</p>
+        <p>Free and open · none of your information reaches Advolog</p>
+        <p class="muted">This toolkit does not provide medical advice. It is not a substitute for professional medical care, and it will tell you the same thing itself.</p>
+        <p class="crisisline"><!-- facts:us-footer -->
+In the US: emergency <a href="tel:911">911</a> · Suicide &amp; Crisis Lifeline, call or text <a href="tel:988">988</a> · Poison Help <a href="tel:1-800-222-1222">1-800-222-1222</a>
+<!-- /facts:us-footer --></p>
+        <p class="outside"><!-- facts:outside-us -->
+These are US numbers. Anywhere else, call your local emergency number.
+<!-- /facts:outside-us --></p>
+        <p class="muted">This is the American edition. The Hebrew original is at <a href="https://advolog.h2eapps.com">advolog.h2eapps.com</a>.</p>
+      </div>
+      <div>
+        <p class="mono muted">License: MIT</p>
+        <div class="links small">
+          <a data-repo="" href="https://github.com/heelago/advolog-en">GitHub</a>
+          <a href="how.html">How it's built</a>
+          <a href="doctors.html">For doctors</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="gallery.html">Examples</a>
+          <a href="why.html">Why</a>
+          <a href="guides.html">Setup guides</a>
+          <a href="censor.html">Redaction tool</a>
+          <a href="about.html">About</a>
+          <a data-repo="/blob/main/CONTRIBUTING.md" href="https://github.com/heelago/advolog-en/blob/main/CONTRIBUTING.md">Contribute</a>
+        </div>
+        <p><a href="mailto:contact@h2eapps.com">contact@h2eapps.com</a></p>
+        <p><a data-coffee href="https://buymeacoffee.com/h2eapps">If it helped: buy me a coffee</a></p>
+        <p class="mono muted more-from">More from h2eapps</p>
+        <div class="links small">
+          <a href="https://h2eapps.com" target="_blank" rel="noopener">h2eapps.com</a>
+          <a href="https://read-for-real.web.app" target="_blank" rel="noopener">Read for Real</a>
+          <a href="https://h2earts.com" target="_blank" rel="noopener">h2earts.com</a>
+        </div>
+      </div>
+    </div>
   </div>
 </footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>

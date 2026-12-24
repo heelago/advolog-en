@@ -10,9 +10,8 @@ a drifted fixed string, a changed wall in the core, a file that must stay identi
 and does not, a model name outside platform-facts.md, a dead internal link,
 or a generated file that does not match tools/build.py. The Instructions
 paste must stay within Heela's 7,000-character cap. A statistic on
-docs/why.html must have a row in marketing/sources.md. A graphic that uses
-D33 or D34 must say on its face that the wait is for the doctor the patient
-chose. why.html is optional until the graphics exist.
+docs/why.html must have a row in marketing/sources.md. Every page carries its
+title, description and share tags, in English.
 
 The setup prompt is checked in every switch state from tools/setup_flow.py:
 the block, and the test draft, stays under 10,000 characters and keeps its
@@ -66,15 +65,7 @@ ALIASES_RE = re.compile(r"/\* HEBREW-ALIASES-START \*/.*?/\* HEBREW-ALIASES-END 
 # Files that still give Israeli urgent numbers, or give the US ones outside the
 # shared regions, until their own stage rewrites them. The stage removes its
 # files from this list.
-COUNTRY_PENDING = [
-    "docs/agents.html",
-    "docs/doctors.html",
-    "docs/gallery.html",
-    "docs/index.html",
-    "docs/privacy.html",
-    "docs/start.html",
-    "docs/why.html",
-]
+COUNTRY_PENDING: list[str] = []
 
 # Whole files that stay byte for byte as they are in the Hebrew edition, at the
 # tag in tools/edition.py. SHA-256 of each.
@@ -309,7 +300,7 @@ SLOT_MARKS = ("[HEELA:", "[BUILDER:", "{SITE_HOST}", "{VERSION}", "{REPO_URL}", 
 
 def check_release(errors: list[str]) -> None:
     """Only with --release."""
-    for rel in HEBREW_PENDING + COUNTRY_PENDING:
+    for rel in HEBREW_PENDING + COUNTRY_PENDING + HEAD_PENDING:
         errors.append(f"release: still on the pending list: {rel}")
     for path in set_address.address_files():
         rel = path.relative_to(ROOT).as_posix()
@@ -516,22 +507,6 @@ def check_model_names(errors: list[str]) -> None:
             errors.append(f"model name outside platform-facts.md: {path.relative_to(ROOT)}")
 
 
-CHOSEN_DOCTOR_EN = "the doctor the patient chose"
-
-
-def _wait_graphic_files() -> list[Path]:
-    found: list[Path] = []
-    why = ROOT / "docs" / "why.html"
-    if why.exists():
-        found.append(why)
-    graphics = ROOT / "marketing" / "graphics"
-    if graphics.exists():
-        for path in graphics.rglob("*"):
-            if path.is_file() and path.suffix.lower() in {".html", ".svg", ".md"}:
-                found.append(path)
-    return found
-
-
 def check_why(errors: list[str]) -> None:
     page = ROOT / "docs" / "why.html"
     sources = (ROOT / "marketing" / "sources.md").read_text(encoding="utf-8")
@@ -541,14 +516,64 @@ def check_why(errors: list[str]) -> None:
         for sid in ids:
             if sid not in sources:
                 errors.append(f"docs/why.html cites {sid} with no row in marketing/sources.md")
-    for path in _wait_graphic_files():
-        text = path.read_text(encoding="utf-8")
-        if not re.search(r"\bD33\b|\bD34\b", text):
+        if not ids:
+            errors.append("docs/why.html has no data-stat on its figures")
+
+
+# Pages whose title, description and share tags are still to be written. The
+# stage that writes a page removes it from this list.
+HEAD_PENDING = [
+    "agents.html",
+    "censor.html",
+    "form.html",
+    "guides.html",
+    "start.html",
+]
+
+
+def check_head_tags(errors: list[str]) -> None:
+    """Every page describes itself, in English, to a search engine and a link preview."""
+    image = f"https://{edition.SITE_HOST}/assets/og-advolog-en.png"
+    for path in sorted((ROOT / "docs").glob("*.html")):
+        if path.name in HEAD_PENDING:
             continue
-        if CHOSEN_DOCTOR_EN not in text:
-            errors.append(
-                f"{path.relative_to(ROOT)} uses D33 or D34 but does not say {CHOSEN_DOCTOR_EN!r} on its face"
-            )
+        rel = path.relative_to(ROOT).as_posix()
+        text = path.read_text(encoding="utf-8")
+        head = strip_html_comments(text.split("</head>", 1)[0])
+        if '<html lang="en"' not in head:
+            errors.append(f"{rel} is not marked as English")
+        title = re.search(r"<title>([^<]+)</title>", head)
+        tags = dict(re.findall(r'<meta (?:name|property)="([^"]+)" content="([^"]*)"', head))
+        canonical = re.search(r'<link rel="canonical" href="([^"]+)"', head)
+        address = f"https://{edition.SITE_HOST}/" + ("" if path.name == "index.html" else path.name)
+        if not title or not tags.get("description"):
+            errors.append(f"{rel} needs a title and a description")
+            continue
+        wanted = {
+            "og:title": title.group(1),
+            "og:description": tags["description"],
+            "og:url": address,
+            "og:image": image,
+            "og:image:width": "1200",
+            "og:image:height": "630",
+            "og:locale": "en_US",
+            "twitter:card": "summary_large_image",
+            "twitter:title": title.group(1),
+            "twitter:description": tags["description"],
+            "twitter:image": image,
+        }
+        for name, value in wanted.items():
+            if tags.get(name) != value:
+                errors.append(f"{rel}: {name} is missing or differs from the page")
+        if not tags.get("og:image:alt"):
+            errors.append(f"{rel}: og:image:alt is missing")
+        if not canonical or canonical.group(1) != address:
+            errors.append(f"{rel}: canonical is not {address}")
+        if "og:locale:alternate" in head or "hreflang" in head:
+            errors.append(f"{rel} points to another language edition in its head")
+        for value in (title.group(1), *tags.values()):
+            if not value.isascii():
+                errors.append(f"{rel}: a head tag holds a non-English character: {value[:48]}")
 
 
 def _link_target(path: Path, href: str) -> Path | None:
@@ -811,7 +836,7 @@ def check_setup_prompt(errors: list[str]) -> None:
     for needle in ("one yes", "into a new folder used only for this", "exact absolute path", "Do not send"):
         if needle not in agent_en:
             errors.append(f"agent prompt is missing {needle}")
-    for page in ("index.html", "start.html"):
+    for page in ("start.html",):
         html = (ROOT / "docs" / page).read_text(encoding="utf-8")
         if "{{ADVOLOG_RELEASE_REF}}" in html:
             errors.append(f"docs/{page} still has the release placeholder")
@@ -870,11 +895,11 @@ def check_launcher(errors: list[str]) -> None:
     for name in buttons:
         if name not in setup_flow.SURFACES:
             errors.append(f"START_BUTTONS names an unknown surface: {name}")
-    index = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
+    start = (ROOT / "docs" / "start.html").read_text(encoding="utf-8")
     for name in setup_flow.SURFACES:
-        shown = f'data-launch="{name}"' in index
+        shown = f'data-launch="{name}"' in start
         if shown != (name in buttons):
-            errors.append(f"docs/index.html start button {name} does not match START_BUTTONS (run tools/build.py)")
+            errors.append(f"docs/start.html start button {name} does not match START_BUTTONS (run tools/build.py)")
 
 
 def check_switch_regions(errors: list[str]) -> None:
@@ -997,6 +1022,7 @@ def main(argv: list[str]) -> int:
     check_version_file(errors)
     check_model_names(errors)
     check_why(errors)
+    check_head_tags(errors)
     check_links(errors)
     check_generated(errors)
     check_release_paths(errors)

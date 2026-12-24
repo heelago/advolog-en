@@ -224,8 +224,51 @@ html[dir="ltr"] .opening {background:radial-gradient(ellipse 85% 160% at 75% 2%,
   .start .waypoints {margin-top:8px}
   .start .reading {padding-top:28px}
 }
+/* How it's built, About, and the figures on Why. */
+.country {font-weight:700}
+.jump.two {grid-template-columns:repeat(2,minmax(0,1fr))}
+.why .jump.four {grid-template-columns:repeat(4,minmax(0,1fr))}
+.figure-line {margin:0; font-size:18px; line-height:1.55}
+.figure-line strong {display:block; color:var(--rust); font-size:clamp(34px,4.4vw,50px); line-height:1.12; margin-bottom:6px}
+.chart .country {margin:0 0 6px; font-size:16px}
+.chart .second {border-top:1px solid var(--hairline); margin-top:18px; padding-top:18px}
+.how h4 {margin:20px 0 4px; font-size:17px}
+.offers {list-style:none; padding:0; margin:26px 0 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:26px 38px}
+.offers h3 {font-size:21px; margin:10px 0 6px}
+.offers p {margin:0; line-height:1.55}
+.part {max-width:82ch; margin-inline:auto}
+.how .part {border-top:1px solid var(--hairline); padding-top:var(--gap)}
+.about .part+.part {border-top:1px solid var(--hairline); padding-top:var(--gap)}
+.part h2 {margin-bottom:14px}
+.part li {margin-block:9px}
+.walls li {padding-inline-start:6px}
+.walls li::marker {color:var(--rust); font-weight:700}
+.how .tier {font-size:16px; font-weight:600; letter-spacing:0}
+.sheet {background:white; border:1px solid var(--hairline); padding:clamp(20px,4vw,44px); margin:28px 0 12px; box-shadow:0 8px 22px #6a35110a}
+.sheet h3 {margin:0 0 10px}
+.sheet .framing {font-size:16px; color:#614431}
+.sheet .allergy {border-block:1px solid var(--hairline); padding:10px 0}
+.sheet li {margin-block:16px}
+.sheet .why,.sheet .answer {display:block; margin-top:5px}
+.sheet .why {color:#614431}
+.sheet .answer {border-bottom:1px solid #b99d83; padding-bottom:20px}
+.talk {margin:20px 0; padding:0 0 0 20px; border-inline-start:3px solid #bc6741}
+.talk .who {display:block; font-weight:700; color:var(--rust)}
+.slot {border:2px dashed #bc6741; padding:12px 16px}
+@media(max-width:780px) {
+  .jump.two,.why .jump.four {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .why .jump.four a:last-child,.settings .jump.two a:last-child {grid-column:auto; flex-direction:column; align-items:flex-start}
+  .settings .jump.two a {flex-direction:column; align-items:flex-start}
+  .why .jump.four a:last-child::after,.settings .jump.two a:last-child::after {top:24px}
+  .how .tiers {display:block; border:0}
+  .how .tier {display:block; width:fit-content; border:1px solid var(--hair); margin-bottom:8px}
+  .offers {grid-template-columns:1fr; gap:22px}
+  .offers li {display:grid; grid-template-columns:60px 1fr; gap:2px 14px}
+  .offers .object {width:60px; grid-row:1/3}
+  .offers h3 {margin:0}
+}
 @media print {
-  .scene,.object,.jump,.waypoints,.topbar {display:none}
+  .scene,.object,.jump,.waypoints,.topbar,footer {display:none}
   .opening,.after,.reading,body {background:white!important; color:black!important}
   .opening * {color:black!important}
   .opening .wrap,.steps,.evidence,.control,.follow {display:block}

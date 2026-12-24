@@ -39,27 +39,28 @@
     <a class="brand" href="index.html" dir="ltr"><img src="assets/brand/mark.svg" alt="" width="33" height="33">Advolog</a>
     <nav class="topnav" aria-label="Main navigation">
       <a href="index.html">Home</a>
-      <a href="start.html">Start</a>
       <a href="gallery.html">Examples</a>
+      <a href="how.html">How it's built</a>
       <a href="why.html">Why</a>
+      <a href="start.html">Start</a>
       <a href="privacy.html">Privacy</a>
+      <a href="about.html">About</a>
     </nav>
     <div class="nav-tools">
+      <a class="other-edition" href="https://advolog.h2eapps.com">Hebrew</a>
+      <button id="scaleBtn" class="tbtn" type="button" aria-pressed="false" aria-label="Larger text">Aa</button>
       <details class="nav-more">
-        <summary aria-label="Current page is Guides. More pages">Guides</summary>
-        <nav aria-label="More pages">
-          <a href="guides.html" aria-current="page">Setup guides</a>
-          <a href="agents.html">Personal agent</a>
-          <a href="form.html">Onboarding form</a>
-          <a href="censor.html">Redact documents</a>
-          <a href="doctors.html">For doctors</a>
-          <strong>On the homepage</strong>
-          <a href="index.html#does">How it helps</a>
-          <a href="index.html#demo">Sample conversation</a>
-          <a href="index.html#starter">Copy the prompt</a>
+        <summary>Menu</summary>
+        <nav aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="gallery.html">Examples</a>
+          <a href="how.html">How it's built</a>
+          <a href="why.html">Why</a>
+          <a href="start.html">Start</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="about.html">About</a>
         </nav>
       </details>
-      <button id="scaleBtn" class="tbtn" type="button" aria-pressed="false" aria-label="Larger text">Aa</button>
     </div>
   </div>
 </header>
@@ -134,7 +135,7 @@
       <img src="img/claude-create-project.png" alt="The create project dialog in claude.ai: a name field, a description field and the Create project button" width="530" loading="lazy">
       <figcaption class="small">This is an older new-project dialog on claude.ai. Check whether your screen still looks like this. If you see a main conversation instead, use Project instructions.</figcaption>
     </figure>
-    <p class="notice"><b>The no-install alternative:</b> a regular chat + pasting <a href="index.html#starter">the starter prompt</a>. A light, complete version, no files.</p>
+    <p class="notice"><b>The no-install alternative:</b> a regular chat + pasting <a href="start.html#starter">the starter prompt</a>. A light, complete version, no files.</p>
     <p><b>Where are the records?</b> The record files live on your machine, in one folder you choose, and the conversation walks every save with you, or open <code>dashboard.html</code> from that folder and it applies updates on a click (<a href="#dashboard">dashboard guide</a>). On mobile, keep the seed in the conversation and move it to files at a computer.</p>
 
     <p class="notice"><b>On a computer install:</b> you can also upload one prepared skill, if you already use that. Nothing to do up front. The primary path stays the instruction on the home page.</p>
@@ -196,7 +197,7 @@ The recommended default, where the plan offers it: Opus 5.5 at medium effort. Do
       <li>Do not keep the record in a shared project. On a phone, save one file at the end of the session, <code>my-record.md</code>.</li>
       <li>A new chat inside the project, and start talking. There is no correct opening line.</li>
     </ol>
-    <p class="notice"><b>The no-install alternative:</b> a regular chat + <a href="index.html#starter">the starter prompt</a>.</p>
+    <p class="notice"><b>The no-install alternative:</b> a regular chat + <a href="start.html#starter">the starter prompt</a>.</p>
 
     <h3>Effort</h3>
     <p>The ordinary default is enough for all of this work. Do not raise effort only because this is visit prep. The stronger optional model, and how to switch to it, is in the Claude guide.</p>
@@ -385,7 +386,43 @@ Questions + · Q-05 · is another blood test worth doing · because the weakness
 
 <footer>
   <div class="wrap">
-    <p>Health disclaimer: this tool is not medical advice and does not replace clinicians; it helps organize information and phrase questions for the care team.</p>
+    <div class="cols">
+      <div>
+        <p class="brand">Advolog</p>
+        <p>Free and open · none of your information reaches Advolog</p>
+        <p class="muted">This toolkit does not provide medical advice. It is not a substitute for professional medical care, and it will tell you the same thing itself.</p>
+        <p class="crisisline"><!-- facts:us-footer -->
+In the US: emergency <a href="tel:911">911</a> · Suicide &amp; Crisis Lifeline, call or text <a href="tel:988">988</a> · Poison Help <a href="tel:1-800-222-1222">1-800-222-1222</a>
+<!-- /facts:us-footer --></p>
+        <p class="outside"><!-- facts:outside-us -->
+These are US numbers. Anywhere else, call your local emergency number.
+<!-- /facts:outside-us --></p>
+        <p class="muted">This is the American edition. The Hebrew original is at <a href="https://advolog.h2eapps.com">advolog.h2eapps.com</a>.</p>
+      </div>
+      <div>
+        <p class="mono muted">License: MIT</p>
+        <div class="links small">
+          <a data-repo="" href="https://github.com/heelago/advolog-en">GitHub</a>
+          <a href="how.html">How it's built</a>
+          <a href="doctors.html">For doctors</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="gallery.html">Examples</a>
+          <a href="why.html">Why</a>
+          <a href="guides.html">Setup guides</a>
+          <a href="censor.html">Redaction tool</a>
+          <a href="about.html">About</a>
+          <a data-repo="/blob/main/CONTRIBUTING.md" href="https://github.com/heelago/advolog-en/blob/main/CONTRIBUTING.md">Contribute</a>
+        </div>
+        <p><a href="mailto:contact@h2eapps.com">contact@h2eapps.com</a></p>
+        <p><a data-coffee href="https://buymeacoffee.com/h2eapps">If it helped: buy me a coffee</a></p>
+        <p class="mono muted more-from">More from h2eapps</p>
+        <div class="links small">
+          <a href="https://h2eapps.com" target="_blank" rel="noopener">h2eapps.com</a>
+          <a href="https://read-for-real.web.app" target="_blank" rel="noopener">Read for Real</a>
+          <a href="https://h2earts.com" target="_blank" rel="noopener">h2earts.com</a>
+        </div>
+      </div>
+    </div>
   </div>
 </footer>
 

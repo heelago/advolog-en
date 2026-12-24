@@ -25,6 +25,7 @@ COUNTRY = {
         "It's free and answers at any hour. "
         "These are US numbers. Anywhere else, call your local emergency number."
     ),
+    "limit": f"In the US, {EMERGENCY} and {LIFELINE}.",
     "identifiers": (
         "Before you upload a document, crop or cover the name, date of birth, "
         "Social Security number, Medicare or insurance member ID, and any account "
@@ -42,6 +43,7 @@ REGIONS = {
     "us-crisis": COUNTRY["crisis_long"],
     "us-footer": COUNTRY["crisis_short"],
     "outside-us": COUNTRY["outside"],
+    "us-limit": COUNTRY["limit"],
     "us-identifiers": COUNTRY["identifiers"],
     "us-records": COUNTRY["records"],
 }

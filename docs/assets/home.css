@@ -119,3 +119,22 @@ html[data-scale="big"] :is(.lede,.family p:not(.byline)) {font-size:23px}
   .essentials a+a {margin-inline-start:8px}
   .essentials a+a::before {margin-inline-end:8px}
 }
+/* The sample page, three examples, and the closing sections. */
+.visit .prepfig img {height:auto}
+.visit .prepfig {margin-top:44px; background:white; border-style:solid; border-color:#decdb8}
+#wont {position:relative; overflow:hidden}
+#wont .wrap {position:relative}
+#examples .turn,#doctors .turn {justify-content:flex-start; text-align:start}
+.asks {list-style:none; padding:0; margin:0 0 18px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:22px}
+.asks li {display:flex; flex-direction:column; align-items:flex-start; background:white; border:1px solid #e6d7c6; border-radius:18px!important; padding:22px}
+.asks h3 {font-size:21px}
+.asks p {margin:10px 0 18px; line-height:1.52}
+.asks .btn {margin-top:auto; padding:9px 18px; border-radius:9px!important}
+#doctors .split {grid-template-columns:minmax(0,1fr) minmax(0,2fr); gap:clamp(18px,4vw,50px)}
+#doctors p:first-child {margin-top:0}
+.pair-links {display:flex; flex-wrap:wrap; gap:4px 28px}
+#made p {max-width:66ch}
+@media(max-width:780px) {
+  .asks {grid-template-columns:1fr; gap:14px}
+  #doctors .split {grid-template-columns:1fr}
+}

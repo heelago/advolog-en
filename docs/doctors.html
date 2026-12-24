@@ -4,44 +4,68 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="canonical" href="https://advolog-en.h2eapps.com/doctors.html">
-<title>For doctors</title>
+<title>For doctors: what the patient's page is</title>
+<meta name="description" content="A page to print with the prep sheet. It says what the patient is bringing and what the tool did not do.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Advolog">
+<meta property="og:title" content="For doctors: what the patient's page is">
+<meta property="og:description" content="A page to print with the prep sheet. It says what the patient is bringing and what the tool did not do.">
+<meta property="og:url" content="https://advolog-en.h2eapps.com/doctors.html">
+<meta property="og:image" content="https://advolog-en.h2eapps.com/assets/og-advolog-en.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The words &quot;What do you want to ask your doctor?&quot; beside a small figure in a terracotta coat holding one page.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="For doctors: what the patient's page is">
+<meta name="twitter:description" content="A page to print with the prep sheet. It says what the patient is bringing and what the tool did not do.">
+<meta name="twitter:image" content="https://advolog-en.h2eapps.com/assets/og-advolog-en.png">
+<meta name="twitter:image:alt" content="The words &quot;What do you want to ask your doctor?&quot; beside a small figure in a terracotta coat holding one page.">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js"></script>
 <link rel="stylesheet" href="assets/field-guide.css">
+<style>@page {size:letter; margin:0.75in}</style>
 <link rel="stylesheet" href="assets/navigation.css">
 <script defer src="assets/navigation.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+
 <header class="topbar">
   <div class="inner">
     <a class="brand" href="index.html" dir="ltr"><img src="assets/brand/mark.svg" alt="" width="33" height="33">Advolog</a>
     <nav class="topnav" aria-label="Main navigation">
       <a href="index.html">Home</a>
-      <a href="start.html">Start</a>
       <a href="gallery.html">Examples</a>
+      <a href="how.html">How it's built</a>
       <a href="why.html">Why</a>
+      <a href="start.html">Start</a>
       <a href="privacy.html">Privacy</a>
+      <a href="about.html">About</a>
     </nav>
     <div class="nav-tools">
+      <a class="other-edition" href="https://advolog.h2eapps.com">Hebrew</a>
+      <button id="scaleBtn" class="tbtn" type="button" aria-pressed="false" aria-label="Larger text">Aa</button>
       <details class="nav-more">
-        <summary aria-label="Current page is Doctors. More pages">Doctors</summary>
-        <nav aria-label="More pages">
-          <a href="guides.html">Setup guides</a>
-          <a href="agents.html">Personal agent</a>
-          <a href="form.html">Onboarding form</a>
-          <a href="censor.html">Redact documents</a>
-          <a href="doctors.html" aria-current="page">For doctors</a>
-          <strong>On the homepage</strong>
-          <a href="index.html#does">How it helps</a>
-          <a href="index.html#demo">Sample conversation</a>
-          <a href="index.html#starter">Copy the prompt</a>
+        <summary>Menu</summary>
+        <nav aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="gallery.html">Examples</a>
+          <a href="how.html">How it's built</a>
+          <a href="why.html">Why</a>
+          <a href="start.html">Start</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="about.html">About</a>
         </nav>
       </details>
     </div>
   </div>
 </header>
+
 <main id="main" class="wrap utility doctors">
 <div class="task-lead"><div>
 <h1>For doctors</h1>
@@ -51,17 +75,54 @@
 <li>The allergy line is always on top. "Not recorded" is written out, not omitted.</li>
 <li>An outside source is labeled: official sources, scientific publications, or patient reports. The tiers are not blended.</li>
 <li>The chat can explore possible explanations. On the visit sheet, a hypothesis appears only as a question with a reason and its source. Considered and set aside is a useful answer.</li>
-<li>The tool did not start, stop, or change a medicine, dose, timing, or food.</li>
+<li>The tool did not start, stop, or change a medication, dose, timing, or food.</li>
 <li>The tool does not send the page. The person who brings it decided to bring it.</li>
 </ul>
 <p>The shape draws on open ideas, not on an outcome claim: AHRQ QuestionBuilder, IHI Ask Me 3, the AMA symptom timeline, and OpenNotes on reading the record. Nothing here claims that a prepared patient gets a better clinical outcome.</p>
-
 </main>
+
 <footer>
   <div class="wrap">
-    <p class="crisisline">Crisis lines: <a href="tel:101">101</a> · ERAN <a href="tel:1201">1201</a> · <a href="https://sahar.org.il" rel="noopener">Sahar</a></p>
-    <p>This tool is not medical advice and not an emergency service.</p>
+    <div class="cols">
+      <div>
+        <p class="brand">Advolog</p>
+        <p>Free and open · none of your information reaches Advolog</p>
+        <p class="muted">This toolkit does not provide medical advice. It is not a substitute for professional medical care, and it will tell you the same thing itself.</p>
+        <p class="crisisline"><!-- facts:us-footer -->
+In the US: emergency <a href="tel:911">911</a> · Suicide &amp; Crisis Lifeline, call or text <a href="tel:988">988</a> · Poison Help <a href="tel:1-800-222-1222">1-800-222-1222</a>
+<!-- /facts:us-footer --></p>
+        <p class="outside"><!-- facts:outside-us -->
+These are US numbers. Anywhere else, call your local emergency number.
+<!-- /facts:outside-us --></p>
+        <p class="muted">This is the American edition. The Hebrew original is at <a href="https://advolog.h2eapps.com">advolog.h2eapps.com</a>.</p>
+      </div>
+      <div>
+        <p class="mono muted">License: MIT</p>
+        <div class="links small">
+          <a data-repo="" href="https://github.com/heelago/advolog-en">GitHub</a>
+          <a href="how.html">How it's built</a>
+          <a href="doctors.html">For doctors</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="gallery.html">Examples</a>
+          <a href="why.html">Why</a>
+          <a href="guides.html">Setup guides</a>
+          <a href="censor.html">Redaction tool</a>
+          <a href="about.html">About</a>
+          <a data-repo="/blob/main/CONTRIBUTING.md" href="https://github.com/heelago/advolog-en/blob/main/CONTRIBUTING.md">Contribute</a>
+        </div>
+        <p><a href="mailto:contact@h2eapps.com">contact@h2eapps.com</a></p>
+        <p><a data-coffee href="https://buymeacoffee.com/h2eapps">If it helped: buy me a coffee</a></p>
+        <p class="mono muted more-from">More from h2eapps</p>
+        <div class="links small">
+          <a href="https://h2eapps.com" target="_blank" rel="noopener">h2eapps.com</a>
+          <a href="https://read-for-real.web.app" target="_blank" rel="noopener">Read for Real</a>
+          <a href="https://h2earts.com" target="_blank" rel="noopener">h2earts.com</a>
+        </div>
+      </div>
+    </div>
   </div>
 </footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
