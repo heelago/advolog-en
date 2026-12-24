@@ -58,9 +58,6 @@ HEBREW_RE = re.compile("[\u0590-\u05ff]")
 # removes its files from this list. A name that ends with / covers a folder.
 HEBREW_PENDING = [
     "package/setup/platform-facts.md",
-    "CHANGELOG.md",
-    "CONTRIBUTING.md",
-    ".github/",
 ]
 
 # The one place Hebrew stays: the headings the dashboard still reads in an older
@@ -79,9 +76,6 @@ COUNTRY_PENDING = [
     "docs/start.html",
     "docs/why.html",
     "package/starter/starter-prompt.md",
-    "marketing/copy.md",
-    "CONTRIBUTING.md",
-    "README.md",
 ]
 
 # Whole files that stay byte for byte as they are in the Hebrew edition, at the
@@ -152,7 +146,7 @@ RECORD_FIXED_STRINGS = [
     "`mild` / `moderate` / `severe`",
 ]
 
-# Patient-facing surfaces. Contributor history is excluded on purpose.
+# Patient-facing surfaces, and the files a visitor to the repository meets.
 SCAN_DIRS = [
     ROOT / "package" / "skills",
     ROOT / "package" / "references",
@@ -162,6 +156,7 @@ SCAN_DIRS = [
     ROOT / "package" / "web",
     ROOT / "docs" / "download",
     ROOT / "marketing",
+    ROOT / ".github",
 ]
 SCAN_FILES = [
     ROOT / "package" / "core.md",
@@ -170,7 +165,7 @@ SCAN_FILES = [
     ROOT / "package" / "AGENTS.md",
     ROOT / "package" / "advolog-chatgpt-bundle.md",
     ROOT / "package" / "dashboard.html",
-    ROOT / "README.md",
+    *sorted(ROOT.glob("*.md")),
 ]
 SCAN_DOCS_HTML = list((ROOT / "docs").glob("*.html"))
 
@@ -197,7 +192,7 @@ def iter_scan_files() -> list[Path]:
         if not folder.exists():
             continue
         for path in folder.rglob("*"):
-            if path.is_file() and path.suffix in {".md", ".html", ".txt"}:
+            if path.is_file() and path.suffix in {".md", ".html", ".txt", ".yml"}:
                 found.append(path)
     for path in SCAN_DOCS_HTML:
         found.append(path)

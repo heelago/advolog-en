@@ -1,29 +1,27 @@
 ---
-name: "דיווח תקלה · Bug report"
-about: "משהו לא עובד — בהנחיות, בלוח, באתר או במדריכים. (Something broken in the prompts, dashboard, site, or guides.)"
-title: "[תקלה] "
+name: "Bug report"
+about: "Something is broken in the prompts, the dashboard, the site or the guides."
+title: "[Bug] "
 labels: bug
 ---
 
-<!-- חשוב, לפני הכול: בלי פרטים אישיים ובלי תוכן רפואי אמיתי.
-     תיאור התקלה מספיק; אם צריך דוגמה — להמציא אחת.
-     Privacy first: no personal details, no real medical content.
-     An invented example is always enough. -->
+<!-- Before anything else: no personal details and no real medical content.
+     Describing the problem is enough. If it needs an example, invent one. -->
 
-**איפה זה קרה** (מסמנים אחד):
-- [ ] שיחה — Claude
-- [ ] שיחה — ChatGPT
-- [ ] פרומפט הפתיחה (אפס־הורדות)
-- [ ] הלוח (`dashboard.html`)
-- [ ] האתר או המדריכים
-- [ ] אחר
+**Where it happened** (check one):
+- [ ] A chat in Claude
+- [ ] A chat in ChatGPT
+- [ ] The setup text from the site
+- [ ] The dashboard (`dashboard.html`)
+- [ ] The site or the guides
+- [ ] Somewhere else
 
-**מה קרה בפועל**
-<!-- מה עשיתם, מה קיבלתם. ציטוט קצר של הנוסח הבעייתי עוזר — אחרי שווידאתם שאין בו פרטים אישיים. -->
+**What happened**
+<!-- What you did and what you got. A short quote of the wording helps, once you've checked it has no personal details. -->
 
-**מה ציפיתם שיקרה**
+**What you expected**
 
-**אם זו תקלת בטיחות** (אבחנה, עצה טיפולית, ציטוט מומצא, ערבוב רובדי ראיות, טיפול לא נכון במצוקה):
-<!-- לכתוב כאן «תקלת בטיחות» — דיווחים כאלה מקבלים עדיפות. -->
+**If this is a safety problem** (a diagnosis, treatment advice, an invented citation, mixed source types, a wrong US fact, distress handled badly):
+<!-- Write "safety problem" here. These come first. -->
 
-**פרטים טכניים אם רלוונטי:** דפדפן/פלטפורמה, תאריך, שפה (עברית/English).
+**Technical details, if they matter:** browser or app, and the date.
