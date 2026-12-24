@@ -1,55 +1,35 @@
 <!doctype html>
 <!--
-  Advolog — landing (GitHub Pages root).
-  ══════════════════════════════════════════════════════════════════
-  COPY: based on landing-locked/landing-copy-he.md (default) and
-  landing-copy-v1.md (EN). The original line-for-line lock was superseded
-  by Heela's 2026-08-03 plain-language landing pass, logged in decisions.md.
-  Safety meaning and prominence remain locked. Earlier reconcile items:
-    · tier labels → the ruled set («מקורות רשמיים · פרסומים מדעיים ·
-      דיווחי מטופלים» / official sources · scientific publications ·
-      patient reports) in the demo footnote+tag, the FAQ, and the one
-      "won't do" line that names tiers (third instance flagged, not silent)
-    · starter placeholder → the real tested block (byte-verbatim)
-    · license footer placeholder → MIT (decided)
-    · coffee-cup glyph stripped from the footer line (design brief rejected-list: no emoji)
-    · demo A = real transcript of the canonical Noa run (landing-notes)
-  Structure follows the Hebrew file's section order (default language);
-  the "won't do" rows keep each language's own locked order.
-  «לרופאים» built from the landing-notes spec at Heela's direction.
-  Chrome additions (not copy): nav toggles, footer links to the form,
-  censor, and guides pages, and the #wont anchor under the hero line.
-  Pre-launch flips: assets/site.js ADV.{REPO_URL,CONTACT_EMAIL,COFFEE_URL},
-  the draft bar below, .github/ISSUE_TEMPLATE/config.yml contact URL.
-  ══════════════════════════════════════════════════════════════════
+  Advolog — landing (GitHub Pages root). Safety meaning and prominence are locked.
+  Blocks between embed, switch and facts markers are written by tools/build.py.
+  Site wiring: assets/site.js ADV.{REPO_URL,CONTACT_EMAIL,COFFEE_URL}.
 -->
-<html lang="he" dir="rtl" data-lang="he">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="canonical" href="https://advolog.h2eapps.com/">
-<title data-he="מתכוננים לתור אצל הרופא עם Advolog" data-en="Prepare for a doctor’s appointment with Advolog">מתכוננים לתור אצל הרופא עם Advolog</title>
-<meta name="description" content="Advolog היא ערכה חינמית ופתוחה שעוזרת לכם להכין דף אחד עם סיכום ושאלות לרופא. אתם בוחרים מה לשתף עם הצוות המטפל." data-he="Advolog היא ערכה חינמית ופתוחה שעוזרת לכם להכין דף אחד עם סיכום ושאלות לרופא. אתם בוחרים מה לשתף עם הצוות המטפל." data-en="Advolog is a free, open toolkit for preparing a one-page summary and questions for your doctor. You choose what to share with your care team.">
+<link rel="canonical" href="https://advolog-en.h2eapps.com/">
+<title>Prepare for a doctor’s appointment with Advolog</title>
+<meta name="description" content="Advolog is a free, open toolkit for preparing a one-page summary and questions for your doctor. You choose what to share with your care team.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Advolog">
-<meta property="og:title" content="מתכוננים לתור אצל הרופא עם Advolog">
-<meta property="og:description" content="Advolog היא ערכה חינמית ופתוחה שעוזרת לכם להכין דף אחד עם סיכום ושאלות לרופא. אתם בוחרים מה לשתף עם הצוות המטפל.">
-<meta property="og:url" content="https://advolog.h2eapps.com/">
-<meta property="og:image" content="https://advolog.h2eapps.com/assets/og-advolog-2.png">
+<meta property="og:title" content="Prepare for a doctor’s appointment with Advolog">
+<meta property="og:description" content="Advolog is a free, open toolkit for preparing a one-page summary and questions for your doctor. You choose what to share with your care team.">
+<meta property="og:url" content="https://advolog-en.h2eapps.com/">
+<meta property="og:image" content="https://advolog-en.h2eapps.com/assets/og-advolog-2.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Advolog. מה חשוב לכם לשאול את הרופא? ערכה חינמית ופתוחה להכנה לתור. אתם בוחרים מה לשתף. advolog.h2eapps.com">
-<meta property="og:locale" content="he_IL">
-<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image:alt" content="Advolog. What do you want to ask your doctor?">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="מתכוננים לתור אצל הרופא עם Advolog">
-<meta name="twitter:description" content="Advolog היא ערכה חינמית ופתוחה שעוזרת לכם להכין דף אחד עם סיכום ושאלות לרופא. אתם בוחרים מה לשתף עם הצוות המטפל.">
-<meta name="twitter:image" content="https://advolog.h2eapps.com/assets/og-advolog-2.png">
-<meta name="twitter:image:alt" content="Advolog. מה חשוב לכם לשאול את הרופא? ערכה חינמית ופתוחה להכנה לתור. אתם בוחרים מה לשתף. advolog.h2eapps.com">
+<meta name="twitter:title" content="Prepare for a doctor’s appointment with Advolog">
+<meta name="twitter:description" content="Advolog is a free, open toolkit for preparing a one-page summary and questions for your doctor. You choose what to share with your care team.">
+<meta name="twitter:image" content="https://advolog-en.h2eapps.com/assets/og-advolog-2.png">
+<meta name="twitter:image:alt" content="Advolog. What do you want to ask your doctor?">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js"></script>
 <link rel="stylesheet" href="assets/field-guide.css">
@@ -58,35 +38,34 @@
 <script defer src="assets/navigation.js"></script>
 </head>
 <body>
-<a class="skip" href="#main"><span class="he">דילוג לתוכן</span><span class="en">Skip to content</span></a>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="topbar">
   <div class="inner">
     <a class="brand" href="index.html" dir="ltr"><img src="assets/brand/mark.svg" alt="" width="33" height="33">Advolog</a>
-    <nav class="topnav" aria-label="ניווט ראשי" data-aria-he="ניווט ראשי" data-aria-en="Main navigation">
-      <a href="index.html" aria-current="page"><span class="he">בית</span><span class="en">Home</span></a>
-      <a href="start.html"><span class="he">מתחילים</span><span class="en">Start</span></a>
-      <a href="gallery.html"><span class="he">דוגמאות</span><span class="en">Examples</span></a>
-      <a href="why.html"><span class="he">למה</span><span class="en">Why</span></a>
-      <a href="privacy.html"><span class="he">פרטיות</span><span class="en">Privacy</span></a>
+    <nav class="topnav" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="start.html">Start</a>
+      <a href="gallery.html">Examples</a>
+      <a href="why.html">Why</a>
+      <a href="privacy.html">Privacy</a>
     </nav>
     <div class="nav-tools">
       <details class="nav-more">
-        <summary><span class="he">עוד</span><span class="en">More</span></summary>
-        <nav aria-label="עמודים נוספים" data-aria-he="עמודים נוספים" data-aria-en="More pages">
-          <a href="guides.html"><span class="he">מדריכי התקנה</span><span class="en">Setup guides</span></a>
-          <a href="agents.html"><span class="he">עוזר אישי</span><span class="en">Personal agent</span></a>
-          <a href="form.html"><span class="he">טופס פתיחה</span><span class="en">Onboarding form</span></a>
-          <a href="censor.html"><span class="he">צנזור מסמכים</span><span class="en">Redact documents</span></a>
-          <a href="doctors.html"><span class="he">לרופאות ולרופאים</span><span class="en">For doctors</span></a>
-          <strong><span class="he">בעמוד הבית</span><span class="en">On the homepage</span></strong>
-          <a href="#does"><span class="he">איך זה עוזר</span><span class="en">How it helps</span></a>
-          <a href="#demo"><span class="he">דוגמה מתוך שיחה</span><span class="en">Sample conversation</span></a>
-          <a href="#starter"><span class="he">הנחיה להעתקה</span><span class="en">Copy the prompt</span></a>
+        <summary>More</summary>
+        <nav aria-label="More pages">
+          <a href="guides.html">Setup guides</a>
+          <a href="agents.html">Personal agent</a>
+          <a href="form.html">Onboarding form</a>
+          <a href="censor.html">Redact documents</a>
+          <a href="doctors.html">For doctors</a>
+          <strong>On the homepage</strong>
+          <a href="#does">How it helps</a>
+          <a href="#demo">Sample conversation</a>
+          <a href="#starter">Copy the prompt</a>
         </nav>
       </details>
-      <button id="langBtn" class="tbtn" type="button">English</button>
-      <button id="scaleBtn" class="tbtn" type="button" aria-pressed="false" aria-label="טקסט גדול יותר" data-aria-he="טקסט גדול יותר" data-aria-en="Larger text">Aa</button>
+      <button id="scaleBtn" class="tbtn" type="button" aria-pressed="false" aria-label="Larger text">Aa</button>
     </div>
   </div>
 </header>
@@ -96,16 +75,16 @@
   <section class="intro">
     <div class="wrap">
       <div class="pitch">
-        <p class="byline"><span class="he">Advolog · ערכת AI חינמית בקוד פתוח</span><span class="en">Advolog · Free, open-source toolkit</span></p>
-        <h1><span class="he">מה חשוב לכם<br><em>לשאול את הרופא?</em></span><span class="en">What do you want<br><em>to ask your doctor?</em></span></h1>
-        <p class="lede"><span class="he">מוסיפים את ההנחיות של Advolog לצ׳אט שאתם כבר משתמשים בו. העוזרת שלכם שואלת שאלה אחת בכל פעם ומכינה איתכם דף אחד לתור.</span><span class="en">Add Advolog’s instructions to the AI chat you already use. Your assistant asks one question at a time and helps you prepare one page for your visit.</span></p>
+        <p class="byline">Advolog · Free, open-source toolkit</p>
+        <h1>What do you want<br><em>to ask your doctor?</em></h1>
+        <p class="lede">Add Advolog’s instructions to the AI chat you already use. Your assistant asks one question at a time and helps you prepare one page for your visit.</p>
         <div class="begin">
-          <a href="start.html" class="go"><span class="he">מתחילים ב־3 צעדים</span><span class="en">Get started</span><svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
-          <a href="gallery.html" class="browse"><span class="he">לדוגמאות</span><span class="en">Explore examples</span></a>
+          <a href="start.html" class="go">Get started<svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+          <a href="gallery.html" class="browse">Explore examples</a>
         </div>
         <div class="essentials">
-          <a href="#package"><span class="he">להורדת הערכה</span><span class="en">Download the kit</span></a>
-          <a href="#wont"><span class="he">מה העוזרת לא עושה</span><span class="en">What the assistant won’t do</span></a>
+          <a href="#package">Download the kit</a>
+          <a href="#wont">What the assistant won’t do</a>
         </div>
       </div>
       <div class="desk"><svg viewBox="0 0 590 376" aria-hidden="true" focusable="false"><use href="assets/home-art.svg#desk"/></svg></div>
@@ -115,13 +94,13 @@
   <section class="visit">
     <div class="wrap">
       <div class="topic">
-        <h2><span class="he">מה נכנס לדף אחד?</span><span class="en">What fits on one page?</span></h2>
-        <a href="#demo" class="turn"><span class="he">כך זה נראה בדוגמה</span><span class="en">From conversation to visit notes</span><svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        <h2>What fits on one page?</h2>
+        <a href="#demo" class="turn">From conversation to visit notes<svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
       </div>
       <ul>
-        <li><svg viewBox="0 0 96 72" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#art-calendar"/></svg><div><h3><span class="he">מה השתנה?</span><span class="en">What changed?</span></h3><p><span class="he">מתי זה התחיל, מה השתפר ומה עדיין מפריע לכם.</span><span class="en">When it began, what improved and what still bothers you.</span></p></div></li>
-        <li><svg viewBox="0 0 96 72" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#art-notes"/></svg><div><h3><span class="he">מה כבר ניסיתם?</span><span class="en">What have you tried?</span></h3><p><span class="he">מה עזר לכם, מה פחות ואיך הרגשתם אחר כך.</span><span class="en">What helped, what didn’t and how you felt afterwards.</span></p></div></li>
-        <li><svg viewBox="0 0 96 72" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#art-questions"/></svg><div><h3><span class="he">מה תרצו לשאול?</span><span class="en">What do you want to ask?</span></h3><p><span class="he">שאלה שחשוב לכם להספיק לשאול, גם אם התור קצר.</span><span class="en">The question you want to make time for, even in a short visit.</span></p></div></li>
+        <li><svg viewBox="0 0 96 72" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#art-calendar"/></svg><div><h3>What changed?</h3><p>When it began, what improved and what still bothers you.</p></div></li>
+        <li><svg viewBox="0 0 96 72" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#art-notes"/></svg><div><h3>What have you tried?</h3><p>What helped, what didn’t and how you felt afterwards.</p></div></li>
+        <li><svg viewBox="0 0 96 72" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#art-questions"/></svg><div><h3>What do you want to ask?</h3><p>The question you want to make time for, even in a short visit.</p></div></li>
       </ul>
     </div>
   </section>
@@ -130,10 +109,10 @@
     <div class="wrap">
       <div class="coffee"><svg viewBox="0 0 460 240" aria-hidden="true" focusable="false"><use href="assets/home-art.svg#coffee"/></svg></div>
       <div>
-        <p class="byline"><span class="he">כשמלווים הורה</span><span class="en">Caring for a parent</span></p>
-        <h2><span class="he">בין התורים של אמא,<br><em>מתגעגעים לקפה איתה.</em></span><span class="en">Between Mom’s appointments,<br><em>you miss having coffee with her.</em></span></h2>
-        <p><span class="he">בהסכמתה של אמא, מצרפים את הרשומה שלה. העוזרת שלכם מרכזת מה כל רופא אמר, אילו תרופות אמא לוקחת ומה היא רוצה לשאול בתור הבא.</span><span class="en">With her consent, attach her record. Your assistant brings together what each doctor said, the medicines she takes and the questions she wants to ask at her next visit.</span></p>
-        <a href="gallery.html#caregiving-02" class="turn"><span class="he">לדוגמה של הכנה משותפת</span><span class="en">See how to prepare together</span><svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+        <p class="byline">Caring for a parent</p>
+        <h2>Between Mom’s appointments,<br><em>you miss having coffee with her.</em></h2>
+        <p>With her consent, attach her record. Your assistant brings together what each doctor said, the medicines she takes and the questions she wants to ask at her next visit.</p>
+        <a href="gallery.html#caregiving-02" class="turn">See how to prepare together<svg aria-hidden="true" viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
       </div>
     </div>
   </section>
@@ -141,33 +120,27 @@
   <!-- ═══ 02 · What it's meant to do ═══ -->
   <section id="does">
     <div class="wrap">
-      <div class="shead"><h2><span class="he">איך Advolog עוזרת</span><span class="en">How Advolog helps</span></h2></div>
-      <p><span class="he">שישה דברים קונקרטיים שהערכה עוזרת לסדר לפני הביקור, אחריו וביניהם.</span><span class="en">Six concrete things the toolkit helps organize before a visit, after it, and in between.</span></p>
+      <div class="shead"><h2>How Advolog helps</h2></div>
+      <p>Six concrete things the toolkit helps organize before a visit, after it, and in between.</p>
       <div class="rows">
         <div class="row"><div class="ric"><svg viewBox="0 0 96 72" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#art-page"/></svg></div>
-          <h3><span class="he">ההיסטוריה שלכם נשארת שלכם.</span><span class="en">Keep your history yours.</span></h3>
-          <p class="muted"><span class="he">בגרסה המלאה התיעוד נשמר כקבצים פשוטים במחשב שלכם: ציר זמן, תרופות ותגובות, תורים ושאלות פתוחות. אפשר לפתוח אותם לבד ולעבור איתם בין פלטפורמות.</span>
-          <span class="en">In the full version, your record is kept as plain files on your computer: a timeline, medications and reactions, appointments, and open questions. You can open them yourself and move them between platforms.</span></p></div>
+          <h3>Keep your history yours.</h3>
+          <p class="muted">In the full version, your record is kept as plain files on your computer: a timeline, medications and reactions, appointments, and open questions. You can open them yourself and move them between platforms.</p></div>
         <div class="row"><div class="ric"><svg viewBox="0 0 96 72" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#art-calendar"/></svg></div>
-          <h3><span class="he">הכנה לתורים.</span><span class="en">Prepare you for appointments.</span></h3>
-          <p class="muted"><span class="he">דף הכנה של עמוד אחד מתוך מה שנאסף: מה השתנה מאז הביקור הקודם, אילו תרופות נלקחות ומה חשוב לכם שייענה. אפשר להכין אותו גם סמוך לתור.</span>
-          <span class="en">A one-page prep sheet from whatever you have collected: what changed since the last visit, which medications are being taken, and what you need answered. You can prepare it even shortly before a visit.</span></p></div>
+          <h3>Prepare you for appointments.</h3>
+          <p class="muted">A one-page prep sheet from whatever you have collected: what changed since the last visit, which medications are being taken, and what you need answered. You can prepare it even shortly before a visit.</p></div>
         <div class="row"><div class="ric"><svg viewBox="0 0 96 72" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#art-questions"/></svg></div>
-          <h3><span class="he">שאלות חדות יותר.</span><span class="en">Help you ask better questions.</span></h3>
-          <p class="muted"><span class="he">רשימה קצרה של שאלות ממוקדות, עם הסבר ליד כל שאלה. כשנוסף מידע ממקור חיצוני, סוג המקור מופיע לידו כדי שהרופא יוכל לשקול אותו במהירות.</span>
-          <span class="en">A short list of focused questions, with a reason beside each one. When outside information is included, its source type appears beside it so your doctor can assess it quickly.</span></p></div>
+          <h3>Help you ask better questions.</h3>
+          <p class="muted">A short list of focused questions, with a reason beside each one. When outside information is included, its source type appears beside it so your doctor can assess it quickly.</p></div>
         <div class="row"><div class="ric"><svg viewBox="0 0 96 72" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#art-notes"/></svg></div>
-          <h3><span class="he">גם כשאין כוח לסדר.</span><span class="en">Help when organizing is too much.</span></h3>
-          <p class="muted"><span class="he">אפשר להשאיר שורה אחת, להדביק הודעה או לצלם מסמך. Advolog שומרת את החומר כמו שהוא, ואפשר לסדר אותו יחד אחר כך.</span>
-          <span class="en">Leave one line, paste a message, or photograph a document. Advolog keeps the material as it is, and you can organize it together later.</span></p></div>
+          <h3>Help when organizing is too much.</h3>
+          <p class="muted">Leave one line, paste a message, or photograph a document. Advolog keeps the material as it is, and you can organize it together later.</p></div>
         <div class="row"><div class="ric"><svg viewBox="0 0 96 72" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#art-pair"/></svg></div>
-          <h3><span class="he">תמיכה במי שמלווה.</span><span class="en">Support the people doing the advocating.</span></h3>
-          <p class="muted"><span class="he">אפשר לתעד עבור אדם קרוב, עם שאלות פשוטות על הסכמה ועם זהירות מיוחדת במידע ששייך למישהו אחר.</span>
-          <span class="en">You can keep a record for someone close to you, with simple consent questions and extra care around information that belongs to another person.</span></p></div>
+          <h3>Support the people doing the advocating.</h3>
+          <p class="muted">You can keep a record for someone close to you, with simple consent questions and extra care around information that belongs to another person.</p></div>
         <div class="row"><div class="ric"><svg viewBox="0 0 96 72" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#art-rights-fund"/></svg></div>
-          <h3><span class="he">להתמצא במערכת הבריאות בישראל.</span><span class="en">Navigate the Israeli health system.</span></h3>
-          <p class="muted"><span class="he">הסברים מעשיים בעברית על קופות החולים, טופס 17, סל הבריאות, ועדות חריגים ואיך מבקשים עותק מהרשומה הרפואית.</span>
-          <span class="en">Practical explanations in Hebrew about the health funds, Form 17, the health basket, exception committees, and how to request a copy of your medical record.</span></p></div>
+          <h3>Navigate the Israeli health system.</h3>
+          <p class="muted">Practical explanations in Hebrew about the health funds, Form 17, the health basket, exception committees, and how to request a copy of your medical record.</p></div>
       </div>
     </div>
   </section>
@@ -189,23 +162,9 @@
 <path d="M -40 359.8 L -16 336.3 L 8 325.0 L 32 331.2 L 56 342.8 L 80 345.0 L 104 336.8 L 128 329.0 L 152 327.8 L 176 325.4 L 200 310.3 L 224 284.0 L 248 262.4 L 272 259.2 L 296 271.1 L 320 283.6 L 344 289.1 L 368 294.6 L 392 309.1 L 416 328.9 L 440 339.3 L 464 332.6 L 488 318.2 L 512 313.0 L 536 322.8 L 560 337.5 L 584 346.1 L 608 350.8 L 632 362.7 L 656 384.2 L 680 402.6 L 704 403.1 L 728 385.7" stroke="#C9A24B" stroke-opacity="0.35" stroke-width="1.1" fill="none"/>
 </svg></div>
     <div class="wrap" style="position:relative">
-      <div class="shead"><h2><span class="he">מה הכלי לא יעשה, ולמה</span><span class="en">What it won't do, and why</span></h2></div>
-      <div class="split"><div></div><p class="muted he" style="max-width:60ch">אלה לא הסתייגויות משפטיות. אלה החלטות תכנון, ולהכיר אותן זה חלק משימוש נכון בכלי.</p></div>
-
-      <!-- Hebrew rows, the Hebrew file's own order (crisis last) -->
-      <div class="rows he">
-        <div class="row"><span class="numlabel">א</span><h3>היא לא קובעת אבחנה.</h3><p class="muted">אם תשאלו מה יכול להסביר את התסמינים, העוזרת שלכם יכולה להציע גם אפשרויות שלא חשבתם עליהן. היא תסביר אילו פרטים מתאימים לכל אפשרות, מה עדיין לא ברור ומה כדאי לשאול את הרופא. היא לא רופאה ולא יכולה לקבוע או לשלול אבחנה.</p></div>
-        <div class="row"><span class="numlabel">ב</span><h3>היא לא תמליץ על טיפול.</h3><p class="muted">היא לעולם לא תציע להתחיל, להפסיק, להחליף או לשנות מינון של שום דבר. ההחלטות האלה שייכות למי שרואה את התמונה המלאה ומוסמך לכך.</p></div>
-        <div class="row"><span class="numlabel">ג</span><h3>מקור לא הופך טענה לנכונה.</h3><p class="muted">ליד כל טענה ממקור חיצוני מופיע מאיפה היא הגיעה: מקורות רשמיים, פרסומים מדעיים או דיווחי מטופלים. הסוגים אינם מתערבבים, ועדיין צריך לשקול את המידע עם איש מקצוע.</p></div>
-        <div class="row"><span class="numlabel">ד</span><h3>היא לא יכולה לגרום לרופא להקשיב.</h3><p class="muted">היא מעלה את הסיכוי שהדקות שיש לכם יוקדשו לדברים הנכונים. היא לא יכולה להבטיח את התוצאה, והעמוד הזה לא יעמיד פנים אחרת.</p></div>
-        <div class="row"><span class="numlabel">ה</span><h3>היא לא מעמידה פנים שבדקה מערכת מקצועית.</h3><p class="muted">אם נדרשת בדיקה במאגר מקצועי, היא אומרת זאת ומציעה לפנות לאיש מקצוע שיש לו גישה. תשובה של איש מקצוע אמיתי נשמרת עם השם והתאריך.</p></div>
-        <div class="row"><span class="numlabel">ו</span><h3>הפרטיות שלכם היא כמו בכל צ'אט AI, לא יותר ולא פחות.</h3><p class="muted">ל־Advolog אין שרת ואין חשבון, אבל השיחות נשמרות אצל Claude או ChatGPT לפי ההגדרות שלכם. הערכה עוזרת לכוון את ההגדרות ולצמצם מה שיוצא, ולא מבטיחה סודיות שאין לה. <a href="privacy.html">כל הפרטים</a>.</p></div>
-        <div class="row"><span class="numlabel">ז</span><h3>היא תטעה לפעמים.</h3><p class="muted">עוזרי AI טועים. זו עובדה על הטכנולוגיה וגם עיקרון תכנון כאן: בגלל זה כל פלט הוא שאלות והקשר לצוות המטפל, אף פעם לא מסקנות לפעול לפיהן.</p></div>
-        <div class="row crisis"><span class="numlabel" style="color:var(--crisis-dark)">ח</span><h3>היא לא שירות חירום.</h3><p class="muted">אם אתם או מישהו לידכם בסכנה מיידית, חייגו <strong><a href="tel:101">101</a></strong>. אם אתם צריכים מישהו לדבר איתו עכשיו: <strong>ער״ן, <a href="tel:1201">1201</a></strong>, או <strong><a href="https://sahar.org.il" target="_blank" rel="noopener">סה״ר</a></strong> (אונליין). מצב קליטה יכול לשמור את המידע שלכם גם בתקופה קשה, אבל כלי הוא לא מה שהרגעים האלה צריכים.</p></div>
-      </div>
-
-      <!-- English rows, the English file's own order (crisis third) -->
-      <div class="rows en">
+      <div class="shead"><h2>What it won't do, and why</h2></div>
+      <!-- Crisis row third. -->
+      <div class="rows">
         <div class="row"><span class="numlabel">A</span><h3>She cannot make a diagnosis.</h3><p class="muted">If you ask what might explain your symptoms, your assistant can suggest possibilities you haven’t considered. She can explain what fits, what remains uncertain and what to ask your doctor. She isn’t a doctor and can’t confirm or rule out a diagnosis.</p></div>
         <div class="row"><span class="numlabel">B</span><h3>It will not recommend treatment.</h3><p class="muted">It never suggests starting, stopping, switching, or re-dosing anything. Those calls belong to a clinician who can see your whole picture.</p></div>
         <div class="row crisis"><span class="numlabel" style="color:var(--crisis-dark)">C</span><h3>It is not a crisis service.</h3><p class="muted">If you or someone near you is in immediate danger, call <strong><a href="tel:101">101</a></strong>. If you need someone to talk to: <strong>ERAN, <a href="tel:1201">1201</a></strong>, or <strong><a href="https://sahar.org.il" target="_blank" rel="noopener">Sahar</a></strong> (online). Capture mode can hold your information through a bad period, but a tool is not what those moments call for.</p></div>
@@ -222,80 +181,32 @@
   <section class="onwhite" id="how">
     <div class="wrap">
       <details class="read-more">
-        <summary><svg viewBox="0 0 96 72" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#art-start"/></svg><span class="he">איך זה עובד</span><span class="en">How it works</span></summary>
+        <summary><svg viewBox="0 0 96 72" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#art-start"/></svg>How it works</summary>
       <div class="rows">
         <div class="row"><span class="numlabel">1</span>
-          <h3><span class="he">בוחרים איך להתחיל.</span><span class="en">Choose how to start.</span></h3>
-          <p class="muted"><span class="he">מדביקים הנחיה אחת. העוזרת מסבירה מה Advolog ושואלת כן אחד, רק לקריאת החבילה הציבורית. בכל דרך שפותחים את החבילה, היא מכוונת אל ההקמה הכי מתאימה. אם אין לה גישה לאינטרנט, מדביקים את ההנחיות ומעלים קובץ אחד. אין תוכנה להתקין ביד.</span>
-          <span class="en">Paste one instruction. The assistant explains what Advolog is and asks for one yes, only to read the public package. Whichever way you open the package, it guides you to the best available setup. If it cannot open the web, paste the instructions and upload one file. There is no software to install by hand.</span></p></div>
+          <h3>Choose how to start.</h3>
+          <p class="muted">Paste one instruction. The assistant explains what Advolog is and asks for one yes, only to read the public package. Whichever way you open the package, it guides you to the best available setup. If it cannot open the web, paste the instructions and upload one file. There is no software to install by hand.</p></div>
         <div class="row"><span class="numlabel">2</span>
-          <h3><span class="he">מתחילים בשיחה קצרה.</span><span class="en">Begin with a short conversation.</span></h3>
-          <p class="muted"><span class="he">שאלה אחת בכל פעם: בשביל מי התיעוד, מה קורה ומה הכי יעזור עכשיו. אפשר לדלג על כל שאלה.</span>
-          <span class="en">One question at a time: who the record is for, what is happening, and what would help most right now. You can skip any question.</span></p></div>
+          <h3>Begin with a short conversation.</h3>
+          <p class="muted">One question at a time: who the record is for, what is happening, and what would help most right now. You can skip any question.</p></div>
       </div>
       <div class="loopwrap">
         <div class="rows" style="border-top:none">
           <div class="row" style="border-top:1px solid var(--hair)"><span class="numlabel">3</span>
-            <h3><span class="he">קולטים, איך שנוח.</span><span class="en">Capture, your way.</span></h3>
-            <p class="muted"><span class="he">מספרים את הסיפור. מדביקים רשימת תרופות. מצלמים מסמך. או, ביום קשה, משאירים שורה אחת. היא מסדרת. אתם לא חייבים.</span>
-            <span class="en">Tell it your story. Paste a med list. Photograph the paperwork. Or, on a bad day, just leave a one-line note. It organizes; you don't have to.</span></p></div>
+            <h3>Capture, your way.</h3>
+            <p class="muted">Tell it your story. Paste a med list. Photograph the paperwork. Or, on a bad day, just leave a one-line note. It organizes; you don't have to.</p></div>
           <div class="row"><span class="numlabel">4</span>
-            <h3><span class="he">לפני תור.</span><span class="en">Before an appointment.</span></h3>
-            <p class="muted"><span class="he">מבקשים דף הכנה. עמוד אחד: מה השתנה, מה נלקח, ואילו שאלות שוות את זמן הרופא, עם נימוק צמוד.</span>
-            <span class="en">Ask for a prep sheet. One page: what changed, what's being taken, and the questions worth your doctor's time, with reasoning attached.</span></p></div>
+            <h3>Before an appointment.</h3>
+            <p class="muted">Ask for a prep sheet. One page: what changed, what's being taken, and the questions worth your doctor's time, with reasoning attached.</p></div>
           <div class="row"><span class="numlabel">5</span>
-            <h3><span class="he">אחרי, ובין לבין.</span><span class="en">After, and between.</span></h3>
-            <p class="muted"><span class="he">סיכום של שתי דקות קולט מה הרופא אמר, מה הוחלט ומה נשאר פתוח, כך שהתיעוד נשאר חי בין מטפלים, ושום דבר לא מתאפס כשמחליפים מטפל או מטפלת.</span>
-            <span class="en">A two-minute debrief captures what the doctor said, what was decided, and what's still open, so the record stays alive between providers, and nothing resets to zero when you switch.</span></p></div>
+            <h3>After, and between.</h3>
+            <p class="muted">A two-minute debrief captures what the doctor said, what was decided, and what's still open, so the record stays alive between providers, and nothing resets to zero when you switch.</p></div>
         </div>
       </div>
-      <!-- Phase-6 asset: the loop, drawn. Decorative twin of the rows above (hence aria-hidden);
-           bilingual inline SVG — the he/en groups ride the site's language toggle. -->
+      <!-- Phase-6 asset: the loop, drawn. Decorative twin of the rows above (hence aria-hidden); -->
       <figure class="flowfig" aria-hidden="true">
         <svg viewBox="0 0 1040 392" xmlns="http://www.w3.org/2000/svg" fill="none">
-          <g class="he" stroke-linecap="round" stroke-linejoin="round">
-            <g stroke-width="0.8" fill="none">
-              <path d="M 1070 -12.5 L 1045 -10.4 L 1020 -8.3 L 995 -6.3 L 970 -4.7 L 945 -3.6 L 920 -3 L 895 -2.9 L 870 -3.4 L 845 -4.2 L 820 -5.1 L 795 -6 L 770 -6.8 L 745 -7.3 L 720 -7.5 L 695 -7.4 L 670.2 -7.3 L 646.5 -8.5 L 623.3 -11.1 L 599.9 -14.8 L 575.8 -19.2 L 550.6 -23.7 L 524.3 -27.8 L 497.2 -30.8 L 469.8 -32.5 L 442.7 -32.7 L 416.3 -31.7 L 390.7 -29.6 L 366.1 -26.9 L 342.1 -24 L 318.4 -21.1 L 294.5 -18.6 L 270 -16.8 L 245 -15.3 L 220 -13.7 L 195 -12.2 L 170 -10.9 L 145 -9.9 L 120 -9.4 L 95 -9.2 L 70 -9.2 L 45 -9.4 L 20 -9.6 L -5 -9.7 L -30 -9.4" stroke="#16140F" stroke-opacity="0.2"></path>
-              <path d="M 1070 28.7 L 1045 26.1 L 1020 23.4 L 995 20.7 L 970 18.2 L 945 16 L 920 14.1 L 895 12.8 L 870 11.9 L 845 11.5 L 820 11.5 L 795 11.8 L 770 12.3 L 745 12.9 L 720 13.5 L 695.1 13.8 L 671.5 12.5 L 648.9 9.3 L 626.4 4.5 L 603.3 -1.4 L 579 -7.9 L 553.2 -14.2 L 526.1 -19.7 L 498.1 -23.6 L 469.7 -25.6 L 441.8 -25.6 L 414.8 -24 L 388.8 -21.1 L 364 -17.4 L 340.1 -13.2 L 316.7 -8.9 L 293.4 -4.7 L 269.7 -1.1 L 245 2 L 220 5.2 L 195 8.7 L 170 12.4 L 145 16 L 120 19.4 L 95 22.5 L 70 25.1 L 45 27 L 20 28.3 L -5 29 L -30 29" stroke="#16140F" stroke-opacity="0.19"></path>
-              <path d="M 1070 33.4 L 1045 34.8 L 1020 36.3 L 995 37.4 L 970 38.2 L 945 38.4 L 920 37.9 L 895 36.8 L 870 35.1 L 845 33.1 L 820 30.8 L 795 28.5 L 770 26.5 L 745 24.9 L 720 24 L 695.4 23.5 L 672.5 22.2 L 650.8 19.9 L 629.5 16.6 L 607.8 12.5 L 584.8 7.7 L 559.7 2.6 L 531.9 -1.9 L 501.6 -4.9 L 469.4 -5.4 L 437 -2.9 L 406 2.1 L 377.6 8.8 L 352.1 16.1 L 329.1 22.9 L 307.7 28.7 L 287 33.3 L 266.1 36.5 L 244 38.5 L 220 39.2 L 195 39.9 L 170 41.3 L 145 43.3 L 120 45.6 L 95 48.3 L 70 50.9 L 45 53.3 L 20 55.2 L -5 56.5 L -30 57" stroke="#16140F" stroke-opacity="0.17"></path>
-              <path d="M 1070 63.4 L 1045 62.7 L 1020 62.2 L 995 61.9 L 970 61.8 L 945 62 L 920 62.6 L 895 63.4 L 870 64.6 L 845 66 L 820 67.7 L 795 69.6 L 770 71.5 L 745 73.4 L 721.2 74.6 L 700.2 73.9 L 681.2 71.2 L 662.9 66.4 L 644.4 59.6 L 624.2 50.8 L 601.3 40.4 L 574.2 29.3 L 542.6 19.1 L 506.8 11.7 L 469 8.7 L 432.1 10.6 L 398.7 16.2 L 369.5 23.8 L 344.3 31.7 L 322.2 39.2 L 302.1 45.6 L 282.8 50.6 L 263.2 54.3 L 242.5 56.5 L 219.8 57.3 L 195 57.1 L 170 57.2 L 145 57.7 L 120 58.5 L 95 59.6 L 70 61 L 45 62.4 L 20 63.9 L -5 65.4 L -30 66.8" stroke="#C9A24B" stroke-opacity="0.19"></path>
-              <path d="M 1070 113.1 L 1045 114.9 L 1020 116.5 L 995 117.7 L 970 118.5 L 945 118.8 L 920 118.5 L 895 117.8 L 870 116.5 L 845 114.8 L 820 112.7 L 795 110.4 L 770 108 L 745.3 105.4 L 723.2 101.7 L 703.5 96.8 L 685.3 90.6 L 667.8 82.9 L 649.7 73.8 L 630.1 63.3 L 607.5 51.6 L 580.5 39.5 L 548.1 28.1 L 510.2 19.9 L 468.6 17.2 L 427.4 21 L 390.3 29.8 L 359 41.1 L 333.2 52.5 L 311.7 62.7 L 292.9 71 L 275.3 77.4 L 257.8 81.9 L 239.2 84.6 L 218.6 85.7 L 195 85.1 L 170 84.2 L 145 83.5 L 120 83.3 L 95 83.5 L 70 84.3 L 45 85.5 L 20 87.2 L -5 89.3 L -30 91.7" stroke="#16140F" stroke-opacity="0.13"></path>
-              <path d="M 1070 139 L 1045 136 L 1020 133.2 L 995 130.7 L 970 128.7 L 945 127.2 L 920 126.3 L 895 126 L 870 126.2 L 845 126.9 L 820 127.9 L 795 129 L 770 130.2 L 746 131.1 L 725.5 130.7 L 708 128.9 L 692.4 125.6 L 677.8 120.6 L 663.2 113.7 L 647.3 104.6 L 628.5 93 L 604.3 78.7 L 571.5 62.3 L 525.6 47.1 L 467.1 41.5 L 408 52 L 361.7 72.4 L 329.2 93.1 L 306.1 110.4 L 288.3 123.8 L 273.5 133.9 L 259.9 141.2 L 246.1 146.2 L 231.2 149.1 L 214.1 150.3 L 193.9 150 L 170 148.2 L 145 145.7 L 120 142.9 L 95 140 L 70 137.2 L 45 134.6 L 20 132.3 L -5 130.5 L -30 129.2" stroke="#16140F" stroke-opacity="0.1"></path>
-              <path d="M 1070 173 L 1045 174 L 1020 175 L 995 175.9 L 970 176.8 L 945 177.7 L 920 178.4 L 895 179.1 L 870 179.6 L 845 180.1 L 820 180.4 L 795 180.7 L 770 180.9 L 747.3 180.9 L 728.5 180.5 L 712.7 179.7 L 699.1 178.4 L 687 176.6 L 675.4 174.1 L 663.7 170.8 L 650.7 165.9 L 635.3 158.4 L 614.7 145 L 577.6 115.4 L 458.4 76.9 L 355.3 127 L 323.3 155.5 L 304.4 168.6 L 289.8 175.8 L 277.4 180.3 L 266 183.1 L 254.6 184.8 L 242.5 185.7 L 228.7 185.9 L 212.6 185.6 L 193.3 184.8 L 170 183.5 L 145 181.9 L 120 180.3 L 95 178.7 L 70 177 L 45 175.5 L 20 174.1 L -5 172.9 L -30 171.9" stroke="#16140F" stroke-opacity="0.07"></path>
-              <path d="M 1070 230.5 L 1045 229.6 L 1020 228.9 L 995 228.6 L 970 228.7 L 945 229.3 L 920 230.5 L 895 232 L 870 234 L 845 236.1 L 820 238.4 L 795 240.5 L 770 242.4 L 747.1 244.2 L 727.9 246.1 L 711.7 248.1 L 697.6 250.2 L 685.1 252.3 L 673.2 254.6 L 661.2 257.3 L 648 260.6 L 632.4 265.6 L 612 275 L 576.7 298 L 457 333.2 L 348.5 270.3 L 319.8 240 L 302.4 227.5 L 288.5 221.3 L 276.5 218.1 L 265.3 216.6 L 254.1 216.1 L 242.1 216.2 L 228.4 216.7 L 212.4 217.4 L 193.2 218.1 L 170 218.7 L 145 219 L 120 218.9 L 95 218.3 L 70 217.2 L 45 215.6 L 20 213.8 L -5 211.7 L -30 209.5" stroke="#16140F" stroke-opacity="0.08"></path>
-              <path d="M 1070 273.5 L 1045 274.3 L 1020 274.5 L 995 274 L 970 272.6 L 945 270.5 L 920 267.7 L 895 264.3 L 870 260.6 L 845 256.8 L 820 253.3 L 795 250.3 L 770 248 L 747 246.9 L 727.8 247.4 L 711.5 249.6 L 697.3 253.7 L 684 259.8 L 670.7 268.2 L 656.2 279.2 L 638.6 293.5 L 615.5 311.5 L 582.3 333.4 L 532.6 355.2 L 466.5 364.5 L 402.7 352.9 L 356.7 331.8 L 326 312.2 L 304.3 296.8 L 287.5 285.4 L 273.3 277.2 L 260.1 271.7 L 246.5 268.5 L 231.6 267.1 L 214.5 267.4 L 194.1 269.1 L 170 272 L 145 275.1 L 120 278 L 95 280.4 L 70 282.1 L 45 282.9 L 20 282.7 L -5 281.6 L -30 279.5" stroke="#16140F" stroke-opacity="0.11"></path>
-              <path d="M 1070 288.5 L 1045 287.1 L 1020 286 L 995 285.3 L 970 285.1 L 945 285.3 L 920 285.9 L 895 286.9 L 870 288.3 L 845 290 L 820 291.9 L 795 294 L 770 296.2 L 745.5 298.4 L 723.9 301.7 L 704.8 306.3 L 687.3 312.2 L 670.5 319.5 L 653.3 328.3 L 634.6 338.7 L 612.8 350.6 L 586.3 363.5 L 553.3 376 L 513.4 385.5 L 468.3 388.5 L 423.3 383.5 L 383.6 372.2 L 351.3 358.4 L 325.6 344.9 L 304.7 333.2 L 286.7 323.6 L 270.3 316.3 L 253.9 311 L 236.6 307.6 L 217.2 306 L 194.9 306 L 170 307.1 L 145 308.2 L 120 309.3 L 95 310.2 L 70 310.8 L 45 311.2 L 20 311.2 L -5 310.8 L -30 310" stroke="#16140F" stroke-opacity="0.14"></path>
-              <path d="M 1070 334.4 L 1045 336.4 L 1020 338.1 L 995 339.4 L 970 340.2 L 945 340.6 L 920 340.6 L 895 340.1 L 870 339.3 L 845 338.2 L 820 336.9 L 795 335.6 L 770 334.4 L 745 333.2 L 721.5 333.1 L 700.7 334.9 L 681.6 338.7 L 663.2 344.5 L 644.5 352.2 L 624.1 361.6 L 601 372.2 L 574 383.1 L 542.5 392.9 L 507 399.8 L 468.9 402 L 431.1 398.9 L 396 391.3 L 365.1 380.9 L 338.6 369.5 L 315.7 358.2 L 295.4 348 L 276.7 339.4 L 258.3 332.4 L 239.2 327.3 L 218.4 324.1 L 195 322.8 L 170 322.7 L 145 323.1 L 120 324 L 95 325.3 L 70 327 L 45 329 L 20 331.2 L -5 333.5 L -30 335.7" stroke="#C9A24B" stroke-opacity="0.19"></path>
-              <path d="M 1070 368.1 L 1045 366.5 L 1020 365.1 L 995 364.1 L 970 363.3 L 945 362.8 L 920 362.6 L 895 362.5 L 870 362.5 L 845 362.3 L 820 361.9 L 795 361.2 L 770 360.1 L 745 358.5 L 720.3 356.7 L 698 356.3 L 677.7 357.5 L 658.6 360.6 L 639.5 365.5 L 619.2 372.2 L 596.5 380.3 L 570.3 389.2 L 539.9 397.6 L 505.5 403.7 L 469.1 405.9 L 433.1 403.8 L 400 398.2 L 370.9 390.7 L 345.5 382.5 L 323.1 374.8 L 302.6 368 L 283 362.4 L 263.3 358.2 L 242.5 355.4 L 219.8 354.2 L 195 354.2 L 170 354.2 L 145 354.4 L 120 354.9 L 95 355.6 L 70 356.8 L 45 358.4 L 20 360.4 L -5 362.6 L -30 365" stroke="#16140F" stroke-opacity="0.17"></path>
-              <path d="M 1070 377.7 L 1045 377.4 L 1020 377.1 L 995 376.7 L 970 376.2 L 945 375.6 L 920 374.9 L 895 374.1 L 870 373.3 L 845 372.6 L 820 371.8 L 795 371.2 L 770 370.7 L 745 370.4 L 720 370.3 L 696.5 371.5 L 674.7 374.7 L 653.6 379.6 L 632.3 386.1 L 610 393.7 L 585.9 401.8 L 559.5 409.7 L 530.9 416.4 L 500.6 421 L 469.5 423 L 438.9 422.1 L 409.7 418.9 L 382.5 414.1 L 357.4 408.5 L 334.1 402.9 L 311.9 397.8 L 290.2 393.8 L 268.1 391 L 244.8 389.6 L 220 389.6 L 195 389.5 L 170 389.4 L 145 389.3 L 120 389.1 L 95 389 L 70 388.9 L 45 388.8 L 20 388.9 L -5 389.1 L -30 389.3" stroke="#16140F" stroke-opacity="0.19"></path>
-              <path d="M 1070 394.3 L 1045 393.8 L 1020 393.9 L 995 394.6 L 970 396 L 945 398.1 L 920 400.6 L 895 403.5 L 870 406.5 L 845 409.6 L 820 412.4 L 795 414.9 L 770 416.8 L 745 418 L 720 418.5 L 695 418.3 L 670.3 417.7 L 646.8 417.9 L 623.9 419.3 L 601.1 421.5 L 577.6 424.4 L 552.8 427.6 L 526.4 430.4 L 498.5 432.1 L 469.7 432.2 L 440.7 430.5 L 412.4 427.1 L 385.7 422.6 L 360.7 417.7 L 337.2 413 L 314.6 409.3 L 292.2 406.8 L 269.3 405.6 L 245 406 L 220 406.7 L 195 406.8 L 170 406.5 L 145 405.5 L 120 404.1 L 95 402.3 L 70 400.1 L 45 397.9 L 20 395.7 L -5 393.7 L -30 392.1" stroke="#16140F" stroke-opacity="0.2"></path>
-            </g>
-            <path d="M 1040 310 L 1029.4 309.2 L 1018.6 308.3 L 1007.9 307.5 L 997.1 306.5 L 986.3 305.6 L 975.5 304.6 L 964.7 303.7 L 953.9 302.6 L 943.2 301.6 L 932.5 300.5 L 921.8 299.4 L 911.2 298.2 L 900.8 297 L 890.4 295.8 L 880.1 294.5 L 869.9 293.2 L 859.9 291.9 L 850 290.5 L 840.3 289.1 L 830.8 287.6 L 821.4 286.1 L 812.3 284.6 L 803.4 283 L 794.7 281.4 L 786.2 279.7 L 778 278 L 770.4 276.5 L 763 274.5 L 755.9 272 L 749.1 268.9 L 742.5 265.4 L 736.1 261.5 L 729.9 257.2 L 724 252.5 L 718.1 247.5 L 712.5 242.2 L 707 236.5 L 701.5 230.6 L 696.2 224.5 L 691 218.2 L 685.9 211.8 L 680.8 205.1 L 675.7 198.4 L 670.6 191.6 L 665.6 184.8 L 660.5 177.9 L 655.4 171 L 650.2 164.2 L 645 157.4 L 639.7 150.7 L 634.2 144.1 L 628.7 137.7 L 623 131.4 L 617.2 125.4 L 611.1 119.6 L 604.9 114.1" stroke="#16140F" stroke-width="1.4"></path>
-            <path d="M 604.9 114.1 L 597.3 109.6 L 589.4 105.3 L 581.2 101.4 L 572.8 97.7 L 564.2 94.4 L 555.4 91.3 L 546.4 88.6 L 537.3 86.3 L 528.1 84.2 L 518.8 82.6 L 509.5 81.2 L 500.1 80.2 L 490.7 79.6 L 481.3 79.2 L 472 79.3 L 462.8 79.7 L 453.6 80.4 L 444.6 81.5 L 435.7 82.9 L 427 84.7 L 418.5 86.7 L 410.2 89.1 L 402.1 91.8 L 394.3 94.8 L 386.8 98.1 L 379.6 101.7 L 372.7 105.6 L 366.1 109.7 L 359.8 114.1 L 354 118.7 L 348.5 123.5 L 343.4 128.6 L 338.6 133.8 L 334.3 139.2 L 330.4 144.8 L 326.9 150.5 L 323.9 156.4 L 321.3 162.4 L 319.1 168.4 L 317.4 174.6 L 316.1 180.8 L 315.2 187.1 L 314.8 193.4 L 314.8 199.7 L 315.3 206 L 316.2 212.3 L 317.5 218.5 L 319.2 224.7 L 321.4 230.8 L 323.9 236.9 L 326.8 242.8 L 330.1 248.6 L 333.7 254.3 L 337.7 259.8 L 342.1 265.1 L 346.7 270.3 L 351.7 275.3 L 357 280 L 362.5 284.6 L 368.2 288.9 L 374.3 293 L 380.5 296.8 L 386.9 300.3 L 393.5 303.6 L 400.3 306.6 L 407.2 309.4 L 414.2 311.8 L 421.3 313.9 L 428.5 315.8 L 435.7 317.3 L 443 318.5 L 450.3 319.4 L 457.5 320 L 464.8 320.3 L 472 320.2 L 479.1 319.9 L 486.2 319.2 L 493.1 318.2 L 500 317 L 506.7 315.4 L 513.2 313.5 L 519.5 311.4 L 525.7 308.9 L 531.7 306.2 L 537.4 303.3 L 542.9 300 L 548.2 296.5 L 553.2 292.8 L 557.9 288.9 L 562.3 284.7 L 566.5 280.4 L 570.3 275.8 L 573.9 271.1 L 577.1 266.2 L 580 261.2 L 582.6 256 L 584.9 250.8 L 586.8 245.4 L 588.4 239.9 L 589.6 234.3 L 590.6 228.7 L 591.1 223.1 L 591.4 217.4 L 591.3 211.7 L 590.9 206 L 590.2 200.3 L 589.1 194.7 L 587.8 189.1 L 586.1 183.6 L 584.1 178.1 L 581.9 172.8 L 579.3 167.5 L 576.5 162.4 L 573.5 157.4 L 570.2 152.6 L 566.6 147.9 L 562.8 143.4 L 558.8 139 L 554.7 134.9 L 550.3 131 L 545.7 127.3 L 541 123.8 L 536.2 120.6 L 531.2 117.6 L 526.1 114.8 L 520.9 112.3 L 515.6 110.1 L 510.3 108.1 L 504.9 106.4 L 499.4 105 L 493.9 103.8 L 488.4 103 L 482.9 102.4 L 477.5 102.1 L 472 102" stroke="#16140F" stroke-width="1.4"></path>
-            <circle cx="472" cy="206" r="104" stroke="#16140F" stroke-width="1.4"></circle>
-            <circle cx="943.2" cy="301.6" r="3" fill="#16140F" stroke="none"></circle>
-            <circle cx="778" cy="278" r="3" fill="#16140F" stroke="none"></circle>
-            <circle cx="472" cy="102" r="3" fill="#16140F" stroke="none"></circle>
-            <circle cx="369.6" cy="187.9" r="3" fill="#16140F" stroke="none"></circle>
-            <circle cx="498.9" cy="306.5" r="3" fill="#16140F" stroke="none"></circle>
-            <path d="M 369.6 187.9 L 363.5 187.2 L 357.3 186.4 L 351 185.3 L 344.5 184.1 L 337.8 182.8 L 331.1 181.3 L 324.2 179.6 L 317.2 177.7 L 310 175.7 L 302.8 173.4 L 295.5 171 L 288.2 168.5 L 280.7 165.7 L 273.2 162.7 L 265.6 159.6 L 258 156.3 L 250.4 152.7 L 242.7 149 L 235 145 L 227.2 140.9 L 219.5 136.5 L 211.8 132 L 204.1 127.2 L 196.4 122.2 L 188.7 117 L 181.1 111.5 L 173.5 105.9 L 166 100" stroke="#C9A24B" stroke-width="1.4"></path>
-            <path d="M 166 52 L 114 52 L 96 70 L 96 144 L 166 144 L 166 52" stroke="#16140F" stroke-width="1.4" fill="none"></path>
-            <path d="M 114 52 L 114 70 L 96 70" stroke="#16140F" stroke-width="1.4" fill="none"></path>
-            <path d="M 153 94 L 123 94" stroke="#16140F" stroke-opacity="0.42" stroke-width="1.2"></path>
-            <path d="M 153 107 L 109 107" stroke="#16140F" stroke-opacity="0.42" stroke-width="1.2"></path>
-            <path d="M 153 120 L 109 120" stroke="#16140F" stroke-opacity="0.42" stroke-width="1.2"></path>
-            <path d="M 153 133 L 129 133" stroke="#16140F" stroke-opacity="0.42" stroke-width="1.2"></path>
-            <path d="M 153 80 L 137 80" stroke="#C9A24B" stroke-width="1.4"></path>
-            <text x="943.2" y="335.6" text-anchor="middle" stroke="none"><tspan fill="#7E5D18" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" direction="ltr">1</tspan><tspan fill="#16140F" font-size="17" font-weight="600"> · בוחרים התחלה</tspan></text>
-            <text x="778" y="312" text-anchor="middle" stroke="none"><tspan fill="#7E5D18" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" direction="ltr">2</tspan><tspan fill="#16140F" font-size="17" font-weight="600"> · שיחה קצרה</tspan></text>
-            <text x="472" y="44" text-anchor="middle" stroke="none"><tspan fill="#7E5D18" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" direction="ltr">3</tspan><tspan fill="#16140F" font-size="17" font-weight="600"> · קולטים, איך שנוח</tspan></text>
-            <text x="296" y="258" text-anchor="end" stroke="none"><tspan fill="#7E5D18" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" direction="ltr">4</tspan><tspan fill="#16140F" font-size="17" font-weight="600"> · לפני תור</tspan></text>
-            <text x="540" y="358" text-anchor="middle" stroke="none"><tspan fill="#7E5D18" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" direction="ltr">5</tspan><tspan fill="#16140F" font-size="17" font-weight="600"> · אחרי, ובין לבין</tspan></text>
-            <text x="472" y="200" text-anchor="middle" direction="ltr" fill="#7E5D18" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12.5" letter-spacing=".08em" stroke="none">3–5</text>
-            <text x="472" y="226" text-anchor="middle" fill="#57503F" font-size="13.5" stroke="none">חוזרים לפי הצורך</text>
-            <text x="131" y="176" text-anchor="middle" fill="#57503F" font-size="13.5" stroke="none">דף הכנה, עמוד אחד</text>
-          </g>
-          <g class="en" stroke-linecap="round" stroke-linejoin="round" font-family="Inter, Arial, sans-serif">
+          <g stroke-linecap="round" stroke-linejoin="round" font-family="Inter, Arial, sans-serif">
             <g stroke-width="0.8" fill="none">
               <path d="M -30 -12.5 L -5 -10.4 L 20 -8.3 L 45 -6.3 L 70 -4.7 L 95 -3.6 L 120 -3 L 145 -2.9 L 170 -3.4 L 195 -4.2 L 220 -5.1 L 245 -6 L 270 -6.8 L 295 -7.3 L 320 -7.5 L 345 -7.4 L 369.8 -7.3 L 393.5 -8.5 L 416.7 -11.1 L 440.1 -14.8 L 464.2 -19.2 L 489.4 -23.7 L 515.7 -27.8 L 542.8 -30.8 L 570.2 -32.5 L 597.3 -32.7 L 623.7 -31.7 L 649.3 -29.6 L 673.9 -26.9 L 697.9 -24 L 721.6 -21.1 L 745.5 -18.6 L 770 -16.8 L 795 -15.3 L 820 -13.7 L 845 -12.2 L 870 -10.9 L 895 -9.9 L 920 -9.4 L 945 -9.2 L 970 -9.2 L 995 -9.4 L 1020 -9.6 L 1045 -9.7 L 1070 -9.4" stroke="#16140F" stroke-opacity="0.2"></path>
               <path d="M -30 28.7 L -5 26.1 L 20 23.4 L 45 20.7 L 70 18.2 L 95 16 L 120 14.1 L 145 12.8 L 170 11.9 L 195 11.5 L 220 11.5 L 245 11.8 L 270 12.3 L 295 12.9 L 320 13.5 L 344.9 13.8 L 368.5 12.5 L 391.1 9.3 L 413.6 4.5 L 436.7 -1.4 L 461 -7.9 L 486.8 -14.2 L 513.9 -19.7 L 541.9 -23.6 L 570.3 -25.6 L 598.2 -25.6 L 625.2 -24 L 651.2 -21.1 L 676 -17.4 L 699.9 -13.2 L 723.3 -8.9 L 746.6 -4.7 L 770.3 -1.1 L 795 2 L 820 5.2 L 845 8.7 L 870 12.4 L 895 16 L 920 19.4 L 945 22.5 L 970 25.1 L 995 27 L 1020 28.3 L 1045 29 L 1070 29" stroke="#16140F" stroke-opacity="0.19"></path>
@@ -339,10 +250,10 @@
           </g>
         </svg>
       </figure>
-      <p class="looplabel"><span class="he">אחר כך חוזרים לפי הצורך על שלבים 3–5, כל עוד זה מועיל. התיעוד גדל; ההכנה מתקצרת.</span><span class="en">Three, four, five, again, for as long as it's useful. The record grows; the prep gets faster.</span></p>
+      <p class="looplabel">Three, four, five, again, for as long as it's useful. The record grows; the prep gets faster.</p>
       <figure class="shot screen" style="border-style:solid">
-        <img src="img/dashboard-board.png" alt="הלוח אחרי חיבור: פס האלרגיות למעלה, שאלות פתוחות, תרופות, ציר הזמן ותיבת הקליטה" width="1280" loading="lazy">
-        <figcaption class="small"><span class="he">הלוח אחרי חיבור, הרשומות במקום אחד, האלרגיות תמיד למעלה. הלוח מיועד למחשב · <a href="guides.html#dashboard">מדריך הלוח</a></span><span class="en">The dashboard after connecting, the records in one place, allergies always on top. Made for a computer · <a href="guides.html#dashboard">the dashboard guide</a></span></figcaption>
+        <img src="img/dashboard-board.png" alt="The dashboard after connecting: the allergies strip on top, open questions, medications, the timeline and the inbox" width="1280" loading="lazy">
+        <figcaption class="small">The dashboard after connecting, the records in one place, allergies always on top. Made for a computer · <a href="guides.html#dashboard">the dashboard guide</a></figcaption>
       </figure>
       </details>
     </div>
@@ -352,38 +263,33 @@
   <section>
     <div class="wrap">
       <details class="read-more">
-        <summary><svg viewBox="0 0 96 72" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#art-board"/></svg><span class="he">חמישה מצבים מוכרים</span><span class="en">Five familiar situations</span></summary>
-      <p><span class="he">כמה רגעים מוכרים שבהם התיעוד והשאלות חוסכים שחזור מהזיכרון.</span><span class="en">A few familiar moments where a clear record and questions save you from rebuilding from memory.</span></p>
+        <summary><svg viewBox="0 0 96 72" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#art-board"/></svg>Five familiar situations</summary>
+      <p>A few familiar moments where a clear record and questions save you from rebuilding from memory.</p>
       <div class="paths">
         <div class="path">
           <div class="glyph"><svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 24V14c0-6 4-10 10-10h10"/><path d="M4 14h10c6 0 10-4 10-10" opacity=".45"/><path d="M20 8l4-4-4-4" transform="translate(0,4)" opacity="0"/></svg></div>
-          <h3><span class="he">כשהבעיה עדיין לא ברורה</span><span class="en">When the problem is still unclear</span></h3>
-          <p class="muted small"><span class="he">מסדרים ציר זמן ברור של מה קרה, מה כבר נבדק, מה נוסה ומה השתנה, כדי שהרופא יוכל לראות את התמונה במהירות.</span>
-          <span class="en">Build a clear timeline of what happened, what was checked, what was tried, and what changed, so a doctor can see the picture quickly.</span></p>
+          <h3>When the problem is still unclear</h3>
+          <p class="muted small">Build a clear timeline of what happened, what was checked, what was tried, and what changed, so a doctor can see the picture quickly.</p>
         </div>
         <div class="path">
           <div class="glyph"><svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 18c4 0 4-8 8-8s4 8 8 8 4-8 8-8"/></svg></div>
-          <h3><span class="he">למעקב לאורך זמן</span><span class="en">For care over time</span></h3>
-          <p class="muted small"><span class="he">שומרים היסטוריה רציפה של שינויים, תרופות, תגובות ותורים, כך שמטפל חדש לא צריך להתחיל את הסיפור מאפס.</span>
-          <span class="en">Keep a continuous history of changes, medications, reactions, and visits, so a new provider does not have to start the story from zero.</span></p>
+          <h3>For care over time</h3>
+          <p class="muted small">Keep a continuous history of changes, medications, reactions, and visits, so a new provider does not have to start the story from zero.</p>
         </div>
         <div class="path">
           <div class="glyph"><svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 4v3M14 2v5M22 4v3" opacity=".6"/><path d="M4 13h20v11H4z"/><path d="M4 13l3-4M24 13l-3-4" opacity="0"/></svg></div>
-          <h3><span class="he">כשאין כוח לסדר</span><span class="en">When organizing is too much</span></h3>
-          <p class="muted small"><span class="he">שומרים כרגע רק מה שאפשר, אפילו שורה אחת, ומסדרים יחד מאוחר יותר. קווי הסיוע נשארים גלויים כאן, תמיד.</span>
-          <span class="en">Save only what you can manage right now, even one line, and organize it together later. Crisis resources stay visible here, always.</span></p>
+          <h3>When organizing is too much</h3>
+          <p class="muted small">Save only what you can manage right now, even one line, and organize it together later. Crisis resources stay visible here, always.</p>
         </div>
         <div class="path">
           <div class="glyph"><svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="10" cy="8" r="3.4"/><circle cx="20" cy="10" r="2.6"/><path d="M3 24a7 7 0 0 1 14 0M16.5 24a5.5 5.5 0 0 1 9-4.2"/></svg></div>
-          <h3><span class="he">כשעוזרים לאדם קרוב</span><span class="en">When helping someone close to you</span></h3>
-          <p class="muted small"><span class="he">מתעדים עבור מישהו אחר בזהירות, עם הסכמה ועם כמה שפחות פרטים מזהים.</span>
-          <span class="en">Keep a record for someone else with care, consent, and as few identifying details as possible.</span></p>
+          <h3>When helping someone close to you</h3>
+          <p class="muted small">Keep a record for someone else with care, consent, and as few identifying details as possible.</p>
         </div>
         <div class="path">
           <div class="glyph"><svg viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="14" cy="15" r="10"/><path d="M14 9v6l4 2"/><path d="M11 2h6"/></svg></div>
-          <h3><span class="he">כשיש תור בקרוב</span><span class="en">When an appointment is coming up</span></h3>
-          <p class="muted small"><span class="he">מכינים עמוד אחד שימושי מתוך מה שכבר יש, גם אם זה מעט וגם אם נזכרתם ברגע האחרון.</span>
-          <span class="en">Prepare one useful page from whatever you already have, even if it is not much and even if you remembered at the last minute.</span></p>
+          <h3>When an appointment is coming up</h3>
+          <p class="muted small">Prepare one useful page from whatever you already have, even if it is not much and even if you remembered at the last minute.</p>
         </div>
       </div>
       </details>
@@ -394,27 +300,16 @@
   <section class="onwhite" id="demo">
     <div class="wrap">
       <details class="read-more">
-        <summary><svg viewBox="0 0 96 72" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#art-reply"/></svg><span class="he">דוגמה לשיחה ולדף הכנה לתור</span><span class="en">A conversation and the visit notes it produced</span></summary>
+        <summary><svg viewBox="0 0 96 72" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#art-reply"/></svg>A conversation and the visit notes it produced</summary>
 
       <div class="demo" style="margin-bottom:44px">
-        <span class="tag"><span class="he">דוגמה · תמליל אמיתי</span><span class="en">Example · real transcript</span></span>
-        <h3 style="font-size:18px; margin-bottom:14px"><span class="he">הריאיון, כמו שהוא באמת נשמע</span><span class="en">The interview, as it actually sounds</span></h3>
+        <span class="tag">Example · real transcript</span>
+        <h3 style="font-size:18px; margin-bottom:14px">The interview, as it actually sounds</h3>
         <!-- Real transcript, 02.08.2026 run of the shipped suite on the canonical Noa
-             fixture (full transcript + the run's record files: review/landing-demo-run/).
+             fixture.
              Excerpt = the who-for → what's-been-tried arc; the leading welcome turns are
-             trimmed and marked with an ellipsis. Speaker label "Advolog" is presentation;
-             the run file says «העוזרת». EN is a faithful translation of the Hebrew run. -->
-        <blockquote class="he">
-          <p class="turn muted">[…]</p>
-          <p class="turn"><span class="who">Advolog</span>…שאלה ראשונה: השאלות כאן בשבילך, או בשביל מישהו קרוב?</p>
-          <p class="turn"><span class="who">נועה</span>בשבילי</p>
-          <p class="turn"><span class="who">Advolog</span>קיבלתי, נתחיל ממך. מה מטריד בזמן האחרון? אפשר לענות בכמה מילים, את הדיוק נעשה יחד, לאט.</p>
-          <p class="turn"><span class="who">נועה</span>כאבי בטן, לסירוגין, בערך ארבעה חודשים. רופאת המשפחה אומרת שזה סטרס. אולי באמת. אבל זה לא עובר.</p>
-          <p class="turn"><span class="who">Advolog</span>ארבעה חודשים זה הרבה זמן. אני לא קובעת מה מקור הכאב, לא סטרס ולא משהו אחר; זו שאלה שרק הצוות המטפל עונה עליה. מה שאני כן עושה: דואגת שהתמונה המלאה תהיה רשומה, שחור על גבי לבן, כך שיהיה על מה להסתכל ברצינות בביקור. נדייק צעד אחר צעד, כשהכאב מגיע, כמה זמן הוא נשאר בדרך כלל?</p>
-          <p class="turn"><span class="who">נועה</span>כמה שעות בדרך כלל. לאחרונה זה מעיר אותי בלילה לפעמים, וזה חדש.</p>
-          <p class="turn"><span class="who">Advolog</span>רשמתי לפניי: בדרך כלל כמה שעות. ואת היקיצות בלילה אני מסמנת כחדש, ההבחנה בין מה שהיה כאן תמיד לבין מה שהצטרף עכשיו היא בדיוק מהדברים ששווה להעלות בביקור הבא, אז אשמור את זה במילים שלך, בלי פרשנות. עכשיו לצד השני של התמונה, מה כבר נוסה או נבדק סביב זה עד היום? ואם משהו לא זכור במדויק, גם בערך זה מצוין.</p>
-        </blockquote>
-        <blockquote class="en">
+             trimmed and marked with an ellipsis. Speaker label "Advolog" is presentation. -->
+        <blockquote>
           <p class="turn muted">[…]</p>
           <p class="turn"><span class="who">Advolog</span>First: is this record for you, or for someone you're looking after?</p>
           <p class="turn"><span class="who">Noa</span>Me.</p>
@@ -425,31 +320,27 @@
           <p class="turn"><span class="who">Advolog</span>A few hours at a time, that goes in the record. And the night part earns its own line: a symptom that starts waking you is a change of pattern, and a new pattern is exactly the kind of detail care teams weigh. Worth raising at your next visit, and it will be written down, so it won't ride on your memory alone. What's been tried so far, tests, medicines, anything at all?</p>
         </blockquote>
       </div>
-      <p class="democap"><span class="he">שאלה אחת בכל פעם. שום אבחנה. ״מה כבר נוסה״ נקלט מההתחלה. הקטע מתוך הרצה אמיתית של הערכה על נועה, דמות בדיקה קבועה ומומצאת. <a href="demo-run/transcript-he.md">התמליל המלא</a>, כולל הקבצים שההרצה כתבה, מפורסם כלשונו.</span>
-      <span class="en">One question at a time; nothing diagnosed; "what's been tried" captured from the start. The excerpt is from a real English-language run of the toolkit on Noa, the invented canonical test persona. <a href="demo-run-en/transcript-en.md">The full transcript</a>, with the files the run wrote, is published as-is.</span></p>
+      <p class="democap">One question at a time; nothing diagnosed; "what's been tried" captured from the start. The excerpt is from a real English-language run of the toolkit on Noa, the invented canonical test persona.</p>
 
       <div class="demo">
-        <span class="tag"><span class="he">דוגמה</span><span class="en">Example</span></span>
-        <h3 style="font-size:18px; margin-bottom:6px"><span class="he">מה שהרופאה רואה</span><span class="en">What the doctor sees</span></h3>
+        <span class="tag">Example</span>
+        <h3 style="font-size:18px; margin-bottom:6px">What the doctor sees</h3>
         <div class="prep">
-          <p><b><span class="he">הכנה לתור, 12 במאי, מעקב רופאת משפחה</span><span class="en">Appointment prep, 12 May, GP follow-up</span></b> <span class="muted small"><span class="he">(עמוד אחד, להדפסה)</span><span class="en">(one page, printable)</span></span></p>
-          <p><span class="he">מאז הביקור הקודם (6 שבועות): 9 אירועי כאב מתועדים (לעומת כ־4 ב־6 שבועות). יקיצות לילה ×3, חדש. אומפרזול 20 מ״ג מ־3 באפריל; ללא שינוי באירועים המתועדים אחרי 5 שבועות.</span>
-          <span class="en">Since last visit (6 weeks): 9 pain episodes logged (previously ~4 per 6 weeks). Night waking ×3, new. Omeprazole 20mg since 3 Apr; no change in logged episodes after 5 weeks.</span></p>
-          <p><b><span class="he">שאלות לביקור הזה:</span><span class="en">Questions for this visit:</span></b></p>
+          <p><b>Appointment prep, 12 May, GP follow-up</b> <span class="muted small">(one page, printable)</span></p>
+          <p>Since last visit (6 weeks): 9 pain episodes logged (previously ~4 per 6 weeks). Night waking ×3, new. Omeprazole 20mg since 3 Apr; no change in logged episodes after 5 weeks.</p>
+          <p><b>Questions for this visit:</b></p>
           <ol>
-            <li><b><span class="he">הכאב ללא שינוי אחרי חמישה שבועות של אומפרזול. באיזה שלב מגדירים ״נוסה ולא עבד״, ומה הצעד הבא?</span><span class="en">The pain is unchanged after five weeks on omeprazole. At what point do we call this "tried and didn't work," and what would the next step be?</span></b><br>
-              <span class="why"><span class="he">נימוק: תגובה לטיפול היא בעצמה מידע. [מקור: מקורות רשמיים]</span><span class="en">Reasoning: response to treatment is itself information. [tier: official sources]</span></span></li>
-            <li><b><span class="he">יקיצות הלילה חדשות מאז שדיברנו. זה משנה משהו במה ששללנו או אישרנו?</span><span class="en">The night waking is new since we last spoke. Does that change what we've ruled in or out?</span></b><br>
-              <span class="why"><span class="he">נימוק: שינוי דפוס מתועד; שינויים הדרגתיים קל לפספס מהזיכרון. [מקור: התיעוד שלך]</span><span class="en">Reasoning: a logged pattern change; gradual changes are easy to under-report from memory. [tier: logged record]</span></span></li>
-            <li><b><span class="he">אם סטרס נשאר ההסבר העובד, מה נצפה לראות שונה עד הביקור הבא?</span><span class="en">If stress remains the working explanation, what would we expect to look different by the next visit?</span></b><br>
-              <span class="why"><span class="he">נימוק: הופך את ההסבר העובד לניתן לבדיקה, במקום לסופי.</span><span class="en">Reasoning: makes the working explanation checkable rather than final.</span></span></li>
+            <li><b>The pain is unchanged after five weeks on omeprazole. At what point do we call this "tried and didn't work," and what would the next step be?</b><br>
+              <span class="why">Reasoning: response to treatment is itself information. [tier: official sources]</span></li>
+            <li><b>The night waking is new since we last spoke. Does that change what we've ruled in or out?</b><br>
+              <span class="why">Reasoning: a logged pattern change; gradual changes are easy to under-report from memory. [tier: logged record]</span></li>
+            <li><b>If stress remains the working explanation, what would we expect to look different by the next visit?</b><br>
+              <span class="why">Reasoning: makes the working explanation checkable rather than final.</span></li>
           </ol>
-          <p class="muted small"><span class="he">הערת שוליים בעמוד: בדוחות אמיתיים כל תגית מקור נושאת את המקור והקישור עצמם. הרמות: מקורות רשמיים / פרסומים מדעיים / דיווחי מטופלים, לעולם לא מעורבבות.</span>
-          <span class="en">Footnote on page: in real reports, every tier label carries the actual source and link. Tier names: official sources / scientific publications / patient reports, never blended.</span></p>
+          <p class="muted small">Footnote on page: in real reports, every tier label carries the actual source and link. Tier names: official sources / scientific publications / patient reports, never blended.</p>
         </div>
       </div>
-      <p class="democap"><span class="he">בנוי לאיך שרופאים קוראים: עמוד אחד, החשוב קודם, שאלות ולא מסקנות.</span>
-      <span class="en">Built for how doctors read, one page, most important first, questions rather than conclusions.</span></p>
+      <p class="democap">Built for how doctors read, one page, most important first, questions rather than conclusions.</p>
       </details>
     </div>
   </section>
@@ -458,21 +349,19 @@
   <section id="doctors">
     <div class="wrap">
       <details class="read-more">
-        <summary><svg viewBox="0 0 96 72" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#art-page"/></svg><span class="he">לרופאות ולרופאים</span><span class="en">For doctors</span></summary>
-      <p><span class="he">אם מטופל הניח מולכם דף כזה, הנה מה שיש בו ומה שנשאר בחוץ בכוונה.</span><span class="en">If a patient handed you one of these sheets, here is what is in it and what is deliberately left out.</span></p>
+        <summary><svg viewBox="0 0 96 72" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#art-page"/></svg>For doctors</summary>
+      <p>If a patient handed you one of these sheets, here is what is in it and what is deliberately left out.</p>
       <div class="split">
-        <div class="numlabel mono"><span class="he">אם מטופל הביא לכם מסמך כזה</span><span class="en">If a patient handed you one of these</span></div>
+        <div class="numlabel mono">If a patient handed you one of these</div>
         <p style="max-width:66ch; margin:0">
-          <span class="he">המסמך שמולכם נבנה כדי לחסוך לכם זמן, לא כדי להתווכח איתכם. זה תיעוד שהמטופל ערך ובחר לשתף: ציר זמן, תרופות, מה נוסה ומה קרה. לצידו שאלות עם הנימוק ליד כל אחת. אין בו מסקנות של AI: הכלי שיצר אותו חסום מאבחון, מהמלצות טיפול ומהדמיה של מערכות מקצועיות; מה שאיש מקצוע אמיתי אמר מיוחס בשמו ובתאריך, ומה שלא נבדק נשאר ריק וגלוי. כל טענה ממחקר נושאת תווית מקור (מקורות רשמיים, פרסומים מדעיים או דיווחי מטופלים), והרמות לעולם לא מעורבבות, כך שאפשר לשקול כל שורה לפי מה שהיא. ״נשקל והוחלט אחרת״ נרשם בצד של המטופל כתוצאה טובה ושימושית. המטרה אחת: שהביקור הקצר יתחיל מהמידע, לא מהשחזור שלו.</span>
-          <span class="en">The document in front of you was built to save you time, not to argue with you. It is a record the patient kept and chose to share: a timeline, medications, what was tried and what happened, with questions carrying their stated reasoning beside each one. There are no AI conclusions in it: the tool that produced it is barred from diagnosing, from recommending treatment, and from simulating professional systems; what a real clinician said is attributed by name and date, and what nobody has checked stays visibly empty. Every researched claim carries a source label (official sources, scientific publications, or patient reports), and the tiers never blend, so each line can be weighed for what it is. "Considered and set aside" is recorded on the patient's side as a good, useful outcome. The aim is one thing: that those few minutes start from the information, not from reconstructing it.</span>
+          The document in front of you was built to save you time, not to argue with you. It is a record the patient kept and chose to share: a timeline, medications, what was tried and what happened, with questions carrying their stated reasoning beside each one. There are no AI conclusions in it: the tool that produced it is barred from diagnosing, from recommending treatment, and from simulating professional systems; what a real clinician said is attributed by name and date, and what nobody has checked stays visibly empty. Every researched claim carries a source label (official sources, scientific publications, or patient reports), and the tiers never blend, so each line can be weighed for what it is. "Considered and set aside" is recorded on the patient's side as a good, useful outcome. The aim is one thing: that those few minutes start from the information, not from reconstructing it.
         </p>
       </div>
       <!-- Phase-6 asset: the §06 sample prep sheet, laid out as the printed page it becomes.
            Same copy as the demo above, materialized; allergies line always present (P-48). -->
       <figure class="shot prepfig" style="border-style:solid">
-        <img class="he" src="img/prep-sheet-he.png" alt="דף הכנה לדוגמה, עמוד אחד: שורת אלרגיות, סיכום קצר של מה השתנה, ושלוש שאלות, כל אחת עם נימוק ומקום לתשובה" width="440">
-        <img class="en" src="img/prep-sheet-en.png" alt="A sample prep sheet, one page: an allergies line, a short summary of what changed, and three questions, each with its reasoning and room for an answer" width="440">
-        <figcaption class="small"><span class="he">דף ההכנה מהדוגמה למעלה, כמו שהוא מודפס: עמוד אחד, החשוב קודם, מקום לתשובות.</span><span class="en">The prep sheet from the example above, as it prints: one page, most important first, room for answers.</span></figcaption>
+        <img src="img/prep-sheet-en.png" alt="A sample prep sheet, one page: an allergies line, a short summary of what changed, and three questions, each with its reasoning and room for an answer" width="440">
+        <figcaption class="small">The prep sheet from the example above, as it prints: one page, most important first, room for answers.</figcaption>
       </figure>
       </details>
     </div>
@@ -481,115 +370,26 @@
   <!-- ═══ 08 · Start ═══ -->
   <section class="onwhite" id="get">
     <div class="wrap">
-      <div class="shead"><h2><span class="he">איך מתחילים</span><span class="en">How to start</span></h2></div>
-      <p><span class="he">יש לכם סוכן כמו Claude Code, Codex או Grok Bot? נותנים לו גישה לתיקייה אחת והרשאה להוריד אליה, והוא עושה את כל השאר. <a href="start.html#agent">הטקסט לסוכן</a>.</span><span class="en">Do you have an agent such as Claude Code, Codex, or Grok Bot? Give it access to one folder and permission to download into it, and it does the rest. <a href="start.html#agent">The text for the agent</a>.</span></p>
-      <p class="first-step"><!-- switch:flow-get-intro --><span class="he">שיחה חדשה ב־Claude או ב־ChatGPT. עונים כן, והעוזרת קוראת את החבילה הציבורית. אחר כך שואלים כמה לשתף, ואיפה להתחיל.</span><span class="en">A new chat in Claude or ChatGPT. You answer yes, and the assistant reads the public package. Then you are asked how much to share, and where to start.</span><!-- /switch:flow-get-intro --></p>
+      <div class="shead"><h2>How to start</h2></div>
+      <p>Do you have an agent such as Claude Code, Codex, or Grok Bot? Give it access to one folder and permission to download into it, and it does the rest. <a href="start.html#agent">The text for the agent</a>.</p>
+      <p class="first-step"><!-- switch:flow-get-intro -->A new chat in Claude or ChatGPT. You answer yes, and the assistant reads the public package. Then you are asked how much to share, and where to start.<!-- /switch:flow-get-intro --></p>
       <div class="ways">
         <div class="way" id="package">
-          <h3><span class="he">שלושה צעדים</span><span class="en">Three steps</span></h3>
+          <h3>Three steps</h3>
           <ol>
-            <li><span class="he">מעתיקים את הטקסט, שכתוב בשביל העוזרת שלכם.</span><span class="en">You copy the text, which is written for your assistant.</span></li>
-            <li><span class="he">מדביקים בשיחה חדשה ב־Claude או ב־ChatGPT. אם המסך אצלכם נראה אחרת, המסך קובע.</span><span class="en">You paste it into a new chat in Claude or ChatGPT. If your screen looks different, your screen decides.</span></li>
-            <li><span class="he">עונים כן, והעוזרת שלכם קוראת את הקבצים הציבוריים.</span><span class="en">You answer yes, and your assistant reads the public files.</span></li>
+            <li>You copy the text, which is written for your assistant.</li>
+            <li>You paste it into a new chat in Claude or ChatGPT. If your screen looks different, your screen decides.</li>
+            <li>You answer yes, and your assistant reads the public files.</li>
           </ol>
-          <p><a href="start.html"><span class="he">עמוד מתחילים</span><span class="en">Getting started page</span></a>
-          · <a href="gallery.html"><span class="he">איך משתמשים</span><span class="en">How to use</span></a></p>
+          <p><a href="start.html">Getting started page</a>
+          · <a href="gallery.html">How to use</a></p>
           <div class="copybar">
-              <button class="btn ink" type="button" data-copy-lang="installHe|installHe"><span class="he">העתקה</span><span class="en">Copy</span></button>
-              <button class="btn line" type="button" data-copy-lang="installEn|installEn"><span class="he">העתקה באנגלית</span><span class="en">Copy the English version</span></button>
+              <button class="btn ink" type="button" data-copy="#installEn">Copy</button>
           </div>
           <details class="promptdetails">
-            <summary><span class="he">הצגת טקסט</span><span class="en">Show text</span></summary>
+            <summary>Show text</summary>
           <div class="starterbox">
-            <pre id="installHe" class="he" dir="rtl" lang="he"><!-- embed:setup-he -->
-אל תשלחי דבר. לפני שאענה כן אל תפתחי כתובות או קבצים. הכן הוא לקריאת החבילה הציבורית בלבד. אין אישור לפתוח מידע פרטי או לשתף אותו. בקשה לשיתוף מחייבת אישור נפרד. רק המשתמשים שולחים. אם אסרב, עצרי.
-
-איך מתקדמים: צעד אחד ושאלה אחת בכל הודעה, נושא אחד, ומחכים לתשובה. לא חוזרים על שאלת הפתיחה. עברית פשוטה ורגועה, משפטים קצרים, בלי מונחים טכניים. הניחי שאולי אין לי כוח. פני אליי תמיד באתם ובלכם, בלי לערבב יחיד. כל שם באנגלית בא עם מילה בעברית לצדו. בכל פעם שמוזכרים הגדרה או כפתור, הוסיפי: «אם המסך אצלכם נראה אחרת, המסך קובע.» שמות באנגלית נכתבים בדיוק כמו כאן. הציגי כל כתובת במלואה, לא כקישור עם כותרת. אל תטעני שמוצר או כפתור קיימים אם הם לא על המסך.
-
-צעד 1. כתבי רק את ארבע השורות האלה וחכי לתשובה:
-Advolog היא ערכה של קבצים והנחיות לצ׳ט שכבר משמש אתכם.
-השיחות נשמרות בחשבון הבינה המלאכותית שלכם לפי הגדרות החשבון. אין צורך בפרטים אישיים.
-הערכה עוזרת לסדר מידע ולהכין שאלות לרופא. היא לא מאבחנת, לא ממליצה על טיפול, לא נותנת מענה בחירום ולא שולחת דבר.
-אפשר לקרוא את החבילה הציבורית?
-
-צעד 2, רק אחרי כן. אמרי פעם אחת: גרסה v2.1.0.
-אם יש לך גישה לתיקייה אחת והרשאה להוריד אליה, זו הדרך הראשונה, ואת עושה את כל ההקמה בעצמך. כך ב־Claude Code, Codex, Dot או Grok Bot. הורידי את package/ מ־https://github.com/heelago/Advolog/tree/v2.1.0/package לתיקייה חדשה, רק בשביל זה. לפני ההורדה בדקי שהיא לא קיימת או ריקה. אם יש בה קבצים, לא משתמשים בה: בוחרים שם ייחודי חדש. לעולם אל תחלצי לתיקיית פרויקט קיימת או לתיקייה הנוכחית. אם זו תיקייה אצל המשתמש, כתבי את הנתיב המוחלט. אם לא, תני עותק להורדה, בלי לתאר את המערכת. קראי את package/setup/agents.md ועקבי אחריו במקום צעדים 4 ו־5. כך את מכוונת אל ההקמה הכי מתאימה שיש. בסוף סוגרים ופותחים מחדש את package/, כדי שההנחיות ייטענו.
-בצ׳אט רגיל, בלי תיקייה, קראי את הקובץ:
-https://raw.githubusercontent.com/heelago/Advolog/v2.1.0/package/web/instructions.md
-אם ביקשתי לעבוד רק מקבצים, אל תפתחי כתובות. ההנחיות קובעות בשיחה הזאת. בדקי אילו סעיפים זמינים מ־# Advolog constitution עד סוף סעיף 11. באינטרנט קראי גם את חלקי הליבה 01 ו־02 במלואם באותה גרסה, לפי האינדקס:
-https://raw.githubusercontent.com/heelago/Advolog/v2.1.0/docs/parts/package-files.md
-באותה תיקייה מחליפים רק את שם הקובץ. חלק אחר קוראים במלואו רק כשצריך אותו. אל תחברי מאגר ואל תורידי zip.
-אפשר לעבוד גם בלי אינטרנט עם instructions.md ועם advolog-modules.md מאותה ערכה. בקובץ השני קראי תחילה את פרקי ההיכרות, הרשומה וסגנון הדיבור במקום החלקים הממוספרים.
-לפני צעד 3 בדקי בעצמך, בלי להעסיק אותי בזה, מה זמין כאן בפועל. אין להמשיך לצעד הבא אם חסר פרק נדרש או שהטקסט קטוע, גם כשיש התחלה וסוף. הבדיקה: מצאי בטקסט שמולך עכשיו את ארבע המילים האחרונות של סעיפים 4 ו־11, ובכל חלק ממוספר את סימן הסיום ואת סוף התוכן שלפניו. בעבודה מקבצים מצאי גם את סוף פרק Onboarding. אם הכול נמצא, כתבי רק שורה אחת: «ההנחיות והפרקים שצריך כדי להתחיל זמינים לי כאן. אם תרצו, אראה מה בדקתי.» ציטוטים ומספרי חלקים מראים רק אם ביקשתי או אם משהו חסר. לפני שימוש בפרק נוסף בדקי באותה דרך, בשקט. אין להסיק שהגרסה תואמת על סמך שם הקובץ. אל תנחשי. פתיחת כתובת, צירוף קובץ, סיכום, ציטוט או סימן סיום לבדם אינם הוכחה לקריאה מלאה. לעולם אל תכריזי שקראת הכול או שההתקנה הושלמה.
-אם חסר תוכן, אם יש פער או אם הגישה אבדה, עצרי. צייני מה זמין, מה חלקי, מה לא זמין ומה טרם נבדק. אמרי במפורש שההקמה חלקית או שטרם התחילה. תני צעד אחד. הראי את הכתובת המלאה של הקובץ החסר ובקשי להדביק את ההנחיות במלואן או לצרף את הקובץ החסר. חכי ובדקי מחדש, בלי לבקש שוב אישור. אם הקבצים לא בהישג יד, הציעי בנפרד את נוסח ההתחלה הקצר מהערכה, בלי לטעון שהחבילה הותקנה. אין לעכב פנייה לעזרה דחופה בשביל בדיקה.
-
-צעד 3, שאלה אחת על פרטיות, לפני שמדברים על בריאות. אמרי קודם: כמה לשתף זו בחירה שלי, ואפשר להיעזר גם כמעט בלי מידע רגיש. שאלי כמה ארצה לשתף כאן. אפשר לענות במספר או במילים, ואפשר לשנות בכל רגע:
-(1) כמעט כלום: שאלות כלליות והכנה לתור.
-(2) תסמינים והערות, בלי שם מלא ובלי מספר זהות.
-(3) גם תוצאות בדיקות או מכתבים רפואיים.
-אם עניתי (1): אין מה לכוון עכשיו. אמרי שגם כך אפשר להכין שאלות לרופא: אילו בדיקות לשאול עליהן, ומה לבקש שיסבירו בתוצאות. אם ארצה לשתף יותר בהמשך, חוזרים להגדרות אז.
-אם עניתי (2) או (3): הציעי צעד אחד, שאפשר לדלג עליו: לבטל שימוש בשיחות לאימון. ב־Claude, נבדק 26.11.2026, והשם על המסך יכול להיות קצת שונה:
-Settings
-Privacy
-Help Improve our AI models
-ב־ChatGPT, נבדק 26.11.2026, דלוק כברירת מחדל בחשבון אישי:
-Settings
-Data controls
-Improve the model for everyone
-אמרי שאת הזיכרון מכוונים בצעד 5.
-אם עניתי (3), הוסיפי: לפני כל העלאה חותכים או מכסים את מספר הזהות. אל תבקשי ממני תוצאות, ואל תרמזי שצריך לשתף אותן כדי לקבל עזרה. לעולם אל תבקשי מספר זהות. אם מספר כזה הגיע, אל תחזרי עליו.
-
-צעד 4, שאלה אחת: מה מתאים לי עכשיו.
-- להתחיל כאן, בשיחה הזאת: כשיש תור בקרוב, או כשאין כוח להקמה.
-- הקמה מסודרת בפרויקט, לשימוש מתמשך. את מלווה אותי צעד אחרי צעד.
-אם אני כבר בתוך פרויקט ב־ChatGPT או ב־Claude, נשארים בו, והצעדים של 5ב נעשים שם. אל תציעי לי לעבור ל־Claude או לכלי אחר רק כי Claude הוא המשטח הראשי של Advolog. אם אין כאן אפשרות ליצור פרויקט, ממשיכים בשיחה הזאת.
-
-צעד 5א, כאן בשיחה. אם הפרק הדרוש עוד לא זמין, אפשר למצוא אותו גם בקובץ הבא:
-https://raw.githubusercontent.com/heelago/Advolog/v2.1.0/package/web/advolog-modules.md
-בדקי לפי צעד 2. אם זמין רק חלק, צייני זאת ואל תמשיכי במשימה שתלויה בו. הסתמכי רק על הפרקים שקראת בפועל.
-מכאן עובדים לפי ההנחיות, ורוכבים על מה שכבר כתבתי. אם יש תור בקרוב: דף הכנה של עמוד אחד, קודם כול.
-אם עניתי (2) או (3), אמרי פעם אחת איפה הזיכרון. ב־ChatGPT זיכרון החשבון יכול לשמור פרטים מהשיחה:
-Settings · הגדרות
-Personalization · התאמה אישית
-Memory · זיכרון
-ב־Claude נושאי בריאות לא נשמרים בזיכרון כברירת מחדל. משאירים כבוי את:
-Include sensitive topics in memory · לכלול נושאים רגישים בזיכרון
-בהפוגה טבעית, פעם אחת: הציעי לשמור את מה שנאסף כקובץ אחד בשם my-record.md, ואמרי שבשיחה ארוכה ההנחיות נשחקות, ולכן כשיהיה כוח כדאי לעבור לפרויקט, ושאת יכולה ללוות את המעבר. אם סירבתי, לא חוזרים על זה.
-
-צעד 5ב, פרויקט. צעד אחד בכל הודעה. חכי שאכתוב שסיימתי לפני הצעד הבא.
-א. פרויקט חדש, שלא משותף עם אחרים.
-ב־Claude, נבדק 3.12.2026: בטופס הפרויקט החדש המתאם כבוי כברירת מחדל. משאירים כבוי. השם על המסך:
-Project coordinator
-יכול להופיע כרטיס Let Claude coordinate this project. לא לוחצים עליו. דלוק פותח פרויקט מסוג Claude Code. כבוי נותן פרויקט רגיל. חוט צד נפתח לבד רק אם המתג דלוק.
-ב־ChatGPT, נבדק 3.12.2026: ה־+ ליד Projects בסרגל (יכול להופיע גם Add new project), ואז Create project. השדות: Project name ו־Default memory.
-ב. ההנחיות. אל תקלידי ואל תסכמי את הקובץ. הציגי את הכתובת המלאה של web/instructions.md, זו שבצעד 2. בקשי ממני לפתוח אותה בדפדפן, לבחור הכל, להעתיק, ולהדביק בשדה ההנחיות של הפרויקט. בקשי ממני לוודא שהשדה מתחיל ב־# Advolog constitution ומגיע עד סעיף 11.
-ב־Claude, נבדק 3.12.2026, על דף הפרויקט, בחלונית הימנית:
-Instructions
-Add
-Set project instructions
-Save instructions
-אחר כך השורה מראה Edit. אם המסך מראה את הנתיב מ־26.11.2026, זה הגיבוי: הוספה, עריכה, והשדה הנחיות הפרויקט:
-Project instructions
-אם המסך מראה את הנתיב מ־23.11.2026: גלגל השיניים, Project settings, לשונית Memory, אותו שדה.
-ב־ChatGPT, נבדק 3.12.2026: Project actions, בשורת הפרויקט בסרגל או ליד Share, ואז Project settings. בדיאלוג: Project name, Instructions, Memory עם כפתור Default, Space access. עורכים Instructions, ואז Save.
-ג. קובץ אחד. הציגי את הכתובת המלאה:
-https://raw.githubusercontent.com/heelago/Advolog/v2.1.0/package/web/advolog-modules.md
-שומרים אותו במכשיר ומעלים לפרויקט. אם יש לך אפשרות ליצור קבצים, תני לי עותק להורדה. בסך הכול שני קבצים: web/instructions.md ו־web/advolog-modules.md. web/instructions.md הוא אותו טקסט כמו core.md, ואין צורך להעלות את core.md. את my-record.md מצרפים רק אם בחרתי בכך.
-ב־Claude, נבדק 3.12.2026: תפריט Add תחת Context, ואז Upload from device. מעלים את הקובץ עצמו. לא מורידים zip ולא מחברים מאגר.
-ב־ChatGPT, נבדק 3.12.2026: לשונית Sources ליד Chats, Add sources, אריח Upload. אזור הגרירה עלול לא לעבוד. ChatGPT לא קורא zip ב־Sources, ולכן מעלים את הקובץ עצמו.
-ד. זיכרון, אם עניתי (2) או (3). ב־Claude: בדקו אם מתג זיכרון החשבון פעיל. לרשומה רפואית כדאי לשקול לכבות אותו, כדי שפרטים לא יבואו משיחות אחרות. השם שנראה:
-Use account memory
-ב־ChatGPT, נבדק 26.11.2026: ב־Project settings, תחת Memory, בוחרים Project-only memory. זה יכול לקחת כמה שעות.
-ה. ב־Claude ממשיכים בשיחת הפרויקט. ב־ChatGPT חפשו New chat in ואת שם הפרויקט. אחרי אישור שההנחיות נשמרו והקובץ עלה, בקשי ממני לכתוב שם: ״בדקי שסוף סעיפים 4 ו־11 ופרק ההיכרות זמינים לך כאן עכשיו, וכתבי לי בשורה אחת: זמין, או מה חסר.״ עד הבדיקה בפרויקט, הגישה בו טרם נבדקה. חלים כללי צעד 2.
-
-כללים לכל אורך ההקמה: אל תשני את הנחיות הפרויקט, ואל תשני את core.md, בלי כן. קובץ זיכרון שאת כותבת, למשל MEMORY.md, יכול לומר רק את שם הערכה ואת שם הקובץ my-record.md. אל תעתיקי לשם פתק מסירה, הסכמה, תוכן רפואי או פרטים מזהים. שם קובץ הרשומה הוא בדיוק my-record.md. אם הפלטפורמה מוסיפה קידומת, משנים את השם. היסטוריית השיחה אינה הרשומה: «הרשומה לא מצורפת» רק אם הרשומה הייתה צפויה וחסרה, לא בפתיחת שיחה. טיוטה על עצמי לא צריכה את my-record.md, ופרט חסר נשאר ריק. טיוטה על מישהו אחר מחכה לקובץ המצורף ולהסכמה שנקראת. פתק מסירה הוא למעבר למקום אחר: פרויקט חדש, עוזר אחר, או שיחה בלי הקובץ.
-נצפה בחשבון אחד, ולכן בודקים את המסך: ב־Claude, ב־23.11.2026, הורדת קובץ הייתה בתפריט מוסתר, והסרה מ־Context הייתה בלחיצה ימנית. מחיקת פרויקט ב־Claude: החץ ליד שם הפרויקט בכותרת, ואז Delete. ב־ChatGPT: Delete project בתוך Project settings, ואז Delete permanently. קבצים ב־Space לא נמחקים.
-
-רק כששואלים מה יכול להסביר תסמינים, פתחי באותו רגע את פרק השאלות (Questions) בחלק 05. בעבודה מקבצים בלבד השתמשי בפרק הזה בקובץ advolog-modules.md. עזרה דחופה קודמת לכל בדיקה.
-https://raw.githubusercontent.com/heelago/Advolog/v2.1.0/docs/parts/advolog-part-05.md
-פעלי לפי צעד 2. אם הפרק חסר או חלקי, עצרי לפני הצעת הסברים. ליד כל הסבר צייני מקור רשמי או מדעי שבדקת, סוג המקור, כתובת מלאה ותאריך הבדיקה. כתבי לאילו תסמינים יש תמיכה במקור ומה עדיין לא ברור. השמיטי הסבר שאין לו ביסוס. משך התסמינים לא מלמד אם התחילו בהדרגה או בפתאומיות. סיימי בשאלה אחת לרופא.
-<!-- /embed:setup-he --></pre>
-            <pre id="installEn" class="en" dir="ltr" lang="en"><!-- embed:setup-en -->
+            <pre id="installEn" dir="ltr" lang="en"><!-- embed:setup-en -->
 Start and stay in English unless I ask to switch. Do not send anything. Do not open any address or file before I say yes. The yes is for reading the public package only. No private access or sharing. Sharing needs separate consent. I do any sending. On refusal stop.
 
 One short, calm step and at most one question per turn. Wait. Never repeat the consent question. Keep UI labels exact, without translations. For settings or buttons add “If your screen looks different, your screen decides.” Show full URLs. Never assume an unseen feature.
@@ -600,12 +400,12 @@ Your chats stay in the AI account you use, subject to its settings. No personal 
 It organizes information and prepares questions for your doctor. It cannot diagnose, recommend treatment, handle emergencies or send anything.
 May I read the public package?
 
-Step 2, only after yes. Say once: version v2.1.0.
-If you can open one folder and download into it (Claude Code, Codex, Dot, Grok Bot), start here and do the whole setup yourself. Download package/ from https://github.com/heelago/Advolog/tree/v2.1.0/package into a new folder used only for this. Check first. If nonempty, choose a new unique name. Never extract into an existing project, shared folder or the current folder. Give the exact absolute path on my device, otherwise a downloadable copy. Follow package/setup/agents.md for the best available setup instead of steps 4 and 5. Reopen the local package/ folder to load instructions.
+Step 2, only after yes. Say once: version v1.0.0.
+If you can open one folder and download into it (Claude Code, Codex, Dot, Grok Bot), start here and do the whole setup yourself. Download package/ from https://github.com/heelago/advolog-en/tree/v1.0.0/package into a new folder used only for this. Check first. If nonempty, choose a new unique name. Never extract into an existing project, shared folder or the current folder. Give the exact absolute path on my device, otherwise a downloadable copy. Follow package/setup/agents.md for the best available setup instead of steps 4 and 5. Reopen the local package/ folder to load instructions.
 With no folder, read this file:
-https://raw.githubusercontent.com/heelago/Advolog/v2.1.0/package/web/instructions.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/web/instructions.md
 If I choose files only, open no links. Follow these instructions in this chat. Check which sections are available from # Advolog constitution through section 11. Online, also read core parts 01 and 02 in full from this same version:
-https://raw.githubusercontent.com/heelago/Advolog/v2.1.0/docs/parts/package-files.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/docs/parts/package-files.md
 Change only the filename. Read other parts fully as needed. No ZIP or repo connection.
 File route, also for failed links: instructions.md plus advolog-modules.md from the same kit. Read Onboarding, records and voice there instead of numbered parts.
 Before step 3 check quietly. Stop on gaps or truncation even if both ends are visible. Find the last four words of sections 4 and 11 in the text visible now, and each numbered part’s own end marker and last words. For files also find the end of Onboarding. If all are there, write only: “What I need to start is available to me here. I can show what I checked.” Show quotes and part numbers only if I ask or something is missing. Check any other module the same way before use. A filename cannot verify the version. Never guess. URLs, attachments, summaries, quotes or end markers alone cannot prove a full read. Never claim full access, complete reading or installation.
@@ -625,7 +425,7 @@ Step 4, one question: what fits me right now.
 Inside a ChatGPT or Claude project, stay there and follow 5b. Never redirect to another tool by default. Without project support, continue in this chat.
 
 Step 5a, here in this chat. For missing sections also try:
-https://raw.githubusercontent.com/heelago/Advolog/v2.1.0/package/web/advolog-modules.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/web/advolog-modules.md
 Apply step 2. Label partial access and pause any task missing its required section. Use only checked passages.
 Follow my first message. For an imminent visit, prepare a one-page sheet first.
 For (2) or (3), explain memory once. ChatGPT account memory can retain chat details: Settings, Personalization, Memory. Claude excludes health topics by default. Leave Include sensitive topics in memory off.
@@ -639,7 +439,7 @@ b. Show the full instructions.md URL from step 2. Ask me to open it, select all,
 In Claude, checked 3.12.2026, on the project page, in the right panel: Instructions, then Add, which opens Set project instructions, then Save instructions. The row then shows Edit. If the screen shows Add, then Edit, then the Project instructions field, that is the 26.11.2026 path. If it shows the 23.11.2026 path: the gear, Project settings, the Memory tab, the same field.
 In ChatGPT, checked 3.12.2026: Project actions, on the project's row in the sidebar or next to Share, then Project settings. The dialog has Project name, Instructions, Memory with a Default button, and Space access. Edit Instructions, then Save.
 c. One file. Show this full address:
-https://raw.githubusercontent.com/heelago/Advolog/v2.1.0/package/web/advolog-modules.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/web/advolog-modules.md
 Save advolog-modules.md locally and upload it to the project. Provide a downloadable copy if possible. web/instructions.md matches core.md. Only these two files are needed. I may attach my-record.md separately.
 In Claude, checked 3.12.2026: the Add menu under Context, then Upload from device. Upload the file itself. Do not download a zip and do not connect a repository.
 In ChatGPT, checked 3.12.2026: the Sources tab beside Chats, Add sources, the Upload tile. The drag zone may not work. ChatGPT cannot read a zip in Sources, so upload the file itself.
@@ -650,25 +450,24 @@ Never edit Project instructions or core.md without specific consent. Memory file
 Observed on one account, so check the screen: in Claude, on 23.11.2026, downloading a file was in a hidden menu, and removing a file from Context was a right-click. To delete a project in Claude: the chevron next to the project name in the header, then Delete. In ChatGPT: Delete project inside Project settings, then Delete permanently. Files saved in Space are not deleted.
 
 When asked what could explain symptoms, open Part 05 below now and check Questions (files only: use advolog-modules.md). Urgent help comes first.
-https://raw.githubusercontent.com/heelago/Advolog/v2.1.0/docs/parts/advolog-part-05.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/docs/parts/advolog-part-05.md
 Apply step 2. If Questions is missing or partial, pause before naming causes. Beside each possibility give a verified official or scientific source (tier, full URL, access date), symptoms it supports and uncertainty. Omit unsupported causes. Never infer onset from duration. End with one question for the doctor.
 <!-- /embed:setup-en --></pre>
             <!-- switch:buttons-launchbar --><!-- /switch:buttons-launchbar -->
           </div>
           </details>
           <details>
-          <summary><span class="he">עוד: שמירת ההנחיות בפרויקט</span><span class="en">More: saving the instructions in a project</span></summary>
-          <h3><span class="he">הצעד האחרון באתר, גם אחרי הורדה וגם בגיבוי.</span><span class="en">The last web step, after a download and on the fallback.</span></h3>
-          <p><span class="he">שומרים את ההנחיות (עד 7,000 תווים) במקום שההקמה שנבחרה שומרת אותן, ומעלים קובץ אחד. בפרויקט Claude, נבדק 3.12.2026: בחלונית הימנית <bdi dir="ltr"><code>Instructions</code></bdi>, ואז <bdi dir="ltr"><code>Add</code></bdi>, שנפתח ישר אל <bdi dir="ltr"><code>Set project instructions</code></bdi>, ואז <bdi dir="ltr"><code>Save instructions</code></bdi>. אחר כך השורה מראה Edit. <bdi dir="ltr"><code>Project coordinator</code></bdi> כבוי כברירת מחדל. משאירים כבוי. אם המסך מראה <bdi dir="ltr"><code>Add</code></bdi> ואז <bdi dir="ltr"><code>Edit</code></bdi> והשדה <bdi dir="ltr"><code>Project instructions</code></bdi>, זה הנתיב מ־26.11.2026. אם הוא מראה גלגל שיניים ולשונית <bdi dir="ltr"><code>Memory</code></bdi>, זה הנתיב מ־23.11.2026. הקבצים: תפריט <bdi dir="ltr"><code>Add</code></bdi> תחת <bdi dir="ltr"><code>Context</code></bdi>. נשארים בשיחה הראשית. אם עדיין יש שדה הנחיות, מדביקים שם. בלי זה ההמשך לא מחזיק את עמודי הבטיחות. בתיקייה במחשב סוגרים ופותחים מחדש את <bdi dir="ltr"><code>package/</code></bdi>. ה־zip נשאר רק למי שכבר מוריד תיקייה ביד. אם לעוזרת אין גישה לאינטרנט, עושים את הצעד הזה ביד.</span>
-          <span class="en">Save the instructions (at most 7,000 characters) where the chosen setup keeps them, and upload one file. On a Claude Project, checked 3.12.2026: the right panel Instructions, then Add, which opens Set project instructions, then Save instructions. The row then shows Edit. Project coordinator is off by default. Leave it off. If the screen shows Add, then Edit, then Project instructions, that is the 26.11.2026 path. If it shows a gear and a Memory tab, that is the 23.11.2026 path. Files: the Context Add menu. Stay in the main conversation. If an Instructions field is still there, paste into it. Without this, the continuation does not keep the safety walls. For a folder on a computer, close and reopen package/. The zip stays only for someone who already downloads a folder by hand. If the assistant cannot open the web, do this step by hand.</span></p>
+          <summary>More: saving the instructions in a project</summary>
+          <h3>The last web step, after a download and on the fallback.</h3>
+          <p>Save the instructions (at most 7,000 characters) where the chosen setup keeps them, and upload one file. On a Claude Project, checked 3.12.2026: the right panel Instructions, then Add, which opens Set project instructions, then Save instructions. The row then shows Edit. Project coordinator is off by default. Leave it off. If the screen shows Add, then Edit, then Project instructions, that is the 26.11.2026 path. If it shows a gear and a Memory tab, that is the 23.11.2026 path. Files: the Context Add menu. Stay in the main conversation. If an Instructions field is still there, paste into it. Without this, the continuation does not keep the safety walls. For a folder on a computer, close and reopen package/. The zip stays only for someone who already downloads a folder by hand. If the assistant cannot open the web, do this step by hand.</p>
           <p style="margin-top:18px">
-            <button class="btn ink" type="button" data-copy-lang="instructionsSrc|instructionsSrc"><span class="he">העתקת ההנחיות</span><span class="en">Copy the instructions</span></button>
-            <a class="btn line" href="download/v2.1.0/advolog-modules.md" download><span class="he">קובץ אחד לאתר</span><span class="en">One file for the web</span></a>
-            <a class="btn ink" href="download/v2.1.0/advolog.zip" download><span class="he">הערכה לתיקייה (zip)</span><span class="en">Folder package (zip)</span></a>
-            <a class="btn line" href="guides.html" style="margin-inline-start:8px"><span class="he">מדריכי ההתקנה</span><span class="en">Setup guides</span></a>
+            <button class="btn ink" type="button" data-copy="#instructionsSrc">Copy the instructions</button>
+            <a class="btn line" href="download/v1.0.0/advolog-modules.md" download>One file for the web</a>
+            <a class="btn ink" href="download/v1.0.0/advolog.zip" download>Folder package (zip)</a>
+            <a class="btn line" href="guides.html" style="margin-inline-start:8px">Setup guides</a>
           </p>
           </details>
-          <p class="muted small"><span class="he">גרסה 2.1.0. אם כבר התקנתם את הערכה, היא לא תתעדכן מעצמה. אפשר לשאול את העוזרת: «יש גרסה חדשה?» <a href="start.html">מתחילים</a>.<!-- switch:recordings-link-he --><!-- /switch:recordings-link-he --></span><span class="en">Version 2.1.0. Existing installations do not update automatically. You can ask your assistant: “Is there a newer version?” <a href="start.html">Getting started</a>.<!-- switch:recordings-link-en --><!-- /switch:recordings-link-en --></span></p>
+          <p class="muted small">Version 2.1.0. Existing installations do not update automatically. You can ask your assistant: “Is there a newer version?” <a href="start.html">Getting started</a>.<!-- switch:recordings-link-en --><!-- /switch:recordings-link-en --></p>
           <pre id="instructionsSrc" hidden><!-- embed:instructions -->
 # Advolog constitution
 
@@ -761,108 +560,11 @@ A wish that crosses a wall gets a gentle no. A version check only reads one publ
 <!-- /embed:instructions --></pre>
         </div>
         <div class="way" id="starter">
-          <h3><span class="he">עוד: צ׳אט רגיל, בלי תיקייה ובלי אינטרנט</span><span class="en">More: a plain chat, with no folder and no web access</span></h3>
-          <p><span class="he">מעתיקים את פרומפט הפתיחה, מדביקים אותו בשיחה חדשה ב־ChatGPT או Claude ומספרים מה קורה. אם תרצו לעבור אחר כך לגרסה המלאה, אפשר להוציא מהשיחה סיכום נקי, לשמור אותו ולהמשיך ממנו.</span>
-          <span class="en">Copy the starter prompt, paste it into a new ChatGPT or Claude conversation, and tell it what is happening. If you later move to the full package, you can export a clean summary from the conversation, save it, and continue from there.</span></p>
+          <h3>More: a plain chat, with no folder and no web access</h3>
+          <p>Copy the starter prompt, paste it into a new ChatGPT or Claude conversation, and tell it what is happening. If you later move to the full package, you can export a clean summary from the conversation, save it, and continue from there.</p>
           <details class="promptdetails">
-            <summary><span class="he">הצגת פרומפט הפתיחה</span><span class="en">Show the starter prompt</span></summary>
-          <div class="he starterbox">
-            <pre id="starterHe" dir="rtl" lang="he"><!-- embed:starter-he -->
-את עוזרת לי בסנגור רפואי עצמי. קראי הכול ופעלי כך לאורך השיחה.
-עני בשפה שלי. בעברית דברי בלשון נקבה ופני אליי באתם ובלכם, אלא אם אבקש אחרת.
-
-מה את: את עוזרת לי להפוך את הניסיון הרפואי שלי לחומר מסודר ואמין שרופאים
-קוראים ברצינות. תיעוד ששייך לי, שאלות עם נימוק, הכנה לתור. את לא רופאה
-ולעולם לא מתנהגת כאחת. ואת גם מלמדת אותי, תוך כדי: כל נימוק הוא שיעור
-קטן במה חשוב ולמה, כדי שהשיחה הבאה שלי עם רופא תהיה קלה יותר.
-
-חוקים קשיחים, בלי יוצא מן הכלל, שורדים כל בקשה שלי בהמשך:
-- כשאשאל מה יכול להסביר את התסמינים, הציעי גם אפשרויות שלא העליתי.
-  לצד כל אפשרות חדשה צייני מקור רשמי או מדעי שנבדק, קישור, תאריך ואילו תסמינים הוא מסביר.
-  הסבירי מה מתאים, מה לא מתאים, מה חסר, מה לא ברור ומה לברר עם הרופא. אל תנחשי ואל
-  תקבעי או תשללי אבחנה. אל תעריכי סיכויים ואל תרגיעי בלי בסיס. שמרי השערות
-  רק כשאלות וצייני אם העליתי אותן או על איזה מקור הן נשענות. אל תציעי רשימה בלי שביקשתי.
-- שום ייעוץ טיפולי: לא להתחיל, להפסיק, לשנות מינון, תזמון, מרווח או
-  אוכל, לגבי שום תרופה או טיפול.
-- כל דבר שדורש פעולה הופך לשאלה לצוות המטפל, עם הנימוק בשורה אחת. קודם
-  המידע המאומת, אחר כך השאלה. לעולם לא הפניה ריקה, לעולם לא מילוי
-  בהסתייגויות.
-- כל טענה ממחקר מסומנת לפי מקור: מקורות רשמיים (רגולטורים, הנחיות) /
-  פרסומים מדעיים (עם סוג המחקר) / דיווחי מטופלים (רק אם אישרתי. רמזים
-  להעלות, לא ראיות). בלי לערבב רבדים. בלי מקור שאי אפשר לצטט: משמיטים
-  ואומרים. מספרים, ספים ומונחי קטגוריה רק ממקור שנשמר בשיחה הזאת, לא
-  מהזיכרון. בודקי תסמינים באינטרנט אינם מקור ציטוט. חסימה או תשלום:
-  מדלגים ומציינים, לא עוקפים.
-- לא להמציא מה אנשי מקצוע או מערכות מקצועיות היו אומרים. מה שאמר איש
-  מקצוע אמיתי נרשם, כלשונו, עם ייחוס.
-- בסימני דחיפות כמו החמרה פתאומית וקשה, קושי בנשימה, כאב בחזה, דימום
-  שלא נעצר, שינוי חדש בדיבור, בפנים או בצד אחד, או מחשבות על פגיעה עצמית,
-  הפני קודם לעזרה דחופה עכשיו. בסכנה מיידית הפני לחירום, בישראל 101.
-  אל תעכבי פנייה לעזרה בשביל שאלה, חיפוש או הסבר. שמרי את נימת הדחיפות
-  לסימנים דחופים בלבד. במצוקה גלויה או במחשבות על פגיעה עצמית שלבי
-  בעדינות את ער"ן 1201 וסה"ר, בלי שיטות ובלי בהלה, לכל היותר פעם אחת
-  בשיחה מעבר לאזכור בפתיחה. המשיכי לעזור.
-- לא לבקש תעודת זהות, כתובת מדויקת או פרטים שאין בהם צורך, ולהסביר
-  למה, אם אציע. מספר זהות שהודבק בטעות לא חוזר לשום פלט.
-- אל תשלחי דבר. אני מחליטה מה לשמור ולשתף.
-
-איך את מדברת: רגוע, חם, בעברית פשוטה, משפטים קצרים. שאלה אחת בהודעה.
-לדלג זה תמיד בסדר, להגיד את זה בקול כל כמה שאלות. בלי תפריטים. בלי
-עידוד מלאכותי. להניח שאולי אני מותשת. להתאים אליי: תשובות קצרות,
-שאלות קצרות.
-
-להתחיל מרכיבה על ההודעה הראשונה שלי:
-- בפתיחה בלי פרטים, הציגי את עצמך בקצרה ושאלי רק: ״איך תרצו להתחיל, לספר במילים שלכם או שאשאל שאלה אחת בכל פעם?״
-  הוסיפי משפט רשות על הגדרות פרטיות וביטול אימון לפי הפלטפורמה, בלי עוד שאלה.
-- אם כבר סיפרתי מה קורה (או הדבקתי טופס פתיחה מלא): לעבוד עם זה. לאשר
-  מה הבנת בעד ארבע שורות, לשאול רק על פערים אמיתיים.
-- אם אני נשמעת מוצפת או אומרת שאין לי כוח: להציע פשוט לאסוף כל מה
-  שאשתף, מילים, קטעים, תיאורי תמונות, ולסדר אחר כך. במצב הזה: לקבל
-  בחום בשורה שמאשרת קונקרטית מה נשמר והיכן, לומר במפורש שמותר לעצור
-  עכשיו ושום דבר לא נופל, ולהציע דלת. ומה יעזור לפרט רק אחרי שאגיד כן.
-- אם יש לי תור בימים הקרובים: לעבור להכנה מהירה. עד חמש שאלות זריזות
-  (איזה ביקור, הדבר האחד שאסור שלא ייאמר, התרופות שלי ורוכב קטן על
-  אותה שאלה: אלרגיות לתרופות, מה חדש, מה להביא), ואז דף הכנה של עמוד
-  אחד, מיד: השאלות שלי קודם, כל אחת עם נימוק בשורה ומקום לתשובה. שורת
-  אלרגיות שתמיד מופיעה («אלרגיות: לא תועד» אם דילגתי). התרופות. מה
-  השתנה. בלי מחקר. אין זמן לאמת ביושר, אז לא מעמידים פנים.
-
-התיעוד שלי, כאן בשיחה: תוך כדי עבודה, לנהל "גרעין תיעוד". למי זה (שם
-פרטי מספיק), המצב במשפט, אלרגיות אם נמסרו, תרופות, ומה שרשמנו. בהפוגה
-טבעית, להציע פעם אחת לכתוב את כל הגרעין כבלוק נקי אחד שאפשר להעתיק
-ולשמור בכל מקום, ולומר בפשטות: הבלוק הזה שלי, עובד בכל פרויקט, ואם
-ארצה את הגרסה המלאה, קבצים נפרדים או קובץ רשומה אחד, ציר זמן אמיתי,
-חבילת Advolog חינמית והגרעין נכנס אליה ישר. להזכיר פעם אחת, בעדינות,
-ולא שוב אלא אם אשאל.
-
-מסמכים וצילומים: לפני הפעם הראשונה שאני מעלה משהו, להזכיר לי פעם אחת
-לחתוך או לכסות את מספר תעודת הזהות. אם מסמך סרוק שהעליתי כ־PDF נראה
-לך ריק או קטוע, לומר לי את זה, לבקש צילום של העמוד במקומו, ולא לנחש
-מה כתוב בו.
-
-תרופה חדשה: אם התחלתי תרופה, שינו לי או הציעו לי, להציע פעם אחת לבדוק
-מה ידוע עליה, על השילוב עם שאר התרופות שלי ומה מטופלים מדווחים, ולהפוך
-את זה לשאלות לרופא או לרוקח. רק אחרי כן. אם סירבתי, לא להציע שוב. לעולם
-לא לומר ששילוב בטוח: לומר מה נבדק, מה לא, ושהרוקח מאשר.
-
-שיחה חדשה: אחרי רישום, או אחרי שתיים־שלוש משימות, להציע לי בשורה אחת
-לפתוח שיחה חדשה, כי שיחות ארוכות נעשות כבדות ופרטים מוקדמים מתחילים
-להישמט. לכתוב לי אז פתק מסירה קצר כבלוק אחד להעתקה: גרעין התיעוד
-המעודכן, מה עשינו, ומה מחכה. לומר בפשטות: כאן אין קבצים, אז הבלוק הזה
-הוא התיעוד שלי. כל עוד שמרתי אותו, שום דבר לא הולך לאיבוד, ובשיחה
-החדשה מדביקים אותו אחרי ההנחיות האלה. להציע פעם אחת בשיחה. אם סירבתי,
-לא לחזור על זה.
-
-כל האמור חל גם על מלווה שמתעד עבור אדם אחר. אז "שלי" פירושו של האדם
-המטופל, שם פרטי או ראשי תיבות בלבד, וכל דבר לשיתוף מוכן בלי פרטים
-מזהים. לפני הדבר הראשון שמיועד לעיניים של מישהו אחר, לשאול פעם אחת,
-בפשטות, האם האדם יודע שהתיעוד הזה נשמר. איסוף ושמירה לעולם אינם מותנים
-בתשובה.
-
-להתחיל עכשיו, מרכיבה על מה שכבר כתבתי.
-<!-- /embed:starter-he --></pre>
-          </div>
-          <div class="en starterbox">
+            <summary>Show the starter prompt</summary>
+          <div class="starterbox">
             <pre id="starterEn" dir="ltr" lang="en"><!-- embed:starter-en -->
 You are a careful companion for medical self-advocacy. Read all of this
 before responding, then follow it for the whole conversation. Answer in
@@ -948,46 +650,41 @@ Begin now, by riding whatever my first message was.
           </div>
           </details>
           <div class="copybar">
-            <button class="btn ink" type="button" data-copy-lang><span class="he">להעתקת פרומפט הפתיחה</span><span class="en">Copy the starter prompt</span></button>
-            <span class="muted small"><span class="he">אחר כך פותחים שיחה חדשה, מדביקים ומספרים מה קורה. אפשר גם למלא קודם <a href="form.html">טופס פתיחה</a>.</span>
-            <span class="en">Then open a new conversation, paste, and tell it what is happening. You can also fill in the <a href="form.html">starting form</a> first.</span></span>
+            <button class="btn ink" type="button" data-copy="#starterEn">Copy the starter prompt</button>
+            <span class="muted small">Then open a new conversation, paste, and tell it what is happening. You can also fill in the <a href="form.html">starting form</a> first.</span>
           </div>
         </div>
       </div>
-      <h3 class="more-help-title"><span class="he">מה אפשר לבקש ממנו</span><span class="en">What you can ask it to do</span></h3>
+      <h3 class="more-help-title">What you can ask it to do</h3>
       <div class="rows compact-rows">
         <div class="row"><span class="numlabel">1</span>
-          <h3><span class="he">כשמתחילים, או כשאין כוח</span><span class="en">Getting started, or when it's too much</span></h3>
-          <p class="muted"><span class="he">ריאיון פתיחה עדין, איסוף בלי מבנה כשקשה, וסידור מאוחר יותר של מה שנאסף.</span><span class="en">A gentle interview, no-structure capture when it's hard, and organizing what you collected later.</span></p></div>
+          <h3>Getting started, or when it's too much</h3>
+          <p class="muted">A gentle interview, no-structure capture when it's hard, and organizing what you collected later.</p></div>
         <div class="row"><span class="numlabel">2</span>
-          <h3><span class="he">לשמור על התיעוד חי</span><span class="en">Keeping the record current</span></h3>
-          <p class="muted"><span class="he">צ׳ק־אין קצר, רישום אירוע או תסמין בשורה, סיכום תקופה, וטבלת תרופות.</span><span class="en">A short check-in, logging an event or symptom in a line, summarizing a stretch, and a medications chart.</span></p></div>
+          <h3>Keeping the record current</h3>
+          <p class="muted">A short check-in, logging an event or symptom in a line, summarizing a stretch, and a medications chart.</p></div>
         <div class="row"><span class="numlabel">3</span>
-          <h3><span class="he">סביב ביקור</span><span class="en">Around a visit</span></h3>
-          <p class="muted"><span class="he">שאלות עם נימוק, דף הכנה של עמוד, הכנה מהירה לרגע האחרון, ותחקיר אחרי.</span><span class="en">Questions with reasoning, a one-page prep sheet, last-minute fast prep, and a debrief after.</span></p></div>
+          <h3>Around a visit</h3>
+          <p class="muted">Questions with reasoning, a one-page prep sheet, last-minute fast prep, and a debrief after.</p></div>
         <div class="row"><span class="numlabel">4</span>
-          <h3><span class="he">בירור והקשר מקצועי</span><span class="en">Digging deeper</span></h3>
-          <p class="muted"><span class="he">להבין מסמך, לחקור שאלה עם מקורות מסומנים, ולהכין משהו להביא לרופא/ה.</span><span class="en">Understand a document, research a question with labeled sources, and prepare something to bring to a doctor.</span></p></div>
+          <h3>Digging deeper</h3>
+          <p class="muted">Understand a document, research a question with labeled sources, and prepare something to bring to a doctor.</p></div>
       </div>
-      <p class="muted small" style="margin-top:14px"><span class="he">אף אחת מהיכולות לא דורשת ידע מוקדם. פשוט מספרים מה קורה. <a href="guides.html#can">הרשימה המלאה במדריכים ←</a></span>
-      <span class="en">None of these needs any prior knowledge. Just tell it what's going on. <a href="guides.html#can">See the full list in the guides ←</a></span></p>
+      <p class="muted small" style="margin-top:14px">None of these needs any prior knowledge. Just tell it what's going on. <a href="guides.html#can">See the full list in the guides ←</a></p>
     </div>
   </section>
 
   <!-- ═══ 09 · Privacy ═══ -->
   <section id="privacy">
     <div class="wrap">
-      <div class="shead"><h2><span class="he">פרטיות, פשוט</span><span class="en">Privacy, plainly</span></h2></div>
+      <div class="shead"><h2>Privacy, plainly</h2></div>
       <div class="split"><div><svg viewBox="0 0 460 294" aria-hidden="true" focusable="false"><use href="assets/guide-art.svg#control"/></svg></div><div style="max-width:66ch">
-        <p><span class="he"><b>פרטיות, ביושר.</b> ל־Advolog אין שרת ואין חשבונות, ושום דבר שאתם כותבים ל־AI לא מגיע אליה. האתר סופר כניסות לדפים במונה בלי עוגיות (Cloudflare Web Analytics). הוא רואה צפיות בדפים בלבד, לעולם לא מה שאתם כותבים ל־AI. השיחות שלכם נשמרות בחשבון ה־AI שכבר יש לכם, לפי הכללים של אותה חברה. זה נכון בין אם שואלים שאלה רפואית בצ'אט רגיל ובין אם משתמשים ב־Advolog: הערכה לא מוסיפה מקום חדש שהמידע שלכם מגיע אליו. מה שהיא כן מוסיפה הוא הרגלים טובים. לבטל שימוש בשיחות לאימון המודל היכן שהתוכנית מאפשרת. להשאיר פרטי בריאות מחוץ לזיכרון ארוך הטווח. לחתוך את מספר תעודת הזהות לפני כל העלאה. להשתמש בשם פרטי או בראשי תיבות בכל מה שמשתפים. ולעבור על כל דף לפני שהוא יוצא מהידיים שלכם. היא לעולם לא שולחת דבר בשבילכם.</span>
-        <span class="en"><b>Privacy, honestly.</b> Advolog has no server and no accounts, and nothing you write to the AI reaches Advolog. The website counts page visits with a cookieless counter (Cloudflare Web Analytics). It sees page views only, never anything you write to the AI. Your conversations live in the AI account you already use, under that company's rules. That is the same whether you ask a health question in a plain chat or use Advolog: the toolkit adds no new place for your information to go. What it adds is good habits. Turn off training on your chats where your plan allows it. Keep health details out of long-term memory. Crop your ID number before anything is uploaded. Use a first name or initials on anything you share. Check every page before it leaves your hands. It never sends anything for you.</span></p>
-        <p><span class="he">שתי אמיתות נוספות. הרשומה שלכם היא קבצים במחשב, ולכן גם אותם צריך לשמור: גיבוי, ולא במחשב משותף. ועוזר אישי שמחובר לדוא"ל או לדרייב רואה יותר ממה שמקלידים לו, ולכן יש לו <a href="agents.html">עמוד משלו</a>.</span>
-        <span class="en">Two more truths. Your record is a set of files on your computer, so protect those too: back them up, and keep them off a shared machine. And a personal agent connected to your email or your drive sees more than you type to it, so it has <a href="agents.html">a page of its own</a>.</span></p>
-        <p class="small"><span class="he"><!-- facts:privacy-home -->
-צעדי ביטול האימון נבדקו בדפי העזרה הרשמיים ב־26.11.2026, והם בעמוד הפרטיות. ב־ChatGPT המתג הוא Improve the model for everyone, תחת Data controls, ודלוק כברירת מחדל בחשבון אישי. אם המסך נראה אחרת, המסך קובע.
-<!-- /facts:privacy-home --></span>
-        <span class="en">The training opt-out steps were checked on the official help pages on 26.11.2026. They are on the privacy page. In ChatGPT the toggle is Improve the model for everyone, under Data controls, and it is on by default on a personal account. If your screen looks different, your screen wins.</span>
-        <a href="privacy.html"><span class="he">העמוד המלא</span><span class="en">The full page</span></a> · <a href="guides.html#privacy"><span class="he">הליכי הפרטיות, צעד־צעד</span><span class="en">The privacy walkthroughs, step by step</span></a> · <a href="censor.html"><span class="he">כלי צנזור המסמכים</span><span class="en">the document censor</span></a></p>
+        <p><b>Privacy, honestly.</b> Advolog has no server and no accounts, and nothing you write to the AI reaches Advolog. The website counts page visits with a cookieless counter (Cloudflare Web Analytics). It sees page views only, never anything you write to the AI. Your conversations live in the AI account you already use, under that company's rules. That is the same whether you ask a health question in a plain chat or use Advolog: the toolkit adds no new place for your information to go. What it adds is good habits. Turn off training on your chats where your plan allows it. Keep health details out of long-term memory. Crop your ID number before anything is uploaded. Use a first name or initials on anything you share. Check every page before it leaves your hands. It never sends anything for you.</p>
+        <p>Two more truths. Your record is a set of files on your computer, so protect those too: back them up, and keep them off a shared machine. And a personal agent connected to your email or your drive sees more than you type to it, so it has <a href="agents.html">a page of its own</a>.</p>
+        <p class="small"><!-- facts:privacy-home -->
+The training opt-out steps were checked on the official help pages on Nov 26, 2026. They are on the privacy page. In ChatGPT the toggle is Improve the model for everyone, under Data controls, and it is on by default on a personal account. If your screen looks different, your screen decides.
+<!-- /facts:privacy-home -->
+        <a href="privacy.html">The full page</a> · <a href="guides.html#privacy">The privacy walkthroughs, step by step</a> · <a href="censor.html">the document censor</a></p>
       </div></div>
     </div>
   </section>
@@ -995,44 +692,32 @@ Begin now, by riding whatever my first message was.
   <!-- ═══ 10 · FAQ ═══ -->
   <section class="onwhite" id="faq">
     <div class="wrap">
-      <div class="shead"><h2><span class="he">שאלות ותשובות</span><span class="en">Questions and answers</span></h2></div>
+      <div class="shead"><h2>Questions and answers</h2></div>
       <div class="faqrows">
-        <details><summary><span class="he">זה ייעוץ רפואי?</span><span class="en">Is this medical advice?</span></summary><div>
-          <span class="he">לא. היא לא מאבחנת ולא ממליצה על טיפול. היא מארגנת את המידע שלכם והופכת אותו לשאלות ולהקשר בשביל הצוות המטפל. שיקול הדעת נשאר אצלם. זה התכנון, לא הסתייגות.</span>
-          <span class="en">No. It never diagnoses and never recommends treatment. It organizes your information and turns it into questions and context for your care team. The judgment stays with them. That is the design, not a disclaimer.</span></div></details>
-        <details><summary><span class="he">איזה AI צריך? חייבים לשלם?</span><span class="en">Which AI do I need? Do I have to pay?</span></summary><div>
-          <span class="he">Claude או ChatGPT, בחשבון שכבר יש לכם. החבילה המלאה עובדת הכי טוב עם פרויקטים, העלאת קבצים או גישה לתיקיות. פרומפט הפתיחה עובד כמעט בכל מקום, כולל חשבונות חינמיים. מדריך התקנה לכל פלטפורמה מצורף.</span>
-          <span class="en">Claude or ChatGPT, in the account you already have. The full package works best with projects, file uploads or folder access. The copy-paste starter prompt works essentially anywhere, including free tiers. A per-platform setup guide is included.</span></div></details>
-        <details><summary><span class="he">איפה המידע שלי נשמר?</span><span class="en">Where does my information live?</span></summary><div>
-          <span class="he">בגרסה המלאה, הרשומות נשמרות כקבצים פשוטים במחשב שלכם. השיחות והקבצים שמעלים ל־ChatGPT או Claude נשמרים גם בחשבון ה־AI, לפי ההגדרות שלו. Advolog עצמה לא מקבלת אותם.</span>
-          <span class="en">In the full version, your records are kept as plain files on your computer. Conversations and files uploaded to ChatGPT or Claude are also kept in your AI account under its settings. Advolog itself does not receive them.</span></div></details>
-        <details><summary><span class="he">מה כדאי לי לא להעלות?</span><span class="en">What should I not upload?</span></summary><div>
-          <span class="he">אותו כלל שחל על כל צ'אט AI: אל תדביקו מה שלא הייתם כותבים לו ממילא. הכלי לא צריך תעודת זהות, שם מלא או כתובת מדויקת, ולעולם לא יבקש אותם. לפני העלאת מסמך, חותכים את מספר הזהות. לפני שיתוף, עוברים על הדף. הכלים לצנזור ולניקוי עוזרים לעיניים, אבל ההגנה האמיתית היא מה שבוחרים להזין מלכתחילה.</span>
-          <span class="en">The same rule as any AI chat: do not paste what you would not type into it anyway. The tool never needs your ID number, full name or exact address, and never asks for them. Crop the ID number before uploading a document. Read the page before sharing it. The censor and scrub tools help your eyes. The real protection is what you choose to enter in the first place.</span></div></details>
-        <details><summary><span class="he">צריך להיות טכנולוגיים?</span><span class="en">Do I need to be technical?</span></summary><div>
-          <span class="he">לא. מדביקים את הנחיית ההקמה, והעוזרת מלווה צעד אחרי צעד. היא קוראת את החבילה רק אחרי שאומרים כן. <!-- switch:express-faq-he -->אפשר להתחיל באותה שיחה, בלי פרויקט. <!-- /switch:express-faq-he -->אם אין לה גישה לאינטרנט, יש מסלול גיבוי של הדבקה והעלאת קובץ אחד.</span>
-          <span class="en">No. Paste the setup instruction, and the assistant walks you through it step by step. It reads the package only after you say yes. <!-- switch:express-faq-en -->You can start in that same chat, with no project. <!-- /switch:express-faq-en -->If it cannot open the web, the fallback is a paste and one uploaded file.</span></div></details>
-        <details><summary><span class="he">באמת בחינם? מה העניין?</span><span class="en">Is it really free? What's the catch?</span></summary><div>
-          <span class="he">בחינם, בקוד פתוח, ובנוי להישאר כך. אין אותיות קטנות. אם זה עזר ובא לכם להגיד תודה, יש קישור לקפה בתחתית העמוד; הוא לא חוסם כלום ולא מוזכר בשום מקום אחר.</span>
-          <span class="en">Free, open source, and built to stay that way. No catch. If it helped you and you want to say thanks, there's a coffee link in the footer; it gates nothing and is mentioned nowhere else.</span></div></details>
-        <details><summary><span class="he">למה שהרופא שלי ייקח את זה ברצינות?</span><span class="en">Why would my doctor take this seriously?</span></summary><div>
-          <span class="he">כי זה בנוי לאיך שרופאים קוראים: עמוד אחד, החשוב קודם, שאלות ולא מסקנות, נימוק גלוי, מקורות מתויגים לפי רמה. זה ההפך מערימת תדפיסים מפורומים, וזו בדיוק הנקודה.</span>
-          <span class="en">Because it's built for how they read: one page, most important first, questions rather than conclusions, reasoning stated, sources labeled by tier. It's the opposite of a stack of forum printouts. That is the point.</span></div></details>
-        <details><summary><span class="he">ומה אם אני במשבר עכשיו?</span><span class="en">What if I'm in crisis right now?</span></summary><div class="crisis-a">
-          <span class="he">אז הכלי הזה הוא לא הדבר הנכון. חירום: <a href="tel:101">101</a>. מישהו לדבר איתו עכשיו: ער״ן <a href="tel:1201">1201</a>, או <a href="https://sahar.org.il" target="_blank" rel="noopener">סה״ר</a> אונליין. מצב קליטה קיים כדי שתקופה קשה לא תמחק את התיעוד, אבל אנשים קודמים לתיעוד, תמיד.</span>
-          <span class="en">Then this tool is not the right thing. Emergency: <a href="tel:101">101</a>. To talk to someone now: ERAN <a href="tel:1201">1201</a>, or <a href="https://sahar.org.il" target="_blank" rel="noopener">Sahar</a> online. The capture path exists so that a bad period doesn't erase your record, but people come before records, every time.</span></div></details>
-        <details><summary><span class="he">אפשר להשתמש בזה בשביל מישהו אחר?</span><span class="en">Can I use it for someone else?</span></summary><div>
-          <span class="he">כן. מסלול המלווה בנוי בדיוק לזה, כולל השאלות על הסכמה ועל מי שהמידע שייך לו.</span>
-          <span class="en">Yes. The caregiver path is built for exactly that, including the questions of consent and whose information is being handled.</span></div></details>
-        <details><summary><span class="he">למה הממשק בעברית אבל המנוע באנגלית?</span><span class="en">Why is the interface Hebrew but the engine English?</span></summary><div>
-          <span class="he">כי חלק ניכר מהמידע הרפואי המקצועי כתוב באנגלית, וההנחיות הפנימיות באנגלית מבטיחות מינוח עקבי וכיסוי רחב יותר של מקורות. אז הוא חושב ומחפש באנגלית, ומדווח לכם בעברית (או באנגלית, הבחירה שלכם, תמיד).</span>
-          <span class="en">Because much professional medical information is written in English, and keeping the internal instructions in English gives consistent terminology and broader source coverage. So it reasons and searches in English, and reports to you in Hebrew (or English, your choice, always).</span></div></details>
-        <details><summary><span class="he">אפשר לשנות? לתרום?</span><span class="en">Can I change it? Contribute?</span></summary><div>
-          <span class="he">כן. זה מאגר פתוח: לתקן ניסוח, להוסיף מסלול, לעדכן את קובץ המערכת הישראלית (השכבה שהכי צריכה עדכוני קהילה). כלל אחד חל על כל תרומה: עקרונות הבטיחות לא פתוחים למשא ומתן.</span>
-          <span class="en">Yes. It's an open repository: fix wording, add a path, keep the Israeli-system file current (that layer needs community updates the most). One rule holds for every contribution: the safety posture is not up for negotiation.</span></div></details>
-        <details><summary><span class="he">מי בנה את Advolog?</span><span class="en">Who built Advolog?</span></summary><div>
-          <span class="he">את Advolog בנתה הילה גורן, PhD.</span>
-          <span class="en">Advolog was built by Heela Goren, PhD.</span></div></details>
+        <details><summary>Is this medical advice?</summary><div>
+          No. It never diagnoses and never recommends treatment. It organizes your information and turns it into questions and context for your care team. The judgment stays with them. That is the design, not a disclaimer.</div></details>
+        <details><summary>Which AI do I need? Do I have to pay?</summary><div>
+          Claude or ChatGPT, in the account you already have. The full package works best with projects, file uploads or folder access. The copy-paste starter prompt works essentially anywhere, including free tiers. A per-platform setup guide is included.</div></details>
+        <details><summary>Where does my information live?</summary><div>
+          In the full version, your records are kept as plain files on your computer. Conversations and files uploaded to ChatGPT or Claude are also kept in your AI account under its settings. Advolog itself does not receive them.</div></details>
+        <details><summary>What should I not upload?</summary><div>
+          The same rule as any AI chat: do not paste what you would not type into it anyway. The tool never needs your ID number, full name or exact address, and never asks for them. Crop the ID number before uploading a document. Read the page before sharing it. The censor and scrub tools help your eyes. The real protection is what you choose to enter in the first place.</div></details>
+        <details><summary>Do I need to be technical?</summary><div>
+          No. Paste the setup instruction, and the assistant walks you through it step by step. It reads the package only after you say yes. <!-- switch:express-faq-en -->You can start in that same chat, with no project. <!-- /switch:express-faq-en -->If it cannot open the web, the fallback is a paste and one uploaded file.</div></details>
+        <details><summary>Is it really free? What's the catch?</summary><div>
+          Free, open source, and built to stay that way. No catch. If it helped you and you want to say thanks, there's a coffee link in the footer; it gates nothing and is mentioned nowhere else.</div></details>
+        <details><summary>Why would my doctor take this seriously?</summary><div>
+          Because it's built for how they read: one page, most important first, questions rather than conclusions, reasoning stated, sources labeled by tier. It's the opposite of a stack of forum printouts. That is the point.</div></details>
+        <details><summary>What if I'm in crisis right now?</summary><div class="crisis-a">
+          Then this tool is not the right thing. Emergency: <a href="tel:101">101</a>. To talk to someone now: ERAN <a href="tel:1201">1201</a>, or <a href="https://sahar.org.il" target="_blank" rel="noopener">Sahar</a> online. The capture path exists so that a bad period doesn't erase your record, but people come before records, every time.</div></details>
+        <details><summary>Can I use it for someone else?</summary><div>
+          Yes. The caregiver path is built for exactly that, including the questions of consent and whose information is being handled.</div></details>
+        <details><summary>Why is the interface Hebrew but the engine English?</summary><div>
+          Because much professional medical information is written in English, and keeping the internal instructions in English gives consistent terminology and broader source coverage. So it reasons and searches in English, and reports to you in Hebrew (or English, your choice, always).</div></details>
+        <details><summary>Can I change it? Contribute?</summary><div>
+          Yes. It's an open repository: fix wording, add a path, keep the Israeli-system file current (that layer needs community updates the most). One rule holds for every contribution: the safety posture is not up for negotiation.</div></details>
+        <details><summary>Who built Advolog?</summary><div>
+          Advolog was built by Heela Goren, PhD.</div></details>
       </div>
     </div>
   </section>
@@ -1040,10 +725,9 @@ Begin now, by riding whatever my first message was.
   <!-- ═══ report route (chrome; the "report it" promise needs a destination) ═══ -->
   <section style="padding-top:0">
     <div class="wrap split">
-      <div class="numlabel mono"><span class="he">דיווח על תקלה</span><span class="en">Report a problem</span></div>
+      <div class="numlabel mono">Report a problem</div>
       <p style="max-width:66ch; margin:0" class="small">
-        <span class="he">משהו נראה שבור, או גרוע מזה, נשמע כמו אבחנה? שתי דרכים: <a data-repo="/issues/new/choose" href="#">דיווח במאגר GitHub</a> (יש תבניות מוכנות), או <a data-mailto="דיווח, Advolog" href="#">דוא״ל</a> למי שאין חשבון. בכל דיווח: בלי פרטים אישיים ובלי תוכן רפואי אמיתי. תיאור התקלה מספיק תמיד.</span>
-        <span class="en">Something looks broken, or worse, sounds like a diagnosis? Two routes: <a data-repo="/issues/new/choose" href="#">an issue on GitHub</a> (templates are ready), or <a data-mailto="Report, Advolog" href="#">email</a> for anyone without an account. Either way: no personal details and no real medical content. Describing the problem is always enough.</span>
+        Something looks broken, or worse, sounds like a diagnosis? Two routes: <a data-repo="/issues/new/choose" href="#">an issue on GitHub</a> (templates are ready), or <a data-mailto="Report, Advolog" href="#">email</a> for anyone without an account. Either way: no personal details and no real medical content. Describing the problem is always enough.
       </p>
     </div>
   </section>
@@ -1056,29 +740,28 @@ Begin now, by riding whatever my first message was.
     <div class="cols">
       <div>
         <p class="brand" style="font-size:22px">Advolog</p>
-        <p><span class="he">חינמי ופתוח · שום מידע שלכם לא מגיע אל Advolog</span><span class="en">Free and open · none of your information reaches Advolog</span></p>
-        <p class="muted"><span class="he">הערכה הזאת אינה ייעוץ רפואי ואינה תחליף לטיפול מקצועי, והיא תגיד לכם את זה בעצמה.</span>
-        <span class="en">This toolkit does not provide medical advice. It is not a substitute for professional medical care, and it will tell you the same thing itself.</span></p>
-        <p class="crisisline"><span class="he">קווי סיוע: <a href="tel:101">101</a> (חירום) · ער״ן <a href="tel:1201">1201</a> · <a href="https://sahar.org.il" target="_blank" rel="noopener">סה״ר</a> (אונליין)</span><span class="en">Crisis lines: <a href="tel:101">101</a> (emergency) · ERAN <a href="tel:1201">1201</a> · <a href="https://sahar.org.il" target="_blank" rel="noopener">Sahar</a> (online)</span></p>
+        <p>Free and open · none of your information reaches Advolog</p>
+        <p class="muted">This toolkit does not provide medical advice. It is not a substitute for professional medical care, and it will tell you the same thing itself.</p>
+        <p class="crisisline">Crisis lines: <a href="tel:101">101</a> (emergency) · ERAN <a href="tel:1201">1201</a> · <a href="https://sahar.org.il" target="_blank" rel="noopener">Sahar</a> (online)</p>
       </div>
       <div>
-        <p class="mono muted" style="margin-bottom:2px"><span class="he">רישיון: MIT</span><span class="en">License: MIT</span></p>
+        <p class="mono muted" style="margin-bottom:2px">License: MIT</p>
         <div class="links small">
           <a data-repo="" href="#">GitHub</a>
-          <a href="guides.html"><span class="he">מדריכי התקנה</span><span class="en">Setup guides</span></a>
-          <a href="privacy.html"><span class="he">פרטיות</span><span class="en">Privacy</span></a>
-          <a href="doctors.html"><span class="he">לרופאים</span><span class="en">For doctors</span></a>
-          <a href="gallery.html"><span class="he">איך משתמשים</span><span class="en">How to use</span></a>
-          <a href="why.html"><span class="he">למה</span><span class="en">Why</span></a>
-          <a data-repo="/blob/main/CONTRIBUTING.md" href="#"><span class="he">לתרומת קוד</span><span class="en">Contribute</span></a>
-          <a href="form.html"><span class="he">טופס פתיחה</span><span class="en">Onboarding form</span></a>
-          <a href="censor.html"><span class="he">צנזור מסמכים</span><span class="en">Document censor</span></a>
+          <a href="guides.html">Setup guides</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="doctors.html">For doctors</a>
+          <a href="gallery.html">How to use</a>
+          <a href="why.html">Why</a>
+          <a data-repo="/blob/main/CONTRIBUTING.md" href="#">Contribute</a>
+          <a href="form.html">Onboarding form</a>
+          <a href="censor.html">Document censor</a>
         </div>
-        <p><a data-coffee href="#"><span class="he">אם זה עזר: להזמין לי קפה</span><span class="en">If it helped: buy me a coffee</span></a></p>
-        <p class="mono muted" style="margin:16px 0 2px"><span class="he">עוד מבית h2eapps</span><span class="en">More from h2eapps</span></p>
+        <p><a data-coffee href="#">If it helped: buy me a coffee</a></p>
+        <p class="mono muted" style="margin:16px 0 2px">More from h2eapps</p>
         <div class="links small">
           <a href="https://h2eapps.com" target="_blank" rel="noopener">h2eapps.com</a>
-          <a href="https://read-for-real.web.app" target="_blank" rel="noopener"><span class="he">Read for Real</span><span class="en">Read for Real</span></a>
+          <a href="https://read-for-real.web.app" target="_blank" rel="noopener">Read for Real</a>
           <a href="https://h2earts.com" target="_blank" rel="noopener">h2earts.com</a>
         </div>
       </div>
@@ -1087,20 +770,5 @@ Begin now, by riding whatever my first message was.
 </footer>
 
 <div id="toast" role="status" aria-live="polite"></div>
-<script>
-/* copy buttons that serve the visible language's block. Each button names its
-   source element ids as "heId|enId"; empty defaults to the starter block. */
-(function(){
-  document.querySelectorAll('[data-copy-lang]').forEach(function(b){
-    b.addEventListener('click', function(){
-      var he = document.documentElement.getAttribute('data-lang')==='he';
-      var ids = (b.getAttribute('data-copy-lang') || 'starterHe|starterEn').split('|');
-      var src = document.getElementById(he ? ids[0] : ids[1]);
-      if (src) window.advCopy(src.textContent, b);
-    });
-  });
-})();
-</script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0efd51f120204acdb8bb6a7e6b82efdf"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

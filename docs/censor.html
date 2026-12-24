@@ -4,29 +4,28 @@
      rectangles are painted opaque onto the pixel grid and the download is a fresh
      flattened PNG; no layers, no history, no carried metadata incl. EXIF/GPS.
      Fully client-side; no network; the original file is never modified. -->
-<html lang="he" dir="rtl" data-lang="he">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="canonical" href="https://advolog.h2eapps.com/censor.html">
+<link rel="canonical" href="https://advolog-en.h2eapps.com/censor.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Advolog">
-<meta property="og:title" content="Advolog, אתם חיים עם זה חודשים. לרופא יש כמה דקות.">
-<meta property="og:description" content="ערכה חינמית ופתוחה שהופכת חודשים של התמודדות לעמוד אחד שהרופא יכול לקרוא, בתוך ה־AI שכבר יש לכם.">
-<meta property="og:url" content="https://advolog.h2eapps.com/censor.html">
-<meta property="og:image" content="https://advolog.h2eapps.com/assets/og-image.png">
+<meta property="og:title" content="Document censor, Advolog">
+<meta property="og:description" content="A free, open toolkit that turns months of coping into one page your doctor can read, inside the AI you already use.">
+<meta property="og:url" content="https://advolog-en.h2eapps.com/censor.html">
+<meta property="og:image" content="https://advolog-en.h2eapps.com/assets/og-image.png">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
-<meta property="og:locale" content="he_IL">
-<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Advolog, אתם חיים עם זה חודשים. לרופא יש כמה דקות.">
-<meta name="twitter:description" content="ערכה חינמית ופתוחה שהופכת חודשים של התמודדות לעמוד אחד שהרופא יכול לקרוא, בתוך ה־AI שכבר יש לכם.">
-<meta name="twitter:image" content="https://advolog.h2eapps.com/assets/og-image.png">
-<title data-he="צנזור מסמכים, Advolog" data-en="Document censor, Advolog">צנזור מסמכים, Advolog</title>
+<meta name="twitter:title" content="Document censor, Advolog">
+<meta name="twitter:description" content="A free, open toolkit that turns months of coping into one page your doctor can read, inside the AI you already use.">
+<meta name="twitter:image" content="https://advolog-en.h2eapps.com/assets/og-image.png">
+<title>Document censor, Advolog</title>
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js"></script>
 <link rel="stylesheet" href="assets/field-guide.css">
@@ -34,77 +33,71 @@
 <script defer src="assets/navigation.js"></script>
 </head>
 <body>
-<a class="skip" href="#main"><span class="he">דילוג לתוכן</span><span class="en">Skip to content</span></a>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="topbar">
   <div class="inner">
     <a class="brand" href="index.html" dir="ltr"><img src="assets/brand/mark.svg" alt="" width="33" height="33">Advolog</a>
-    <nav class="topnav" aria-label="ניווט ראשי" data-aria-he="ניווט ראשי" data-aria-en="Main navigation">
-      <a href="index.html"><span class="he">בית</span><span class="en">Home</span></a>
-      <a href="start.html"><span class="he">מתחילים</span><span class="en">Start</span></a>
-      <a href="gallery.html"><span class="he">דוגמאות</span><span class="en">Examples</span></a>
-      <a href="why.html"><span class="he">למה</span><span class="en">Why</span></a>
-      <a href="privacy.html"><span class="he">פרטיות</span><span class="en">Privacy</span></a>
+    <nav class="topnav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="start.html">Start</a>
+      <a href="gallery.html">Examples</a>
+      <a href="why.html">Why</a>
+      <a href="privacy.html">Privacy</a>
     </nav>
     <div class="nav-tools">
       <details class="nav-more">
-        <summary aria-label="העמוד הנוכחי הוא צנזור. עמודים נוספים" data-aria-he="העמוד הנוכחי הוא צנזור. עמודים נוספים" data-aria-en="Current page is Redact. More pages"><span class="he">צנזור</span><span class="en">Redact</span></summary>
-        <nav aria-label="עמודים נוספים" data-aria-he="עמודים נוספים" data-aria-en="More pages">
-          <a href="guides.html"><span class="he">מדריכי התקנה</span><span class="en">Setup guides</span></a>
-          <a href="agents.html"><span class="he">עוזר אישי</span><span class="en">Personal agent</span></a>
-          <a href="form.html"><span class="he">טופס פתיחה</span><span class="en">Onboarding form</span></a>
-          <a href="censor.html" aria-current="page"><span class="he">צנזור מסמכים</span><span class="en">Redact documents</span></a>
-          <a href="doctors.html"><span class="he">לרופאות ולרופאים</span><span class="en">For doctors</span></a>
-          <strong><span class="he">בעמוד הבית</span><span class="en">On the homepage</span></strong>
-          <a href="index.html#does"><span class="he">איך זה עוזר</span><span class="en">How it helps</span></a>
-          <a href="index.html#demo"><span class="he">דוגמה מתוך שיחה</span><span class="en">Sample conversation</span></a>
-          <a href="index.html#starter"><span class="he">הנחיה להעתקה</span><span class="en">Copy the prompt</span></a>
+        <summary aria-label="Current page is Redact. More pages">Redact</summary>
+        <nav aria-label="More pages">
+          <a href="guides.html">Setup guides</a>
+          <a href="agents.html">Personal agent</a>
+          <a href="form.html">Onboarding form</a>
+          <a href="censor.html" aria-current="page">Redact documents</a>
+          <a href="doctors.html">For doctors</a>
+          <strong>On the homepage</strong>
+          <a href="index.html#does">How it helps</a>
+          <a href="index.html#demo">Sample conversation</a>
+          <a href="index.html#starter">Copy the prompt</a>
         </nav>
       </details>
-      <button id="langBtn" class="tbtn" type="button">English</button>
-      <button id="scaleBtn" class="tbtn" type="button" aria-pressed="false" aria-label="טקסט גדול יותר" data-aria-he="טקסט גדול יותר" data-aria-en="Larger text">Aa</button>
+      <button id="scaleBtn" class="tbtn" type="button" aria-pressed="false" aria-label="Larger text">Aa</button>
     </div>
   </div>
 </header>
 
 <main id="main" class="wrap utility censor">
 <div class="task-lead"><div>
-  <h1><span class="he">צנזור חזותי, לפני שמישהו רואה</span><span class="en">Visual censor, before anyone sees</span></h1>
+  <h1>Visual censor, before anyone sees</h1>
   <p class="lead">
-    <span class="he">טוענים צילום של מסמך, משחירים את מה שלא צריך לצאת, משנים שם לקובץ, ומורידים עותק נקי. הכול קורה כאן, במחשב שלכם; הקובץ המקורי לא משתנה, ושום דבר לא נשלח לשום מקום. את העותק הנקי מעלים לשיחה, לא את המקור.</span>
-    <span class="en">Load a photo of a document, black out what must not leave, rename the file, and download a clean copy. Everything happens here, on your machine; the original file is untouched, and nothing is sent anywhere. Upload the clean copy to the conversation, not the original.</span>
+    Load a photo of a document, black out what must not leave, rename the file, and download a clean copy. Everything happens here, on your machine; the original file is untouched, and nothing is sent anywhere. Upload the clean copy to the conversation, not the original.
   </p></div><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-crop"/></svg></div>
   <p class="muted">
-    <span class="he">עובד עם תמונות (צילום או צילום מסך). קובצי PDF, לא בגרסה הזאת: אפשר לצלם את העמוד או לעשות צילום מסך, וזה עובד מצוין.</span>
-    <span class="en">Works with images (a photo or a screenshot). PDF files, not in this version: photograph or screenshot the page instead, which works fine.</span>
+    Works with images (a photo or a screenshot). PDF files, not in this version: photograph or screenshot the page instead, which works fine.
   </p>
 
   <div class="panel">
-    <input type="file" id="cfile" accept="image/*" aria-label="בחירת קובץ תמונה" data-aria-he="בחירת קובץ תמונה" data-aria-en="Choose an image file">
+    <input type="file" id="cfile" accept="image/*" aria-label="Choose an image file">
     <div id="carea" hidden>
       <p class="hint">
-        <span class="he">גוררים מלבן על כל אזור להשחרה (שם, ת״ז, מספר תיק, ברקוד). ההשחרה נצרבת בעותק, ואי אפשר להסיר אותה מהקובץ שיורד.</span>
-        <span class="en">Drag a rectangle over each area to black out (name, ID, file number, barcode). The redaction is burned into the copy and cannot be removed from the downloaded file.</span>
+        Drag a rectangle over each area to black out (name, ID, file number, barcode). The redaction is burned into the copy and cannot be removed from the downloaded file.
       </p>
       <div id="cwrap"><canvas id="cv"></canvas></div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center">
-        <button class="btn line" id="undoBtn" type="button"><span class="he">ביטול המלבן האחרון</span><span class="en">Undo last rectangle</span></button>
-        <input type="text" id="rename" style="max-width:280px" aria-label="שם הקובץ לשמירה" data-aria-he="שם הקובץ לשמירה" data-aria-en="File name to save">
-        <button class="btn" id="dlBtn" type="button"><span class="he">הורדת העותק הנקי</span><span class="en">Download the clean copy</span></button>
+        <button class="btn line" id="undoBtn" type="button">Undo last rectangle</button>
+        <input type="text" id="rename" style="max-width:280px" aria-label="File name to save">
+        <button class="btn" id="dlBtn" type="button">Download the clean copy</button>
       </div>
     </div>
   </div>
 
   <div class="notice" style="margin-top:18px">
-    <span class="he"><b>גבולות, ביושר:</b> ההשחרה מכסה את מה שסימנתם. היא לא יודעת מה שכחתם לסמן, ומה שנשאר גלוי בתמונה עדיין ניתן להסקה. בדיקה אנושית אחרונה לפני העלאה היא תמיד ההגנה האמיתית. המקור נשאר על הדיסק שלכם. ודאו שמעלים את העותק, ולא אותו.</span>
-    <span class="en"><b>Boundaries, honestly:</b> the redaction covers what you marked. It does not know what you forgot to mark, and whatever stays visible can still be inferred. A final human look before uploading is always the real protection. The original stays on your disk. Make sure you upload the copy, not the original.</span>
+    <b>Boundaries, honestly:</b> the redaction covers what you marked. It does not know what you forgot to mark, and whatever stays visible can still be inferred. A final human look before uploading is always the real protection. The original stays on your disk. Make sure you upload the copy, not the original.
   </div>
 </main>
 
 <footer>
   <div class="wrap">
-    <p><span class="he">הבהרה בריאותית: הכלי אינו ייעוץ רפואי ואינו מחליף רופא/ה; הוא עוזר לארגן מידע ולנסח שאלות לצוות המטפל.</span>
-    <span class="en">Health disclaimer: this tool is not medical advice and does not replace clinicians; it helps organize information and phrase questions for the care team.</span></p>
+    <p>Health disclaimer: this tool is not medical advice and does not replace clinicians; it helps organize information and phrase questions for the care team.</p>
   </div>
 </footer>
 
@@ -112,12 +105,11 @@
 
 <script>
 /* Ported as-is from package/dashboard.html @anchor: censor (behavior identical;
-   labels bilingual). Burn = opaque fillRect onto the pixel grid; download = fresh
+   labels aside). Burn = opaque fillRect onto the pixel grid; download = fresh
    flattened PNG via toDataURL, no layers, no metadata carried from the source. */
 (function(){
   function $(id){ return document.getElementById(id); }
-  function heNow(){ var d=new Date(); return d.getDate()+'-'+(d.getMonth()+1)+'-'+d.getFullYear(); }
-  function isHe(){ return document.documentElement.getAttribute("data-lang")==="he"; }
+  function today(){ var d=new Date(); return d.getDate()+'-'+(d.getMonth()+1)+'-'+d.getFullYear(); }
   var cv=$('cv'), cx=cv.getContext('2d'), img=null, rects=[], drag=null, base=null;
   $('cfile').onchange=function(){ var f=this.files[0]; if(!f) return;
     var u=URL.createObjectURL(f); img=new Image();
@@ -127,7 +119,7 @@
       cv.width=img.width; cv.height=img.height;
       cx.drawImage(img,0,0,cv.width,cv.height); base=cx.getImageData(0,0,cv.width,cv.height);
       rects=[]; $('carea').hidden=false;
-      $('rename').value=(isHe()?'מסמך-מצונזר-':'censored-document-')+heNow()+'.png';
+      $('rename').value='censored-document-'+today()+'.png';
       URL.revokeObjectURL(u); };
     img.src=u; };
   function pos(ev){ var r=cv.getBoundingClientRect(), p=ev.touches?ev.touches[0]:ev;
@@ -146,16 +138,15 @@
   $('undoBtn').onclick=function(){ rects.pop(); redraw(); };
   $('dlBtn').onclick=function(){ if(!base) return;
     redraw(); /* burn: current canvas already has solid rects */
-    var fallback=isHe()?'מסמך-מצונזר.png':'censored.png';
+    var fallback='censored.png';
     var name=($('rename').value||fallback).replace(/[\\/:*?"<>|]/g,'-');
     if(!/\.png$/i.test(name)) name+='.png';
     var a=document.createElement('a'); a.href=cv.toDataURL('image/png'); a.download=name; a.click();
     var t=$('toast');
-    t.textContent=isHe()?'העותק הנקי ירד. את המקור לא נגענו, ואותו לא מעלים.':'The clean copy downloaded. The original is untouched, and is not what you upload.';
+    t.textContent='The clean copy downloaded. The original is untouched, and is not what you upload.';
     t.style.opacity='1'; setTimeout(function(){t.style.opacity='0';},3200);
   };
 })();
 </script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0efd51f120204acdb8bb6a7e6b82efdf"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

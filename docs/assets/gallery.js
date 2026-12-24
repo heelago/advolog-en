@@ -1,20 +1,12 @@
-/* Builds the How to use page from window.ADV_GALLERY.
-   Language switching stays with site.js: every text is written twice,
-   as a .he and an .en span, and CSS shows one. */
+/* Builds the How to use page from window.ADV_GALLERY. */
 (function(){
   var D = window.ADV_GALLERY, doc = document.documentElement, UI = D.ui;
   var SIT = {}; D.situations.forEach(function(s){ SIT[s.key] = s; });
   var state = { sit: "all", q: "" };
   var cards = [], groups = {}, tiles = {}, chips = {};
 
-  function isHe(){ return doc.getAttribute("data-lang") !== "en"; }
   function make(tag, cls){ var e = document.createElement(tag); if (cls) e.className = cls; return e; }
-  function bi(tag, pair, into){
-    ["he", "en"].forEach(function(l){
-      var s = document.createElement(tag); s.className = l; s.lang = l; s.textContent = pair[l]; into.appendChild(s);
-    });
-    return into;
-  }
+  function put(into, text){ into.appendChild(document.createTextNode(text)); return into; }
   var SVGNS = "http://www.w3.org/2000/svg";
   function art(name, cls){
     var s = document.createElementNS(SVGNS, "svg"); s.setAttribute("class", cls || "");
@@ -38,9 +30,9 @@
     return s;
   }
   var uid = 0, toastTimer = null;
-  function showToast(pair){
+  function showToast(message){
     var t = document.getElementById("toast"); if (!t) return;
-    t.textContent = isHe() ? pair.he : pair.en;
+    t.textContent = message;
     t.style.opacity = "1";
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function(){ t.style.opacity = "0"; }, 4000);
@@ -50,15 +42,14 @@
     clearTimeout(b._t);
     b._t = setTimeout(function(){ b.classList.remove("is-copied"); }, 2000);
   }
-  function copyRow(pair, rowTag, rowCls){
+  function copyRow(text, rowTag, rowCls){
     var row = make(rowTag, rowCls), p = make("p", "g-prompt"); p.id = "gp" + (++uid);
-    bi("span", pair, p); row.appendChild(p);
+    put(p, text); row.appendChild(p);
     var b = make("button", "g-copy"); b.type = "button"; b.setAttribute("aria-describedby", p.id);
     b.appendChild(copyIcon());
-    var lab = make("span", "g-copy-label"); bi("span", UI.copy, lab); b.appendChild(lab);
-    var done = make("span", "g-copy-done"); bi("span", UI.copied, done); b.appendChild(done);
+    var lab = make("span", "g-copy-label"); put(lab, UI.copy); b.appendChild(lab);
+    var done = make("span", "g-copy-done"); put(done, UI.copied); b.appendChild(done);
     b.addEventListener("click", function(){
-      var text = isHe() ? pair.he : pair.en;
       function ok(){ markCopied(b); }
       function fail(){ showToast(UI.copyFailed); }
       if (navigator.clipboard && navigator.clipboard.writeText){
@@ -76,14 +67,14 @@
     });
     row.appendChild(b); return row;
   }
-  function norm(t){ return (t || "").toLowerCase().replace(/[֑-ׇ]/g, "").replace(/["'״׳«»?.,:!]/g, " ").replace(/\s+/g, " ").trim(); }
-  function count(n){ return n === 1 ? { he: "כרטיס אחד", en: "1 card" } : { he: n + " כרטיסים", en: n + " cards" }; }
+  function norm(t){ return (t || "").toLowerCase().replace(/["'?.,:!]/g, " ").replace(/\s+/g, " ").trim(); }
+  function count(n){ return n === 1 ? "1 card" : n + " cards"; }
   function turns(text){
     return String(text || "").split("\n").filter(function(line){ return line.trim(); }).map(function(line){
       var i = line.indexOf(": ");
       if (i < 1) return { name: "", text: line, assistant: false };
       var name = line.slice(0, i);
-      return { name: name, text: line.slice(i + 2), assistant: name === "העוזרת" || name === "Assistant" };
+      return { name: name, text: line.slice(i + 2), assistant: name === "Assistant" };
     });
   }
 
@@ -97,7 +88,7 @@
     var li = make("li"), b = make("button", "g-chip"); b.type = "button";
     b.setAttribute("aria-pressed", "false"); if (color) b.style.setProperty("--acc", color);
     if (illustration) b.appendChild(art(illustration)); else b.appendChild(make("i"));
-    bi("span", label, b);
+    put(b, label);
     var c = make("span", "c"); c.textContent = n; b.appendChild(c);
     b.addEventListener("click", function(){ setSit(key, true); });
     li.appendChild(b); cl.appendChild(li); chips[key] = b;
@@ -108,8 +99,8 @@
     var li = make("li"), b = make("button", "g-tile"); b.type = "button";
     b.setAttribute("aria-pressed", "false"); b.style.setProperty("--acc", s.color); b.style.animationDelay = (i * 40) + "ms";
     b.appendChild(art(s.illustration));
-    var t = make("span"); bi("b", s.label, t); b.appendChild(t);
-    b.appendChild(bi("span", count(n), make("span", "n")));
+    var t = make("span"); put(t.appendChild(make("b")), s.label); b.appendChild(t);
+    b.appendChild(put(make("span", "n"), count(n)));
     b.addEventListener("click", function(){ setSit(s.key, true); jump(); });
     li.appendChild(b); tl.appendChild(li); tiles[s.key] = b;
     chip(s.key, s.label, s.color, n, s.illustration);
@@ -120,7 +111,7 @@
     var g = make("section", "g-group"); g.id = s.key; g.style.setProperty("--acc", s.color);
     g.setAttribute("aria-labelledby", "gh-" + s.key);
     var h = make("div", "g-ghead"); h.appendChild(art(s.illustration));
-    var hd = make("div"), h2 = make("h2"); h2.id = "gh-" + s.key; h2.tabIndex = -1; bi("span", s.label, h2); hd.appendChild(h2);
+    var hd = make("div"), h2 = make("h2"); h2.id = "gh-" + s.key; h2.tabIndex = -1; put(h2, s.label); hd.appendChild(h2);
     h.appendChild(hd); g.appendChild(h);
     var grid = make("div", "g-cards"); g.appendChild(grid);
     groups[s.key] = { el: g, grid: grid, n: 0 };
@@ -133,58 +124,56 @@
     a.style.animationDelay = Math.min(i % 6, 5) * 50 + "ms";
     var top = make("div", "g-ctop"), tt = make("div");
     var tagRow = make("span", "g-tagrow");
-    tagRow.appendChild(bi("span", s.label, make("span", "g-tag")));
-    if (c.boundary) tagRow.appendChild(bi("span", UI.boundary, make("span", "g-bound")));
+    tagRow.appendChild(put(make("span", "g-tag"), s.label));
+    if (c.boundary) tagRow.appendChild(put(make("span", "g-bound"), UI.boundary));
     tt.appendChild(tagRow);
-    tt.appendChild(bi("span", { he: c.title_he, en: c.title_en }, make("h3")));
+    tt.appendChild(put(make("h3"), c.title));
     top.appendChild(tt); top.appendChild(art(s.illustration, "g-art")); a.appendChild(top);
-    a.appendChild(bi("span", { he: c.when_he, en: c.when_en }, make("p", "g-when")));
-    var note = bi("span", { he: c.limit_he, en: c.limit_en }, make("p", "g-note"));
+    a.appendChild(put(make("p", "g-when"), c.when));
+    var note = put(make("p", "g-note"), c.limit);
     var ul = make("ul", c.boundary ? "g-examples" : "g-prompts");
     if (c.boundary){
       a.appendChild(note);
-      var label = bi("span", UI.exampleRequests, make("h4", "g-examples-title"));
+      var label = put(make("h4", "g-examples-title"), UI.exampleRequests);
       label.id = c.id + "-examples";
       ul.setAttribute("aria-labelledby", label.id);
       a.appendChild(label);
     }
-    c.prompts_he.forEach(function(he, n){
-      var pair = { he: he, en: c.prompts_en[n] };
-      ul.appendChild(c.boundary ? bi("span", pair, make("li")) : copyRow(pair, "li"));
+    c.prompts.forEach(function(text){
+      ul.appendChild(c.boundary ? put(make("li"), text) : copyRow(text, "li"));
     });
     a.appendChild(ul);
     if (!c.boundary) a.appendChild(note);
-    var heT = turns(c.exchange_he), enT = turns(c.exchange_en);
-    if (heT.length && heT.length === enT.length){
+    var chatTurns = turns(c.exchange);
+    if (chatTurns.length){
       var d = make("details", "g-ex"), sm = make("summary");
       function paint(open){
         while (sm.firstChild) sm.removeChild(sm.firstChild);
         sm.appendChild(chev());
-        bi("span", open ? UI.hideExample : UI.showExample, sm);
+        put(sm, open ? UI.hideExample : UI.showExample);
       }
       paint(false);
       d.addEventListener("toggle", function(){ paint(d.open); });
       d.appendChild(sm);
       var chat = make("div", "g-chat");
-      heT.forEach(function(t, n){
-        var en = enT[n], w = make("div", "g-turn " + (t.assistant ? "as" : "me"));
-        w.appendChild(bi("span", { he: t.name, en: en.name }, make("b")));
-        w.appendChild(bi("span", { he: t.text, en: en.text }, make("div", "g-bubble " + (t.assistant ? "as" : "me"))));
+      chatTurns.forEach(function(t){
+        var w = make("div", "g-turn " + (t.assistant ? "as" : "me"));
+        w.appendChild(put(make("b"), t.name));
+        w.appendChild(put(make("div", "g-bubble " + (t.assistant ? "as" : "me")), t.text));
         chat.appendChild(w);
       });
       d.appendChild(chat);
-      d.appendChild(bi("span", UI.exampleCaption, make("p", "g-src")));
+      d.appendChild(put(make("p", "g-src"), UI.exampleCaption));
       a.appendChild(d);
     }
-    var hay = [s.label.he, s.label.en, c.title_he, c.title_en, c.when_he, c.when_en, c.limit_he, c.limit_en, c.exchange_he, c.exchange_en];
-    c.prompts_he.forEach(function(p, n){ hay.push(p, c.prompts_en[n]); });
+    var hay = [s.label, c.title, c.when, c.limit, c.exchange].concat(c.prompts);
     cards.push({ el: a, sit: c.situation, hay: norm(hay.join(" ")) });
     groups[c.situation].grid.appendChild(a);
   });
 
   var countEl = document.getElementById("g-count");
   var empty = make("p", "g-empty");
-  bi("span", UI.empty, empty);
+  put(empty, UI.empty);
   empty.hidden = true; gw.appendChild(empty);
 
   function apply(){
@@ -199,10 +188,10 @@
     Object.keys(tiles).forEach(function(k){ tiles[k].setAttribute("aria-pressed", k === state.sit ? "true" : "false"); });
     empty.hidden = shown !== 0;
     countEl.textContent = "";
-    var label = make("span"); bi("span", shown === 1 ? { he: "מוצג כרטיס אחד", en: "Showing 1 card" } : { he: "מוצגים " + shown + " כרטיסים", en: "Showing " + shown + " cards" }, label);
+    var label = make("span"); put(label, shown === 1 ? "Showing 1 card" : "Showing " + shown + " cards");
     countEl.appendChild(label);
     if (state.sit !== "all" || q){
-      var clr = make("button", "g-clear"); clr.type = "button"; bi("span", { he: "ניקוי הסינון", en: "Clear filter" }, clr);
+      var clr = make("button", "g-clear"); clr.type = "button"; put(clr, "Clear filter");
       clr.addEventListener("click", function(){ qi.value = ""; state.q = ""; setSit("all", true); qi.focus(); });
       countEl.appendChild(clr);
     }
@@ -228,14 +217,6 @@
 
   var qi = document.getElementById("g-q");
   qi.addEventListener("input", function(){ state.q = qi.value; apply(); });
-  function syncLang(){
-    qi.placeholder = isHe() ? "חיפוש, למשל תרופות" : "Search, for example medicines";
-    cl.setAttribute("aria-label", isHe() ? "סינון לפי מצב" : "Filter by situation");
-    measureBars();
-    showChip();
-  }
-  new MutationObserver(syncLang).observe(doc, { attributes: true, attributeFilter: ["data-lang"] });
-
   var hdr = document.querySelector(".topbar"), bar = cl.closest(".g-bar");
   function measureBars(){
     doc.style.setProperty("--g-hdr", hdr.offsetHeight + "px");
@@ -271,5 +252,5 @@
   }
   addEventListener("hashchange", alignLink);
   addEventListener("load", alignLink);
-  apply(); syncLang();
+  apply(); measureBars(); showChip();
 })();

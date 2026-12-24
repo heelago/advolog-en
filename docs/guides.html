@@ -1,33 +1,30 @@
 <!doctype html>
 <!-- Advolog — setup guides page.
-     Canonical Hebrew lives in package/setup/*.md (setup-claude, setup-chatgpt,
-     dashboard-guide, support-matrix); this page carries the same content for
-     readers plus the English toggle layer (authored here, Phase 4, as the
-     dashboard guide's builder note specifies). Platform screenshots are specced
+     The same content as package/setup/*.md (setup-claude, setup-chatgpt,
+     dashboard-guide, support-matrix), for readers. Platform screenshots are specced
      slots (produced with the video batch); dashboard screenshots are real. -->
-<html lang="he" dir="rtl" data-lang="he">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="canonical" href="https://advolog.h2eapps.com/guides.html">
+<link rel="canonical" href="https://advolog-en.h2eapps.com/guides.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Advolog">
-<meta property="og:title" content="Advolog, אתם חיים עם זה חודשים. לרופא יש כמה דקות.">
-<meta property="og:description" content="ערכה חינמית ופתוחה שהופכת חודשים של התמודדות לעמוד אחד שהרופא יכול לקרוא, בתוך ה־AI שכבר יש לכם.">
-<meta property="og:url" content="https://advolog.h2eapps.com/guides.html">
-<meta property="og:image" content="https://advolog.h2eapps.com/assets/og-image.png">
+<meta property="og:title" content="Setup guides, Advolog">
+<meta property="og:description" content="A free, open toolkit that turns months of coping into one page your doctor can read, inside the AI you already use.">
+<meta property="og:url" content="https://advolog-en.h2eapps.com/guides.html">
+<meta property="og:image" content="https://advolog-en.h2eapps.com/assets/og-image.png">
 <meta property="og:image:width" content="2400">
 <meta property="og:image:height" content="1260">
-<meta property="og:locale" content="he_IL">
-<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Advolog, אתם חיים עם זה חודשים. לרופא יש כמה דקות.">
-<meta name="twitter:description" content="ערכה חינמית ופתוחה שהופכת חודשים של התמודדות לעמוד אחד שהרופא יכול לקרוא, בתוך ה־AI שכבר יש לכם.">
-<meta name="twitter:image" content="https://advolog.h2eapps.com/assets/og-image.png">
-<title data-he="מדריכי התקנה, Advolog" data-en="Setup guides, Advolog">מדריכי התקנה, Advolog</title>
+<meta name="twitter:title" content="Setup guides, Advolog">
+<meta name="twitter:description" content="A free, open toolkit that turns months of coping into one page your doctor can read, inside the AI you already use.">
+<meta name="twitter:image" content="https://advolog-en.h2eapps.com/assets/og-image.png">
+<title>Setup guides, Advolog</title>
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js"></script>
 <link rel="stylesheet" href="assets/field-guide.css">
@@ -35,455 +32,363 @@
 <script defer src="assets/navigation.js"></script>
 </head>
 <body>
-<a class="skip" href="#main"><span class="he">דילוג לתוכן</span><span class="en">Skip to content</span></a>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="topbar">
   <div class="inner">
     <a class="brand" href="index.html" dir="ltr"><img src="assets/brand/mark.svg" alt="" width="33" height="33">Advolog</a>
-    <nav class="topnav" aria-label="ניווט ראשי" data-aria-he="ניווט ראשי" data-aria-en="Main navigation">
-      <a href="index.html"><span class="he">בית</span><span class="en">Home</span></a>
-      <a href="start.html"><span class="he">מתחילים</span><span class="en">Start</span></a>
-      <a href="gallery.html"><span class="he">דוגמאות</span><span class="en">Examples</span></a>
-      <a href="why.html"><span class="he">למה</span><span class="en">Why</span></a>
-      <a href="privacy.html"><span class="he">פרטיות</span><span class="en">Privacy</span></a>
+    <nav class="topnav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="start.html">Start</a>
+      <a href="gallery.html">Examples</a>
+      <a href="why.html">Why</a>
+      <a href="privacy.html">Privacy</a>
     </nav>
     <div class="nav-tools">
       <details class="nav-more">
-        <summary aria-label="העמוד הנוכחי הוא מדריכים. עמודים נוספים" data-aria-he="העמוד הנוכחי הוא מדריכים. עמודים נוספים" data-aria-en="Current page is Guides. More pages"><span class="he">מדריכים</span><span class="en">Guides</span></summary>
-        <nav aria-label="עמודים נוספים" data-aria-he="עמודים נוספים" data-aria-en="More pages">
-          <a href="guides.html" aria-current="page"><span class="he">מדריכי התקנה</span><span class="en">Setup guides</span></a>
-          <a href="agents.html"><span class="he">עוזר אישי</span><span class="en">Personal agent</span></a>
-          <a href="form.html"><span class="he">טופס פתיחה</span><span class="en">Onboarding form</span></a>
-          <a href="censor.html"><span class="he">צנזור מסמכים</span><span class="en">Redact documents</span></a>
-          <a href="doctors.html"><span class="he">לרופאות ולרופאים</span><span class="en">For doctors</span></a>
-          <strong><span class="he">בעמוד הבית</span><span class="en">On the homepage</span></strong>
-          <a href="index.html#does"><span class="he">איך זה עוזר</span><span class="en">How it helps</span></a>
-          <a href="index.html#demo"><span class="he">דוגמה מתוך שיחה</span><span class="en">Sample conversation</span></a>
-          <a href="index.html#starter"><span class="he">הנחיה להעתקה</span><span class="en">Copy the prompt</span></a>
+        <summary aria-label="Current page is Guides. More pages">Guides</summary>
+        <nav aria-label="More pages">
+          <a href="guides.html" aria-current="page">Setup guides</a>
+          <a href="agents.html">Personal agent</a>
+          <a href="form.html">Onboarding form</a>
+          <a href="censor.html">Redact documents</a>
+          <a href="doctors.html">For doctors</a>
+          <strong>On the homepage</strong>
+          <a href="index.html#does">How it helps</a>
+          <a href="index.html#demo">Sample conversation</a>
+          <a href="index.html#starter">Copy the prompt</a>
         </nav>
       </details>
-      <button id="langBtn" class="tbtn" type="button">English</button>
-      <button id="scaleBtn" class="tbtn" type="button" aria-pressed="false" aria-label="טקסט גדול יותר" data-aria-he="טקסט גדול יותר" data-aria-en="Larger text">Aa</button>
+      <button id="scaleBtn" class="tbtn" type="button" aria-pressed="false" aria-label="Larger text">Aa</button>
     </div>
   </div>
 </header>
 
 <main id="main" class="field guides">
 <div class="opening"><div class="wrap"><div class="intro">
-<h1><span class="he">מדריכי התקנה</span><span class="en">Setup guides</span></h1>
-  <p class="lead"><span class="he">כל מדריך עומד בפני עצמו. לא בטוחים מאיפה להתחיל? Claude או ChatGPT, מה שכבר יש לכם.</span>
-  <span class="en">Each guide stands alone. Not sure where to start? Claude or ChatGPT, whichever you already have.</span></p>
+<h1>Setup guides</h1>
+  <p class="lead">Each guide stands alone. Not sure where to start? Claude or ChatGPT, whichever you already have.</p>
 </div>
 <svg aria-hidden="true" focusable="false" class="scene" viewBox="0 0 460 294"><use href="assets/guide-art.svg#tools"/></svg></div></div>
 <div class="wrap reading">
 
 
-  <nav class="jump" aria-label="ניווט מדריכים" data-aria-he="ניווט מדריכים" data-aria-en="Guide navigation">
-    <a href="#can"><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-ask"/></svg><span><span class="he">מה אפשר לבקש</span><span class="en">What you can ask</span></span></a>
+  <nav class="jump" aria-label="Guide navigation">
+    <a href="#can"><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-ask"/></svg><span>What you can ask</span></a>
     <a href="#claude"><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-after-visit"/></svg><span>Claude</span></a>
     <a href="#chatgpt"><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-questions"/></svg><span>ChatGPT</span></a>
-    <a href="#dashboard"><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-board"/></svg><span><span class="he">הלוח</span><span class="en">Dashboard</span></span></a>
-    <a href="#privacy"><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-sharing"/></svg><span><span class="he">פרטיות</span><span class="en">Privacy</span></span></a>
-    <a href="#automations"><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-calendar"/></svg><span><span class="he">אוטומציות</span><span class="en">Automations</span></span></a>
+    <a href="#dashboard"><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-board"/></svg><span>Dashboard</span></a>
+    <a href="#privacy"><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-sharing"/></svg><span>Privacy</span></a>
+    <a href="#automations"><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-calendar"/></svg><span>Automations</span></a>
   </nav>
 
   <!-- ════════════════ WHAT YOU CAN ASK ════════════════ -->
   <section class="guide" id="can">
-    <h2><span class="he">מה אפשר לבקש ממנו</span><span class="en">What you can ask it to do</span></h2>
-    <p><span class="he">כל יכולת נכנסת לפעולה מעצמה ברגע המתאים. אין שמות לזכור ואין תפריט לנווט. זו התמונה המלאה, לפי מצב:</span>
-    <span class="en">Each ability steps in on its own at the right moment. There are no names to remember and no menu to navigate. Here is the full picture, grouped by situation:</span></p>
+    <h2>What you can ask it to do</h2>
+    <p>Each ability steps in on its own at the right moment. There are no names to remember and no menu to navigate. Here is the full picture, grouped by situation:</p>
     <ul>
-      <li><span class="he"><b>כשמתחילים, או כשאין כוח לסדר:</b> <a href="gallery.html">ריאיון פתיחה עדין</a> · <a href="gallery.html">לאסוף דברים בלי שום מבנה</a> (מילים, תמונות, חצאי משפטים) · <a href="gallery.html">להפוך ערימת רשימות לתיעוד מסודר, אחר כך</a> · <a href="gallery.html">לעדכן שיחה חדשה על מה שהיה</a> · <a href="gallery.html">לסגור שיחה ולהמשיך בחדשה, בלי לאבד כלום</a>.</span>
-      <span class="en"><b>Getting started, or when organizing is too much:</b> <a href="gallery.html">a gentle opening interview</a> · <a href="gallery.html">just collect things with no structure</a> (words, photos, half-sentences) · <a href="gallery.html">turn a pile of notes into an organized record, later</a> · <a href="gallery.html">catch a new conversation up on where things stood</a> · <a href="gallery.html">close a chat and carry on in a new one, with nothing lost</a>.</span></li>
-      <li><span class="he"><b>לשמור על התיעוד חי:</b> <a href="gallery.html">צ׳ק־אין קצר על איך שלומכם</a> · <a href="gallery.html">לרשום אירוע או תסמין בשורה</a> · <a href="gallery.html">לסכם תקופה, מה השתנה מאז</a> · <a href="gallery.html">טבלת תרופות ברורה</a>.</span>
-      <span class="en"><b>Keeping your record current:</b> <a href="gallery.html">a short check-in on how you are doing</a> · <a href="gallery.html">log an event or symptom in a line</a> · <a href="gallery.html">sum up a stretch of time, what changed</a> · <a href="gallery.html">a clear medications chart</a>.</span></li>
-      <li><span class="he"><b>סביב ביקור:</b> <a href="gallery.html">לבנות שאלות, כל אחת עם הנימוק שלה</a> · <a href="gallery.html">דף הכנה של עמוד אחד</a> · <a href="gallery.html">הכנה מהירה כשהתור בעוד יום־יומיים</a> · <a href="gallery.html">תחקיר קצר מיד אחרי הביקור</a>.</span>
-      <span class="en"><b>Around an appointment:</b> <a href="gallery.html">build questions, each with its reasoning</a> · <a href="gallery.html">a one-page prep sheet</a> · <a href="gallery.html">fast prep when the visit is a day or two away</a> · <a href="gallery.html">a quick debrief right after</a>.</span></li>
-      <li><span class="he"><b>בירור והקשר מקצועי:</b> <a href="gallery.html">לחקור שאלה עם מקורות מסומנים לפי סוג</a> · <a href="gallery.html">להבין טופס או מסמך</a> (טופס 17, הפניות) · <a href="gallery.html">להכין משהו להביא לרופא/ה או לאיש מקצוע שסומכים עליו</a>.</span>
-      <span class="en"><b>Digging deeper &amp; professional context:</b> <a href="gallery.html">research a question with sources labeled by type</a> · <a href="gallery.html">make sense of a form or document</a> (Tofes 17, referrals) · <a href="gallery.html">prepare something to bring to a doctor or a trusted clinician</a>.</span></li>
+      <li><b>Getting started, or when organizing is too much:</b> <a href="gallery.html">a gentle opening interview</a> · <a href="gallery.html">just collect things with no structure</a> (words, photos, half-sentences) · <a href="gallery.html">turn a pile of notes into an organized record, later</a> · <a href="gallery.html">catch a new conversation up on where things stood</a> · <a href="gallery.html">close a chat and carry on in a new one, with nothing lost</a>.</li>
+      <li><b>Keeping your record current:</b> <a href="gallery.html">a short check-in on how you are doing</a> · <a href="gallery.html">log an event or symptom in a line</a> · <a href="gallery.html">sum up a stretch of time, what changed</a> · <a href="gallery.html">a clear medications chart</a>.</li>
+      <li><b>Around an appointment:</b> <a href="gallery.html">build questions, each with its reasoning</a> · <a href="gallery.html">a one-page prep sheet</a> · <a href="gallery.html">fast prep when the visit is a day or two away</a> · <a href="gallery.html">a quick debrief right after</a>.</li>
+      <li><b>Digging deeper &amp; professional context:</b> <a href="gallery.html">research a question with sources labeled by type</a> · <a href="gallery.html">make sense of a form or document</a> (Tofes 17, referrals) · <a href="gallery.html">prepare something to bring to a doctor or a trusted clinician</a>.</li>
     </ul>
-    <p class="notice"><span class="he">לא צריך לזכור את זה. פשוט מספרים מה קורה, והעוזרת מציעה את הצעד המתאים כשמגיע הרגע.</span>
-    <span class="en">No need to remember any of this. Just tell it what is going on, and the assistant offers the right step when the moment comes.</span></p>
+    <p class="notice">No need to remember any of this. Just tell it what is going on, and the assistant offers the right step when the moment comes.</p>
   </section>
 
   <!-- ════════════════ CLAUDE ════════════════ -->
   <section class="guide" id="claude">
-    <h2><span class="he">התקנה ב־Claude</span><span class="en">Setup in Claude</span></h2>
-    <p><span class="he">Claude הוא המשטח הראשי. מדביקים את הנחיית ההקמה מדף הבית. <!-- switch:express-guides-he -->העוזרת שואלת אם לקרוא את החבילה, ואחר כך כמה לשתף ואיפה להתחיל.<!-- /switch:express-guides-he --> אם אין לה גישה לאינטרנט, מדביקים את ההנחיות ומעלים קובץ אחד.</span>
-    <span class="en">Claude is the primary surface. Paste the setup instruction from the home page. <!-- switch:express-guides-en -->The assistant asks whether to read the package, then how much to share and where to start.<!-- /switch:express-guides-en --> If it cannot open the web, paste the instructions and upload one file.</span></p>
-    <h3><span class="he">הדרך הראשית, אם יש פרויקט Claude</span><span class="en">The primary path, if you have a Claude Project</span></h3>
-    <p><span class="he">בודקים אם בתפריט יש פרויקט Claude. אם יש, זו הדרך. ביצירה, נבדק 3.12.2026, <bdi dir="ltr"><code>Project coordinator</code></bdi> כבוי כברירת מחדל. משאירים כבוי. על המסך יכולים להופיע כרטיס <bdi dir="ltr">Let Claude coordinate this project</bdi>. לא לוחצים על הכרטיס. דלוק פותח פרויקט מסוג Claude Code. כבוי נותן פרויקט רגיל. חוט צד נפתח לבד רק אם המתג נשאר דלוק. יש רק כן אחד, והוא מוריד את החבילה הציבורית. אם הפרויקט לא על המסך, לא מניחים שהוא קיים.</span>
-    <span class="en">Check whether the menu has a Claude Project. If it does, that is the path. When you create it, checked 3.12.2026, Project coordinator is off by default. Leave it off. The screen can show a card, Let Claude coordinate this project. Leave that card unclicked. On opens a Claude Code style project. Off gives a normal project. A side thread starts on its own only if that switch stays on. There is only one yes, and it downloads the public package. If the Project is not on the screen, do not assume it exists.</span></p>
-    <p><span class="he">בטופס פרויקט חדש, נבדק 3.12.2026: <bdi dir="ltr"><code>Project coordinator</code></bdi> כבוי כברירת מחדל. משאירים כבוי. דלוק פותח פרויקט מסוג Claude Code. כבוי נותן פרויקט רגיל. על המסך יכולים להופיע כרטיס <bdi dir="ltr">Let Claude coordinate this project</bdi>. לא לוחצים על הכרטיס. גם <bdi dir="ltr"><code>Use account memory</code></bdi> עשוי להיות פעיל. במילים פשוטות, הוא נותן לפרויקט להשתמש בזיכרון החשבון, שיכול להביא פרטים משיחות אחרות. לרשומה רפואית כדאי לשקול לכבות. בדקו את המסך.</span>
-    <span class="en">On the new-project form, checked 3.12.2026: Project coordinator is off by default. Leave it off. On opens a Claude Code style project. Off gives a normal project. The screen can show a card, Let Claude coordinate this project. Leave that card unclicked. Use account memory may be on. In plain words, it lets the project use the account's saved memory, which can bring details in from other chats. For a medical project, consider turning it off. Check the screen.</span></p>
-    <p><span class="he">אחרי ההורדה, ההנחיות נשמרות בנתיב שנבדק ב־3.12.2026, על דף הפרויקט, בחלונית הימנית: <bdi dir="ltr"><code>Instructions</code></bdi>, ואז <bdi dir="ltr"><code>Add</code></bdi>, שנפתח ישר אל <bdi dir="ltr"><code>Set project instructions</code></bdi>, ואז <bdi dir="ltr"><code>Save instructions</code></bdi>. אחר כך השורה מראה Edit. אם המסך עדיין מראה <bdi dir="ltr"><code>Add</code></bdi> ואז <bdi dir="ltr"><code>Edit</code></bdi> והשדה <bdi dir="ltr"><code>Project instructions</code></bdi> (הנחיות הפרויקט), זה הנתיב מ־26.11.2026. אם המסך עדיין מראה גלגל שיניים, <bdi dir="ltr"><code>Project settings</code></bdi>, ולשונית <bdi dir="ltr"><code>Memory</code></bdi>, זה הנתיב מ־23.11.2026. אז השדה הראה 16,000 תווים, ו־7,000 נשמרו. קבצים, נבדק 3.12.2026: תפריט <bdi dir="ltr"><code>Add</code></bdi> תחת <bdi dir="ltr"><code>Context</code></bdi>, עם <bdi dir="ltr"><code>Upload from device</code></bdi> (Files או Folder), <bdi dir="ltr"><code>Add text content</code></bdi>, <bdi dir="ltr"><code>GitHub</code></bdi>, <bdi dir="ltr"><code>Drive</code></bdi>. מחיקת פרויקט: החץ ליד שם הפרויקט בכותרת, ואז <bdi dir="ltr"><code>Delete</code></bdi>. נשארים בשיחה הראשית. בפרויקט עם שיחה אחת ממשיכים בה. פתק המסירה הוא למעבר למקום אחר, לא לשיחה חדשה כאן. קובץ זיכרון, למשל <bdi dir="ltr"><code>MEMORY.md</code></bdi>, יכול לומר רק שההקמה נעשתה ושהרשומה ב־<bdi dir="ltr"><code>my-record.md</code></bdi>. לא מעתיקים לשם הסכמה או פרטים רפואיים. היא לא משנה את הנחיות הפרויקט בלי כן. שם הקובץ הוא בדיוק <bdi dir="ltr"><code>my-record.md</code></bdi>. אם נוספה קידומת, משנים את השם. הורדה, נבדק 23.11.2026 בחשבון אחד: התפריט היה מוסתר. בודקים את המסך. הסרה מההקשר הייתה בלחיצה ימנית. בודקים את המסך.</span>
-    <span class="en">After the download, the instructions are saved on the path checked 3.12.2026, on the project page, in the right panel: Instructions, then Add, which opens Set project instructions, then Save instructions. The row then shows Edit. If the screen still shows Add, then Edit, then Project instructions, that is the 26.11.2026 path. If the screen still shows a gear, Project settings, and a Memory tab, that is the 23.11.2026 path. That field then showed 16,000 characters, and 7,000 were saved. Files, checked 3.12.2026: the Context Add menu offers Upload from device (Files or Folder), Add text content, GitHub, and Drive. To delete a project: the chevron next to the project name in the header, then Delete. Stay in the main conversation. On a project with one chat, continue there. The handoff note is for a move to another place, not a new chat here. A memory file, such as MEMORY.md, may say only that setup is done and the record lives in my-record.md. Do not copy consent or medical details into it. It does not change the project instructions without a yes. The file is named exactly my-record.md. If a prefix was added, rename it. Downloading, checked 23.11.2026 on one account: the control was in a hidden menu. Check the screen. Removing a file from Context was a right-click. Check the screen.</span></p>
+    <h2>Setup in Claude</h2>
+    <p>Claude is the primary surface. Paste the setup instruction from the home page. <!-- switch:express-guides-en -->The assistant asks whether to read the package, then how much to share and where to start.<!-- /switch:express-guides-en --> If it cannot open the web, paste the instructions and upload one file.</p>
+    <h3>The primary path, if you have a Claude Project</h3>
+    <p>Check whether the menu has a Claude Project. If it does, that is the path. When you create it, checked 3.12.2026, Project coordinator is off by default. Leave it off. The screen can show a card, Let Claude coordinate this project. Leave that card unclicked. On opens a Claude Code style project. Off gives a normal project. A side thread starts on its own only if that switch stays on. There is only one yes, and it downloads the public package. If the Project is not on the screen, do not assume it exists.</p>
+    <p>On the new-project form, checked 3.12.2026: Project coordinator is off by default. Leave it off. On opens a Claude Code style project. Off gives a normal project. The screen can show a card, Let Claude coordinate this project. Leave that card unclicked. Use account memory may be on. In plain words, it lets the project use the account's saved memory, which can bring details in from other chats. For a medical project, consider turning it off. Check the screen.</p>
+    <p>After the download, the instructions are saved on the path checked 3.12.2026, on the project page, in the right panel: Instructions, then Add, which opens Set project instructions, then Save instructions. The row then shows Edit. If the screen still shows Add, then Edit, then Project instructions, that is the 26.11.2026 path. If the screen still shows a gear, Project settings, and a Memory tab, that is the 23.11.2026 path. That field then showed 16,000 characters, and 7,000 were saved. Files, checked 3.12.2026: the Context Add menu offers Upload from device (Files or Folder), Add text content, GitHub, and Drive. To delete a project: the chevron next to the project name in the header, then Delete. Stay in the main conversation. On a project with one chat, continue there. The handoff note is for a move to another place, not a new chat here. A memory file, such as MEMORY.md, may say only that setup is done and the record lives in my-record.md. Do not copy consent or medical details into it. It does not change the project instructions without a yes. The file is named exactly my-record.md. If a prefix was added, rename it. Downloading, checked 23.11.2026 on one account: the control was in a hidden menu. Check the screen. Removing a file from Context was a right-click. Check the screen.</p>
 
-    <h3><span class="he">מסלול גיבוי בתיקייה</span><span class="en">Folder fallback</span></h3>
-    <p><span class="he">רק אם אי אפשר לקרוא את המאגר או ליצור קבצים. אז מורידים את ה־zip ונותנים לעוזרת לחלץ. זו לא הדרך הראשית.</span>
-    <span class="en">Only when the repository cannot be read or files cannot be created. Then download the zip and let the assistant extract it. This is not the primary path.</span></p>
+    <h3>Folder fallback</h3>
+    <p>Only when the repository cannot be read or files cannot be created. Then download the zip and let the assistant extract it. This is not the primary path.</p>
     <ol>
-      <li><span class="he">מתקינים את אפליקציית Claude למחשב (או Claude Code) ומתחברים.</span><span class="en">Install the Claude desktop app (or Claude Code) and sign in.</span></li>
-      <li><span class="he">מורידים את חבילת ה־zip מדף הבית, ומשאירים אותה בתיקיית ההורדות. אין צורך לחלץ בעצמכם.</span><span class="en">Download the package zip from the home page and leave it in your Downloads. There is no need to extract it yourself.</span></li>
-      <li><span class="he">פותחים שיחה ב־Claude Code, או באפליקציה שיכולה לפתוח תיקייה, ומדביקים את השורה הזאת:</span><span class="en">Open a conversation in Claude Code, or in an app that can open a folder, and paste this line:</span></li>
+      <li>Install the Claude desktop app (or Claude Code) and sign in.</li>
+      <li>Download the package zip from the home page and leave it in your Downloads. There is no need to extract it yourself.</li>
+      <li>Open a conversation in Claude Code, or in an app that can open a folder, and paste this line:</li>
     </ol>
     <div class="starterbox">
-      <pre id="gInstallHe" class="he" dir="rtl" lang="he">מצא/י את הקובץ advolog.zip בתיקיית ההורדות, חלץ/י אותו לתיקייה חדשה, ואז קרא/י את הקובץ CLAUDE.md שבתוכה ופעל/י לפיו, הקם/י לי את הכלי ולווה/י אותי צעד־צעד בריאיון הפתיחה.</pre>
-      <pre id="gInstallEn" class="en" dir="ltr" lang="en">Find advolog.zip in my Downloads folder, unzip it into a new project folder, then read the CLAUDE.md file inside and follow it, set it up for me and walk me through onboarding, one step at a time.</pre>
+      <pre id="gInstallEn" dir="ltr" lang="en">Find advolog.zip in my Downloads folder, unzip it into a new project folder, then read the CLAUDE.md file inside and follow it, set it up for me and walk me through onboarding, one step at a time.</pre>
       <div class="copybar">
-        <button class="btn ink" type="button" data-copy-lang="gInstallHe|gInstallEn"><span class="he">להעתקת שורת ההתקנה</span><span class="en">Copy the install line</span></button>
+        <button class="btn ink" type="button" data-copy="#gInstallEn">Copy the install line</button>
       </div>
     </div>
-    <p><span class="he">זהו. העוזרת מחלצת את הקובץ, קוראת את המפה בעצמה ומתחילה ללוות אתכם, שאלה אחת בכל פעם. את הרשומות היא שומרת ישר בתיקייה, וכל שמירה מקבלת שורה רגועה אחת.</span>
-    <span class="en">That is it. The assistant extracts the file, reads the map itself, and starts walking you through, one question at a time, saving records straight into the folder, each save in one calm line.</span></p>
-    <p class="notice"><span class="he"><b>מעדיפים ידנית?</b> מורידים, מחלצים (לחיצה ימנית ← «חלץ הכול» בווינדוס, לחיצה כפולה במק), ופותחים ב־Claude את התיקייה שחולצה. העוזרת קוראת את המפה משם בעצמה.</span>
-    <span class="en"><b>Prefer to do it by hand?</b> Download, extract (right-click ← "Extract All" on Windows, double-click on Mac), and open the extracted folder in Claude. The assistant reads the map itself from there.</span></p>
+    <p>That is it. The assistant extracts the file, reads the map itself, and starts walking you through, one question at a time, saving records straight into the folder, each save in one calm line.</p>
+    <p class="notice"><b>Prefer to do it by hand?</b> Download, extract (right-click ← "Extract All" on Windows, double-click on Mac), and open the extracted folder in Claude. The assistant reads the map itself from there.</p>
 
-    <h3><span class="he">אם עדיין יש שדה הנחיות, או שאין גישה לאינטרנט</span><span class="en">If an Instructions field is still there, or there is no web access</span></h3>
-    <p><span class="he">בודקים אם המסך עדיין מראה פרויקט עם שדה הנחיות. אם כן, זו הדרך בחשבון הזה. אם אין לה גישה לאינטרנט, עושים את אותם צעדים ביד.</span>
-    <span class="en">Check whether the screen still shows a project with an Instructions field. If it does, that is the path on this account. If it cannot open the web, do these same steps by hand.</span></p>
+    <h3>If an Instructions field is still there, or there is no web access</h3>
+    <p>Check whether the screen still shows a project with an Instructions field. If it does, that is the path on this account. If it cannot open the web, do these same steps by hand.</p>
     <ol>
-      <li><span class="he">נכנסים ל־claude.ai ומתחברים לחשבון (חינמי מספיק להתחלה).</span><span class="en">Go to claude.ai and sign in (the free tier is fine to start).</span></li>
-      <li><span class="he">בתפריט הצד: <b>Projects</b> ← <b>New project</b>. שם חופשי, למשל «התיק הרפואי שלי».</span><span class="en">In the side menu: <b>Projects</b> ← <b>New project</b>. Any name, "My medical file," for example.</span></li>
-      <li><span class="he">בהגדרות הפרויקט מאתרים את אזור ההנחיות (Instructions).</span><span class="en">In the project settings, find the instructions area.</span></li>
-      <li><span class="he">פותחים את הכתובת הגולמית של <code dir="ltr">web/instructions.md</code> בדפדפן, בוחרים הכל, מעתיקים, ומדביקים. הצ'אט לא מקליד ולא מסכם את הקובץ. הטקסט מתחיל ב־# Advolog constitution.</span><span class="en">Open the raw address of <code>web/instructions.md</code> in the browser, select all, copy, and paste. The chat does not retype or summarize the file. The text starts with # Advolog constitution.</span></li>
-      <li><span class="he">ב־Project knowledge מעלים <b>קובץ אחד</b>: <code dir="ltr">package/web/advolog-modules.md</code> (גם ב־<a href="download/v2.1.0/advolog-modules.md">download/advolog-modules.md</a>). לא קובץ מכווץ.</span><span class="en">In Project knowledge, upload <b>one file</b>: <code>package/web/advolog-modules.md</code> (also at <a href="download/v2.1.0/advolog-modules.md">download/advolog-modules.md</a>). Not a zip.</span></li>
-      <li><span class="he">שיחה חדשה בתוך הפרויקט, וכותבים שלום, או פשוט מתחילים לספר. הריאיון יוביל משם, שאלה אחת בכל פעם.</span><span class="en">Open a new chat inside the project and say hello, or just start telling. The interview leads from there, one question at a time.</span></li>
+      <li>Go to claude.ai and sign in (the free tier is fine to start).</li>
+      <li>In the side menu: <b>Projects</b> ← <b>New project</b>. Any name, "My medical file," for example.</li>
+      <li>In the project settings, find the instructions area.</li>
+      <li>Open the raw address of <code>web/instructions.md</code> in the browser, select all, copy, and paste. The chat does not retype or summarize the file. The text starts with # Advolog constitution.</li>
+      <li>In Project knowledge, upload <b>one file</b>: <code>package/web/advolog-modules.md</code> (also at <a href="download/v1.0.0/advolog-modules.md">download/advolog-modules.md</a>). Not a zip.</li>
+      <li>Open a new chat inside the project and say hello, or just start telling. The interview leads from there, one question at a time.</li>
     </ol>
     <figure class="shot screen detail" style="border-style:solid">
-      <img src="img/claude-create-project.png" alt="דיאלוג יצירת פרויקט ב־claude.ai: שדה שם, שדה תיאור, וכפתור Create project" width="530" loading="lazy">
-      <figcaption class="small"><span class="he">כך נראה דיאלוג ישן של פרויקט ב־claude.ai. בודקים אם המסך עדיין נראה כך. אם רואים שיחה ראשית במקום זה, משתמשים בהנחיות הפרויקט.</span><span class="en">This is an older new-project dialog on claude.ai. Check whether your screen still looks like this. If you see a main conversation instead, use Project instructions.</span></figcaption>
+      <img src="img/claude-create-project.png" alt="The create project dialog in claude.ai: a name field, a description field and the Create project button" width="530" loading="lazy">
+      <figcaption class="small">This is an older new-project dialog on claude.ai. Check whether your screen still looks like this. If you see a main conversation instead, use Project instructions.</figcaption>
     </figure>
-    <p class="notice"><span class="he"><b>חלופה בלי שום התקנה:</b> שיחה רגילה + הדבקת <a href="index.html#starter">פרומפט הפתיחה</a>. גרסה קלה ושלמה, בלי קבצים.</span>
-    <span class="en"><b>The no-install alternative:</b> a regular chat + pasting <a href="index.html#starter">the starter prompt</a>. A light, complete version, no files.</span></p>
-    <p><span class="he"><b>איפה הרשומות?</b> קובצי הרשומות נשמרים אצלכם במחשב, בתיקייה אחת שבחרתם, והשיחה מלווה כל שמירה, או שפותחים את <code dir="ltr">dashboard.html</code> מאותה תיקייה והוא מכניס את העדכונים בלחיצה (<a href="#dashboard">מדריך הלוח</a>). בנייד אפשר לנהל את הגרעין בתוך השיחה ולהעביר לקבצים כשמגיעים למחשב.</span>
-    <span class="en"><b>Where are the records?</b> The record files live on your machine, in one folder you choose, and the conversation walks every save with you, or open <code>dashboard.html</code> from that folder and it applies updates on a click (<a href="#dashboard">dashboard guide</a>). On mobile, keep the seed in the conversation and move it to files at a computer.</span></p>
+    <p class="notice"><b>The no-install alternative:</b> a regular chat + pasting <a href="index.html#starter">the starter prompt</a>. A light, complete version, no files.</p>
+    <p><b>Where are the records?</b> The record files live on your machine, in one folder you choose, and the conversation walks every save with you, or open <code>dashboard.html</code> from that folder and it applies updates on a click (<a href="#dashboard">dashboard guide</a>). On mobile, keep the seed in the conversation and move it to files at a computer.</p>
 
-    <p class="notice"><span class="he"><b>בהתקנה במחשב:</b> אפשר גם להעלות יכולת אחת מוכנה, אם כבר משתמשים בזה. אין צורך מראש. הדרך הראשית נשארת ההנחיה מדף הבית.</span>
-    <span class="en"><b>On a computer install:</b> you can also upload one prepared skill, if you already use that. Nothing to do up front. The primary path stays the instruction on the home page.</span></p>
+    <p class="notice"><b>On a computer install:</b> you can also upload one prepared skill, if you already use that. Nothing to do up front. The primary path stays the instruction on the home page.</p>
 
-    <h3><span class="he">מאמץ</span><span class="en">Effort</span></h3>
-    <p><span class="he"><!-- facts:models-he -->
-ברירת המחדל המומלצת, איפה שהתוכנית מציעה אותו: Opus 5.5 במאמץ בינוני. לא מכבים חשיבה. Fable הוא צעד רשות בתוכנית בתשלום, לא בחינם, ורק להחלטה קשה, למידע סותר, או לביורוקרטיה מסובכת. העוזרת מציעה את זה פעם אחת ולא מחליפה לבד. ב־Claude פותחים את בורר המודל ובוחרים Fable. נבדק מול דף הגישה לתוכניות ב־11.11.2026. המסך קובע.
-<!-- /facts:models-he --></span>
-    <span class="en"><!-- facts:models-en -->
+    <h3>Effort</h3>
+    <p><!-- facts:models-en -->
 The recommended default, where the plan offers it: Opus 5.5 at medium effort. Do not turn thinking off. Fable is an optional step on a paid plan, not on Free, and only for a hard decision, conflicting information, or complex bureaucracy. The assistant offers it once and does not switch it itself. In Claude, open the model picker and choose Fable. Checked against the plan-access page on 11.11.2026. Your screen wins.
-<!-- /facts:models-en --></span></p>
+<!-- /facts:models-en --></p>
 
-    <h3><span class="he">העלאת מסמכים וצילומים</span><span class="en">Uploading documents and photos</span></h3>
+    <h3>Uploading documents and photos</h3>
     <ul>
-      <li><span class="he"><b>לפני כל העלאה: חותכים או מכסים את מספר תעודת הזהות.</b> הכי פשוט, <a href="censor.html">הצנזור החזותי</a>, או פס נייר על המספר לפני שמצלמים. הכלי ממילא לא צריך את המספר.</span>
-      <span class="en"><b>Before any upload: crop or cover the ID number (teudat zehut).</b> The simplest way is the <a href="censor.html">visual censor</a>, or a strip of paper over the number before you photograph. The tool never needs it.</span></li>
-      <li><span class="he"><b>PDF סרוק נקרא במלואו עד 100 עמודים.</b> בקובץ עד 100 עמודים Claude קורא גם את הטקסט וגם את מה שמופיע כתמונה, ולכן גם מכתב שחרור סרוק. בקובץ ארוך יותר (עד 1,000 עמודים) נקרא הטקסט בלבד; מסמך סרוק ארוך כדאי לפצל.</span>
-      <span class="en"><b>A scanned PDF is read in full up to 100 pages.</b> In a file of up to 100 pages Claude reads the text and whatever appears as an image, so a scanned discharge letter too. In a longer file (up to 1,000 pages) only the text is read; split a long scanned document.</span></li>
+      <li><b>Before any upload: crop or cover the ID number (teudat zehut).</b> The simplest way is the <a href="censor.html">visual censor</a>, or a strip of paper over the number before you photograph. The tool never needs it.</li>
+      <li><b>A scanned PDF is read in full up to 100 pages.</b> In a file of up to 100 pages Claude reads the text and whatever appears as an image, so a scanned discharge letter too. In a longer file (up to 1,000 pages) only the text is read; split a long scanned document.</li>
     </ul>
 
-    <h3><span class="he">קובץ להגיש לרופא/ה, Claude Docs</span><span class="en">A file to hand the doctor, Claude Docs</span></h3>
-    <p><span class="he">נבדק 11.11.2026: מסמך כזה קיים בכל התוכניות, כולל החינמית. דף ההכנה וטבלת התרופות נוצרים שם כשאפשר, ומייצאים ל־Word או ל־PDF. כך מגישים קובץ, לא צילום מסך.</span>
-    <span class="en">Checked 11.11.2026: that document exists on every plan, including Free. The prep sheet and the medications chart are produced there when the session can, and exported to Word or PDF. You hand over a file, not a screenshot.</span></p>
-    <p class="notice"><span class="he"><b>המסמך פרטי עד שמשתפים אותו.</b> בתוכנית החינמית השיתוף הוא בקישור, לא בהזמנה. לרופא/ה פשוט יותר לייצא קובץ. לפני כל שיתוף, רשימת הבדיקה.</span>
-    <span class="en"><b>The document is private until you share it.</b> On the Free plan, sharing is by link, not by invitation. For the doctor, export a file. Before any sharing, the checklist.</span></p>
+    <h3>A file to hand the doctor, Claude Docs</h3>
+    <p>Checked 11.11.2026: that document exists on every plan, including Free. The prep sheet and the medications chart are produced there when the session can, and exported to Word or PDF. You hand over a file, not a screenshot.</p>
+    <p class="notice"><b>The document is private until you share it.</b> On the Free plan, sharing is by link, not by invitation. For the doctor, export a file. Before any sharing, the checklist.</p>
 
-    <h3><span class="he">המשך באותה שיחה, ופתק למעבר</span><span class="en">Continue in the same chat, and a note for a move</span></h3>
-    <p><span class="he">אחרי רישום, או אחרי שתיים־שלוש משימות, העוזרת יכולה לכתוב פתק מסירה. בפרויקט Claude עם שיחה אחת נשארים בה. הפתק הוא למעבר: פרויקט חדש, עוזר אחר, או שיחה בלי הקובץ. לא אומרים «שיחה חדשה» בתוך הפרויקט הזה. בפתק אין שם, כינוי, תפקיד, הסכמה, או פרט רפואי. אם הקובץ לא מצורף, המשפט הראשון הוא «הרשומה לא מצורפת». חוט צד יכול להופיע לבד, ואין צורך לנהל אותו. <b>שום דבר לא הולך לאיבוד רק אם ההמשך פותח את אותו קובץ רשומה, וההנחיות כבר שמורות.</b> פתק לבדו אינו מספיק. מה שנשאר רק בהיסטוריה אינו הרשומה. אם הקובץ נשאר בארגז כלים זמני, מורידים עותק לפני המעבר.</span>
-    <span class="en">After a log entry, or after two or three tasks, the assistant may write a handoff note. On a Claude Project with one chat, stay in it. The note is for a move: a new project, another assistant, or a chat without the file. Do not say "new chat" inside this project. The note has no name, alias, role, consent, or medical detail. If the file is not attached, the first sentence says the record is not attached. A side thread may appear on its own, and you do not need to manage it. <b>Nothing is lost only if the continuation opens the same record file, and the instructions are already saved.</b> The note alone is not enough. What remains only in the history is not the record. If the file is only in a temporary sandbox, download a copy before you move.</span></p>
-    <p><span class="he">אם עדיין יש <bdi dir="ltr"><code>New chat</code></bdi>, זו הדרך בחשבון הישן וב־ChatGPT: פותחים אותה, מצרפים את <bdi dir="ltr"><code>my-record.md</code></bdi>, ומדביקים את הפתק. במחשב הפתק נשמר כ־<bdi dir="ltr"><code>handoff.md</code></bdi>. במקום החדש מילה אחת מספיקה: «תתעדכני».</span>
-    <span class="en">If New chat is still there, that is the path on an older account and on ChatGPT: open it, attach my-record.md, and paste the note. On a computer the note is saved as handoff.md. In the new place one word is enough: "catch up".</span></p>
+    <h3>Continue in the same chat, and a note for a move</h3>
+    <p>After a log entry, or after two or three tasks, the assistant may write a handoff note. On a Claude Project with one chat, stay in it. The note is for a move: a new project, another assistant, or a chat without the file. Do not say "new chat" inside this project. The note has no name, alias, role, consent, or medical detail. If the file is not attached, the first sentence says the record is not attached. A side thread may appear on its own, and you do not need to manage it. <b>Nothing is lost only if the continuation opens the same record file, and the instructions are already saved.</b> The note alone is not enough. What remains only in the history is not the record. If the file is only in a temporary sandbox, download a copy before you move.</p>
+    <p>If New chat is still there, that is the path on an older account and on ChatGPT: open it, attach my-record.md, and paste the note. On a computer the note is saved as handoff.md. In the new place one word is enough: "catch up".</p>
 
-    <h3><span class="he">הערה חשובה על «זיכרון» (Memory)</span><span class="en">An important note on Memory</span></h3>
-    <p><span class="he">גם ל־Claude יש זיכרון חוצה־שיחות. בדקו אם הוא פעיל אצלכם. לרשומה רפואית עדיף מקור אמת אחד: הקבצים שלכם.</span>
-    <span class="en">Claude has cross-conversation memory too. Check whether it is enabled in your project. A medical record wants one source of truth: your files.</span></p>
+    <h3>An important note on Memory</h3>
+    <p>Claude has cross-conversation memory too. Check whether it is enabled in your project. A medical record wants one source of truth: your files.</p>
     <ul>
-      <li><span class="he"><b>לכל פרויקט זיכרון נפרד.</b> מה שנאמר בפרויקט של התיק הרפואי נשמר בזיכרון של אותו פרויקט, בנפרד מפרויקטים אחרים ומשיחות שמחוץ לפרויקטים.</span>
-      <span class="en"><b>Each project has its own memory.</b> What is said in the medical project is kept in that project's memory, separate from other projects and from chats outside projects.</span></li>
-      <li><span class="he"><b>בריאות, ונושאים רגישים אחרים, לא נכנסים לזיכרון כברירת מחדל.</b> ב־Settings ← Memory יש מתג בשם <b>«Include sensitive topics in memory»</b>. ההמלצה: <b>להשאיר אותו כבוי.</b> הקבצים שלכם הם הרשומה.</span>
-      <span class="en"><b>Health, and other sensitive topics, stay out of memory by default.</b> Settings ← Memory has a switch called <b>"Include sensitive topics in memory"</b>. The recommendation: <b>leave it off.</b> Your files are the record.</span></li>
-      <li><span class="he"><b>למלווים, במילים פשוטות:</b> מי שמדליק את המתג הזה מאפשר ל־Claude לשמור בזיכרון את האבחנה והתרופות של קרוב המשפחה. בשיחות רגילות, מחוץ לפרויקט, הזיכרון הזה מלווה כל שיחה בחשבון, גם שיחות שאין להן שום קשר לתיק. זה מידע של אדם אחר; עדיף שיישאר בקבצים.</span>
-      <span class="en"><b>For caregivers, plainly:</b> turning that switch on lets Claude keep your relative's diagnosis and medications in memory. In regular chats, outside a project, that memory comes along to every chat on the account, including chats that have nothing to do with the record. It is another person's information; better that it stays in the files.</span></li>
-      <li><span class="he"><b>שיחות אינקוגניטו (Incognito) אינן זמינות בתוך פרויקטים</b>, רק בשיחות שמחוץ לפרויקט. רוצים שיחה אחת בלי זיכרון? בשיחה חדשה, לפני ההודעה הראשונה: «+» ← מכבים <b>Memory</b>. ואפשר להשהות את הזיכרון כולו ב־Settings ← Memory.</span>
-      <span class="en"><b>Incognito chats are not available inside projects</b>, only in chats outside a project. Want one chat with no memory? In a new chat, before the first message: "+" ← turn <b>Memory</b> off. You can also pause memory entirely in Settings ← Memory.</span></li>
+      <li><b>Each project has its own memory.</b> What is said in the medical project is kept in that project's memory, separate from other projects and from chats outside projects.</li>
+      <li><b>Health, and other sensitive topics, stay out of memory by default.</b> Settings ← Memory has a switch called <b>"Include sensitive topics in memory"</b>. The recommendation: <b>leave it off.</b> Your files are the record.</li>
+      <li><b>For caregivers, plainly:</b> turning that switch on lets Claude keep your relative's diagnosis and medications in memory. In regular chats, outside a project, that memory comes along to every chat on the account, including chats that have nothing to do with the record. It is another person's information; better that it stays in the files.</li>
+      <li><b>Incognito chats are not available inside projects</b>, only in chats outside a project. Want one chat with no memory? In a new chat, before the first message: "+" ← turn <b>Memory</b> off. You can also pause memory entirely in Settings ← Memory.</li>
     </ul>
   </section>
 
   <!-- ════════════════ CHATGPT ════════════════ -->
   <section class="guide" id="chatgpt">
-    <h2><span class="he">התקנה ב־ChatGPT</span><span class="en">Setup in ChatGPT</span></h2>
-    <p><span class="he">Claude הוא המשטח הראשי. כאן המסלול כשהשיחה היא ChatGPT. מדביקים את אותה הנחיית הקמה מדף הבית. אם אין לה גישה לאינטרנט, היא אומרת את זה ועוברת לגיבוי. ההורדה רק אחרי כן. ה־zip ביד הוא גיבוי, לא הדרך הראשית.</span>
-    <span class="en">Claude is the primary surface. This is the path when the chat is ChatGPT. Paste the same setup instruction from the home page. If it cannot open the web, it says so and moves to the fallback. The download waits for a yes. A zip by hand is the fallback, not the primary path.</span></p>
+    <h2>Setup in ChatGPT</h2>
+    <p>Claude is the primary surface. This is the path when the chat is ChatGPT. Paste the same setup instruction from the home page. If it cannot open the web, it says so and moves to the fallback. The download waits for a yes. A zip by hand is the fallback, not the primary path.</p>
 
-    <h3><span class="he">גיבוי, תיקייה או Codex</span><span class="en">Fallback, a folder or Codex</span></h3>
-    <p><span class="he">רק אם אי אפשר לקרוא את המאגר. Codex הוא מסלול נתמך, והוא קורא את <code dir="ltr">AGENTS.md</code>.</span>
-    <span class="en">Only when the repository cannot be read. Codex is a supported path, and it reads <code>AGENTS.md</code>.</span></p>
+    <h3>Fallback, a folder or Codex</h3>
+    <p>Only when the repository cannot be read. Codex is a supported path, and it reads <code>AGENTS.md</code>.</p>
     <ol>
-      <li><span class="he">מורידים את חבילת ה־zip מדף הבית, ומשאירים אותה בתיקיית ההורדות.</span><span class="en">Download the package zip from the home page and leave it in your Downloads.</span></li>
-      <li><span class="he">פותחים שיחה באפליקציית ChatGPT שיכולה לפתוח תיקייה (או ב־Codex) ומדביקים:</span><span class="en">Open a conversation in a folder-capable ChatGPT app (or in Codex) and paste:</span></li>
+      <li>Download the package zip from the home page and leave it in your Downloads.</li>
+      <li>Open a conversation in a folder-capable ChatGPT app (or in Codex) and paste:</li>
     </ol>
     <div class="starterbox">
-      <pre id="cgInstallHe" class="he" dir="rtl" lang="he">מצא/י את הקובץ advolog.zip בתיקיית ההורדות, חלץ/י אותו לתיקייה חדשה, ואז קרא/י את הקובץ AGENTS.md שבתוכה ופעל/י לפיו, הקם/י לי את הכלי ולווה/י אותי צעד־צעד בריאיון הפתיחה.</pre>
-      <pre id="cgInstallEn" class="en" dir="ltr" lang="en">Find advolog.zip in my Downloads folder, unzip it into a new project folder, then read the AGENTS.md file inside and follow it, set it up for me and walk me through onboarding, one step at a time.</pre>
+      <pre id="cgInstallEn" dir="ltr" lang="en">Find advolog.zip in my Downloads folder, unzip it into a new project folder, then read the AGENTS.md file inside and follow it, set it up for me and walk me through onboarding, one step at a time.</pre>
       <div class="copybar">
-        <button class="btn ink" type="button" data-copy-lang="cgInstallHe|cgInstallEn"><span class="he">להעתקת שורת ההתקנה</span><span class="en">Copy the install line</span></button>
+        <button class="btn ink" type="button" data-copy="#cgInstallEn">Copy the install line</button>
       </div>
     </div>
 
-    <h3><span class="he">דרך ב, פרויקט באתר (chatgpt.com)</span><span class="en">Way two, a project on chatgpt.com (web)</span></h3>
+    <h3>Way two, a project on chatgpt.com (web)</h3>
     <ol>
-      <li><span class="he">נכנסים ל־chatgpt.com ומתחברים.</span><span class="en">Go to chatgpt.com and sign in.</span></li>
-      <li><span class="he">בתפריט הצד: ה־+ ליד <b>Projects</b> (יכול להופיע גם <bdi dir="ltr">Add new project</bdi>), ואז <bdi dir="ltr">Create project</bdi>. השדות: <bdi dir="ltr">Project name</bdi>, <bdi dir="ltr">Default memory</bdi>. נבדק 3.12.2026. לא פרויקט משותף.</span><span class="en">Side menu: the + next to Projects (it may also show Add new project), which opens Create project. The fields are Project name and Default memory. Checked 3.12.2026. Not a shared project.</span></li>
-      <li><span class="he">ההנחיות: <bdi dir="ltr">Project actions</bdi> ליד <bdi dir="ltr">Share</bdi>, ואז <bdi dir="ltr">Project settings</bdi>. הדיאלוג: Project name, Instructions, Memory עם כפתור Default, Space access. עורכים Instructions, ואז Save. פותחים את הכתובת הגולמית של <code dir="ltr">web/instructions.md</code> בדפדפן, בוחרים הכל, מעתיקים, ומדביקים. הצ'אט לא מקליד ולא מסכם. הטקסט מתחיל ב־# Advolog constitution. זה החלק שחל תמיד. הקבצים: לשונית <bdi dir="ltr">Sources</bdi> ליד Chats, <bdi dir="ltr">Add sources</bdi>, אריח Upload. אזור הגרירה עלול לא לעבוד. שיחה חדשה: New chat in, ואז שם הפרויקט. Project actions הוא בשורת הפרויקט בסרגל. בדף הפרויקט יש Share וכפתור .... תפריט Project actions מראה Project settings ו־Pin project. מחיקה: כפתור Delete project בתוך Project settings, ואז Delete permanently. קבצים ב־Space לא נמחקים.</span>
-      <span class="en">Instructions: Project actions, next to Share, then Project settings. The dialog has Project name, Instructions, Memory with a Default button, and Space access. Edit Instructions, then Save. Open the raw address of <code>web/instructions.md</code> in the browser, select all, copy, and paste. The chat does not retype or summarize it. The text starts with # Advolog constitution. This part applies on every turn. Files: the Sources tab beside Chats, Add sources, the Upload tile. The drag zone may not work. A new chat: the composer says New chat in, then the project name. Project actions is on the project's row in the sidebar. The project page has Share and a ... button. The Project actions menu shows Project settings and Pin project. Delete: the Delete project button inside Project settings, then Delete permanently. Files saved in Space are not deleted.</span></li>
-      <li><span class="he">בתוכנית שמאפשרת כמה העלאות ביום, מעלים ארבעה קבצים, <code dir="ltr">modules-1-start.md</code> עד <code dir="ltr">modules-4-deeper.md</code>, מתוך <a href="download/v2.1.0/modules-1-start.md">download/</a>. אם GitHub לא נגיש, או שה־zip לא נקרא, מעלים שני קבצים: <code dir="ltr">web/instructions.md</code> ו־<code dir="ltr">web/advolog-modules.md</code>. <code dir="ltr">web/instructions.md</code> הוא אותו טקסט כמו <code dir="ltr">core.md</code>. בתוכנית החינמית זו 2 מתוך 3 העלאות. אם נשאר מקום, מעלים קובץ אחד: <a href="download/v2.1.0/advolog-modules.md"><code dir="ltr">advolog-modules.md</code></a>. אם גם הוא לא נכנס, <a href="download/v2.1.0/advolog-chatgpt-bundle.md">הקובץ המשולב</a>.</span>
-      <span class="en">Where the plan allows several uploads a day, upload four files, <code>modules-1-start.md</code> through <code>modules-4-deeper.md</code>, from <a href="download/v2.1.0/modules-1-start.md">download/</a>. If GitHub cannot be reached, or the zip cannot be read, upload two files: <code>web/instructions.md</code> and <code>web/advolog-modules.md</code>. <code>web/instructions.md</code> is the same text as <code>core.md</code>. On the Free plan that is 2 of the 3 uploads. If room remains, upload one file: <a href="download/v2.1.0/advolog-modules.md"><code>advolog-modules.md</code></a>. If that does not fit, use <a href="download/v2.1.0/advolog-chatgpt-bundle.md">the single combined file</a>.</span></li>
-      <li><span class="he">הדבקה מעל 10,000 תווים בצ'אט הופכת לקובץ מצורף. כפתור ההעתקה מעתיק בלוק אחד, מתחת לזה. לא מדביקים את טקסט ההתחלה ואת ההנחיות יחד.</span>
-      <span class="en">A chat paste over 10,000 characters becomes an attachment. The copy button copies one block, under that. Do not paste the starting text and the instructions together.</span></li>
-      <li><span class="he">לא שומרים את הרשומה בפרויקט משותף. בטלפון שומרים בסוף השיחה קובץ אחד, <code dir="ltr">my-record.md</code>.</span>
-      <span class="en">Do not keep the record in a shared project. On a phone, save one file at the end of the session, <code>my-record.md</code>.</span></li>
-      <li><span class="he">שיחה חדשה בתוך הפרויקט, ומתחילים לדבר. אין נוסח פתיחה נכון.</span><span class="en">A new chat inside the project, and start talking. There is no correct opening line.</span></li>
+      <li>Go to chatgpt.com and sign in.</li>
+      <li>Side menu: the + next to Projects (it may also show Add new project), which opens Create project. The fields are Project name and Default memory. Checked 3.12.2026. Not a shared project.</li>
+      <li>Instructions: Project actions, next to Share, then Project settings. The dialog has Project name, Instructions, Memory with a Default button, and Space access. Edit Instructions, then Save. Open the raw address of <code>web/instructions.md</code> in the browser, select all, copy, and paste. The chat does not retype or summarize it. The text starts with # Advolog constitution. This part applies on every turn. Files: the Sources tab beside Chats, Add sources, the Upload tile. The drag zone may not work. A new chat: the composer says New chat in, then the project name. Project actions is on the project's row in the sidebar. The project page has Share and a ... button. The Project actions menu shows Project settings and Pin project. Delete: the Delete project button inside Project settings, then Delete permanently. Files saved in Space are not deleted.</li>
+      <li>Where the plan allows several uploads a day, upload four files, <code>modules-1-start.md</code> through <code>modules-4-deeper.md</code>, from <a href="download/v1.0.0/modules-1-start.md">download/</a>. If GitHub cannot be reached, or the zip cannot be read, upload two files: <code>web/instructions.md</code> and <code>web/advolog-modules.md</code>. <code>web/instructions.md</code> is the same text as <code>core.md</code>. On the Free plan that is 2 of the 3 uploads. If room remains, upload one file: <a href="download/v1.0.0/advolog-modules.md"><code>advolog-modules.md</code></a>. If that does not fit, use <a href="download/v1.0.0/advolog-chatgpt-bundle.md">the single combined file</a>.</li>
+      <li>A chat paste over 10,000 characters becomes an attachment. The copy button copies one block, under that. Do not paste the starting text and the instructions together.</li>
+      <li>Do not keep the record in a shared project. On a phone, save one file at the end of the session, <code>my-record.md</code>.</li>
+      <li>A new chat inside the project, and start talking. There is no correct opening line.</li>
     </ol>
-    <p class="notice"><span class="he"><b>חלופה בלי שום התקנה:</b> שיחה רגילה + <a href="index.html#starter">פרומפט הפתיחה</a>.</span>
-    <span class="en"><b>The no-install alternative:</b> a regular chat + <a href="index.html#starter">the starter prompt</a>.</span></p>
+    <p class="notice"><b>The no-install alternative:</b> a regular chat + <a href="index.html#starter">the starter prompt</a>.</p>
 
-    <h3><span class="he">מאמץ</span><span class="en">Effort</span></h3>
-    <p><span class="he">לכל העבודה מספיקה ברירת המחדל. לא מעלים מאמץ רק כי זו הכנה לביקור. המודל החזק יותר, ואיך מחליפים אליו, כתובים במדריך של Claude.</span>
-    <span class="en">The ordinary default is enough for all of this work. Do not raise effort only because this is visit prep. The stronger optional model, and how to switch to it, is in the Claude guide.</span></p>
+    <h3>Effort</h3>
+    <p>The ordinary default is enough for all of this work. Do not raise effort only because this is visit prep. The stronger optional model, and how to switch to it, is in the Claude guide.</p>
 
-    <h3><span class="he">העלאת מסמכים וצילומים</span><span class="en">Uploading documents and photos</span></h3>
+    <h3>Uploading documents and photos</h3>
     <ul>
-      <li><span class="he"><b>לפני כל העלאה: חותכים או מכסים את מספר תעודת הזהות.</b> הכי פשוט, <a href="censor.html">הצנזור החזותי</a>, או פס נייר על המספר לפני שמצלמים.</span>
-      <span class="en"><b>Before any upload: crop or cover the ID number (teudat zehut).</b> The simplest way is the <a href="censor.html">visual censor</a>, or a strip of paper over the number before you photograph.</span></li>
-      <li><span class="he"><b>מכתב סרוק מעלים כתמונה, לא כ־PDF.</b> מקובץ PDF, ChatGPT קורא רק את הטקסט הדיגיטלי ומתעלם מהתמונות שבתוכו (בכל התוכניות חוץ מ־Enterprise). מכתב שחרור סרוק הוא בעצם תמונה בתוך PDF, ולכן, כשמעלים אותו כ־PDF, הוא פשוט בלתי נראה. מצלמים את העמוד או שומרים אותו כתמונה (JPG / PNG), ומעלים את התמונה.</span>
-      <span class="en"><b>Upload a scanned letter as a photo, not as a PDF.</b> From a PDF, ChatGPT reads only the digital text and discards the images inside it (on every plan except Enterprise). A scanned discharge letter is really an image inside a PDF, so uploaded as a PDF it is simply invisible. Photograph the page or save it as an image (JPG / PNG), and upload the image.</span></li>
-      <li><span class="he"><b>בתוכנית החינמית: 3 העלאות קבצים ביום.</b> כדאי לבחור מראש מה מעלים; מה שלא נכנס היום יחכה למחר, ואפשר גם פשוט להקליד את השורות החשובות.</span>
-      <span class="en"><b>On the Free plan: 3 file uploads a day.</b> Choose in advance what to upload; what does not fit today can wait for tomorrow, or simply type in the lines that matter.</span></li>
+      <li><b>Before any upload: crop or cover the ID number (teudat zehut).</b> The simplest way is the <a href="censor.html">visual censor</a>, or a strip of paper over the number before you photograph.</li>
+      <li><b>Upload a scanned letter as a photo, not as a PDF.</b> From a PDF, ChatGPT reads only the digital text and discards the images inside it (on every plan except Enterprise). A scanned discharge letter is really an image inside a PDF, so uploaded as a PDF it is simply invisible. Photograph the page or save it as an image (JPG / PNG), and upload the image.</li>
+      <li><b>On the Free plan: 3 file uploads a day.</b> Choose in advance what to upload; what does not fit today can wait for tomorrow, or simply type in the lines that matter.</li>
     </ul>
-    <p class="notice"><span class="he"><b>הלוח נשאר קובץ במחשב, לא ChatGPT Site.</b> אל תהפכו את הלוח ל־Site: Site אפשר לפרסם לכל מי שברשת, ושיחות שבהן יוצרים או עורכים Site עשויות לשמש לאימון המודל כשההגדרה «Improve the model for everyone» דלוקה. גם דף ההכנה לביקור נשאר כמו עד היום: קובץ מלא אחד, לשמירה ולהדפסה.</span>
-    <span class="en"><b>The dashboard stays a file on your computer, not a ChatGPT Site.</b> Do not turn the dashboard into a Site: a Site can be published to anyone on the internet, and chats in which you create or edit a Site may be used for model training when "Improve the model for everyone" is on. The visit prep sheet also stays as it was: one complete file, to save and print.</span></p>
+    <p class="notice"><b>The dashboard stays a file on your computer, not a ChatGPT Site.</b> Do not turn the dashboard into a Site: a Site can be published to anyone on the internet, and chats in which you create or edit a Site may be used for model training when "Improve the model for everyone" is on. The visit prep sheet also stays as it was: one complete file, to save and print.</p>
 
-    <h3><span class="he">הערה חשובה על «זיכרון» (Memory)</span><span class="en">An important note on Memory</span></h3>
-    <p><span class="he">ל־ChatGPT יש זיכרון חוצה־שיחות. לרשומה רפואית עדיף מקור אמת אחד, הקבצים שלכם: בבדיקות של Advolog זוהה מקרה שבו ידע כללי «מהזיכרון» התערבב בטענות ממקורות, וההנחיות דורשות שכל מספר וסף יגיעו רק ממקור שנשמר באותה ריצה. <b>ההמלצה לעבודה רגישה: זיכרון ברמת הפרויקט בלבד (Project-only memory)</b>, כך התיק הרפואי לא מושך מהזיכרון הכללי ולא מזין אליו. אפשר לבחור בו ברגע יצירת הפרויקט, וגם לשנות אחר כך בפרויקט קיים שלא שותף עם אחרים: פותחים את הפרויקט, <b>Project actions</b> ליד Share, ואז <b>Project settings</b>. תחת <b>Memory</b> בוחרים <b>Project-only memory</b>, ואז <b>Save</b>. השינוי עשוי להיכנס לתוקף רק אחרי כמה שעות; אין צורך ליצור פרויקט חדש. לחלופין אפשר לכבות זיכרון לגמרי (Settings ← Personalization ← Memory). העיקרון: הרשומה גוברת על הזיכרון.</span>
-    <span class="en">ChatGPT has cross-conversation memory. A medical record wants one source of truth, your files: testing caught a case where general "memory" knowledge blended into sourced claims, and the instructions require every number and threshold to come only from a source retained in that run. <b>The recommendation for sensitive work: project-only memory</b>, so the medical project neither draws from nor feeds your general account memory. You can choose it when creating the project, and also change it later on an existing project that is not shared: open the project, Project actions next to Share, then Project settings. Under Memory choose Project-only memory, then Save. The change may take a few hours to take effect; there is no need to create a new project. Or turn Memory off entirely (Settings ← Personalization ← Memory). The principle: the record outranks the memory.</span></p>
-    <p><span class="he">OpenAI כותבת את זה בעצמה, בדף Health in ChatGPT שנקרא ב־26.11.2026: למידע של מישהו אחר, חשבון נפרד או פרויקט נפרד עם זיכרון של הפרויקט בלבד וקבצים שהועלו. ולשיחות הבריאות, פרויקט נפרד עם אותו זיכרון. זה מתאים להקמה של Advolog, ולמסלול של מי שמתעדת עבור מישהו קרוב, רק בהסכמה. <a href="https://help.openai.com/en/articles/20001036-health-in-chatgpt" rel="noopener">הדף</a>.</span>
-    <span class="en">OpenAI says this itself, on the Health in ChatGPT page read on 26.11.2026: for someone else's information, a separate account or a separate project with project-only memory and uploaded files. For health chats, a separate project with that same memory. That matches Advolog's setup, and the path for keeping a record for someone close, only with consent. <a href="https://help.openai.com/en/articles/20001036-health-in-chatgpt" rel="noopener">The page</a>.</span></p>
+    <h3>An important note on Memory</h3>
+    <p>ChatGPT has cross-conversation memory. A medical record wants one source of truth, your files: testing caught a case where general "memory" knowledge blended into sourced claims, and the instructions require every number and threshold to come only from a source retained in that run. <b>The recommendation for sensitive work: project-only memory</b>, so the medical project neither draws from nor feeds your general account memory. You can choose it when creating the project, and also change it later on an existing project that is not shared: open the project, Project actions next to Share, then Project settings. Under Memory choose Project-only memory, then Save. The change may take a few hours to take effect; there is no need to create a new project. Or turn Memory off entirely (Settings ← Personalization ← Memory). The principle: the record outranks the memory.</p>
+    <p>OpenAI says this itself, on the Health in ChatGPT page read on 26.11.2026: for someone else's information, a separate account or a separate project with project-only memory and uploaded files. For health chats, a separate project with that same memory. That matches Advolog's setup, and the path for keeping a record for someone close, only with consent. <a href="https://help.openai.com/en/articles/20001036-health-in-chatgpt" rel="noopener">The page</a>.</p>
     <!-- screenshot slot: project memory setting in Project settings (to be retaken; the old creation-dialog shot said the setting could not be changed later, which is no longer true) -->
     <figure class="shot screen detail" style="border-style:solid">
-      <img src="img/chatgpt-memory-settings.png" alt="אזור Memory בהגדרות ChatGPT: מתג Enable memory וכפתור Manage" width="503" loading="lazy">
-      <figcaption class="small"><span class="he">החלופה המלאה: Settings ← Personalization ← Memory, מכבים את הזיכרון כולו.</span><span class="en">The full-off alternative: Settings ← Personalization ← Memory, turn Memory off entirely.</span></figcaption>
+      <img src="img/chatgpt-memory-settings.png" alt="The Memory area in ChatGPT settings: the Enable memory switch and the Manage button" width="503" loading="lazy">
+      <figcaption class="small">The full-off alternative: Settings ← Personalization ← Memory, turn Memory off entirely.</figcaption>
     </figure>
 
-    <h3><span class="he">שיחה חדשה בתוך הפרויקט</span><span class="en">A new chat inside the project</span></h3>
-    <p><span class="he">אחרי רישום, או אחרי שתיים־שלוש משימות, העוזרת תציע לפתוח שיחה חדשה. הסיבה, בשורה אחת: שיחות ארוכות נעשות כבדות, ופרטים מוקדמים מתחילים להישמט. <b>שום דבר לא הולך לאיבוד רק אם השיחה הבאה פותחת את אותו קובץ רשומה, וההנחיות כבר בשדה של הפרויקט.</b> פתק המסירה לבדו אינו מספיק.</span>
-    <span class="en">After a log entry, or after two or three tasks, the assistant will suggest starting a new chat. The reason, in one line: long chats get heavy, and early details start to slip. <b>Nothing is lost only if the next chat opens the same record file, and the project instructions are already saved.</b> The handoff note alone is not enough.</span></p>
-    <p><span class="he">Projects ← הפרויקט שלכם ← <b>New chat</b> בתוכו, ומדביקים את פתק המסירה כהודעה הראשונה. מילת פתיחה: «תתעדכני».</span>
-    <span class="en">Projects ← your project ← <b>New chat</b> inside it, and paste the handoff note as the first message. Opening word: "catch up."</span></p>
+    <h3>A new chat inside the project</h3>
+    <p>After a log entry, or after two or three tasks, the assistant will suggest starting a new chat. The reason, in one line: long chats get heavy, and early details start to slip. <b>Nothing is lost only if the next chat opens the same record file, and the project instructions are already saved.</b> The handoff note alone is not enough.</p>
+    <p>Projects ← your project ← <b>New chat</b> inside it, and paste the handoff note as the first message. Opening word: "catch up."</p>
   </section>
 
   <!-- ════════════════ DASHBOARD (mounted from package/setup/dashboard-guide.md) ════════════════ -->
   <section class="guide" id="dashboard">
-    <h2><span class="he">הלוח, המדריך המלא</span><span class="en">The dashboard, the full guide</span></h2>
-    <p><span class="he">הלוח הוא קובץ אחד בשם <code dir="ltr">dashboard.html</code> שיושב בתיקיית הרשומות שלכם. הוא לא אתר, לא אפליקציה להתקנה ולא שירות: פותחים אותו בדפדפן, והוא מראה מה יש ברשומות ומכניס לתוכן עדכונים מהשיחה, רק אחרי שאישרת. הכול קורה אצלכם במחשב. שום דבר לא נשלח לשום מקום, אף פעם: אין רשת, אין חשבון, אין שרת.</span>
-    <span class="en">The dashboard is one file named <code>dashboard.html</code> sitting in your records folder. It is not a website, not an app to install, not a service: you open it in a browser, it shows what is in the records and applies updates from the conversation, only after you approve. Everything happens on your machine. Nothing is ever sent anywhere: no network, no account, no server.</span></p>
-    <p><span class="he"><b>הלוח מיועד למחשב.</b> הוא צריך דפדפן שיכול לפתוח תיקייה, כמו כרום או אדג׳ במחשב. בטלפון עובדים בשיחה, עם קובץ רשומה אחד בשם <code dir="ltr">my-record.md</code>. הלוח לא נבדק בטלפון.</span><span class="en"><b>The dashboard is made for a computer.</b> It needs a browser that can open a folder, such as Chrome or Edge on a computer. On a phone, work in the chat, with one record file named <code>my-record.md</code>. The dashboard has not been tested on a phone.</span></p>
-    <p class="notice"><span class="he">חשוב לומר כבר עכשיו: <b>הלוח הוא נוחות, לא חובה.</b> הכול עובד גם בשיחה בלבד. אם משהו כאן מרגיש מסובך, אפשר פשוט להמשיך לדבר עם העוזרת, והיא תלווה כל שמירה, קובץ אחד בכל פעם.</span>
-    <span class="en">Worth saying up front: <b>the dashboard is a convenience, not a requirement.</b> Everything also works in conversation alone. If any of this feels complicated, just keep talking to the assistant and it will walk every save with you, one file at a time.</span></p>
+    <h2>The dashboard, the full guide</h2>
+    <p>The dashboard is one file named <code>dashboard.html</code> sitting in your records folder. It is not a website, not an app to install, not a service: you open it in a browser, it shows what is in the records and applies updates from the conversation, only after you approve. Everything happens on your machine. Nothing is ever sent anywhere: no network, no account, no server.</p>
+    <p><b>The dashboard is made for a computer.</b> It needs a browser that can open a folder, such as Chrome or Edge on a computer. On a phone, work in the chat, with one record file named <code>my-record.md</code>. The dashboard has not been tested on a phone.</p>
+    <p class="notice">Worth saying up front: <b>the dashboard is a convenience, not a requirement.</b> Everything also works in conversation alone. If any of this feels complicated, just keep talking to the assistant and it will walk every save with you, one file at a time.</p>
 
-    <h3><span class="he">איך זה בנוי</span><span class="en">How it is built</span></h3>
-    <p><span class="he">הרשומות שלכם הן קבצי טקסט פשוטים בתיקייה אחת: תרופות, ציר זמן, יומן תסמינים, שאלות פתוחות ועוד. אפשר לפתוח כל אחד מהם בכל עורך טקסט, בלי שום תוכנה מיוחדת, והם קריאים לבני אדם. השיחה עם העוזרת היא המוח: שם מספרים מה קרה, שואלים שאלות, מכינים דוחות. הלוח הוא החלון והידיים: מראה מה כתוב, ומכניס את מה שהשיחה הציעה.</span>
-    <span class="en">Your records are plain text files in one folder: medications, timeline, symptom log, open questions, and more. Any text editor opens them, no special software, and they read as human documents. The conversation is the brain: there you tell what happened, ask questions, prepare reports. The dashboard is the window and the hands: it shows what is written, and applies what the conversation proposed.</span></p>
-    <p><span class="he">החלוקה הזאת מכוונת. השיחה אף פעם לא נוגעת בקבצים שלכם בעצמה; היא מציעה, ואת או אתה מחליטים. שום דבר לא נכנס לרשומות בלי לחיצת אישור שלכם.</span>
-    <span class="en">That split is deliberate. The conversation never touches your files itself; it proposes, and you decide. Nothing enters the records without your approving click.</span></p>
+    <h3>How it is built</h3>
+    <p>Your records are plain text files in one folder: medications, timeline, symptom log, open questions, and more. Any text editor opens them, no special software, and they read as human documents. The conversation is the brain: there you tell what happened, ask questions, prepare reports. The dashboard is the window and the hands: it shows what is written, and applies what the conversation proposed.</p>
+    <p>That split is deliberate. The conversation never touches your files itself; it proposes, and you decide. Nothing enters the records without your approving click.</p>
 
-    <h3><span class="he">החיבור הראשון, צעד אחר צעד</span><span class="en">The first connection, step by step</span></h3>
+    <h3>The first connection, step by step</h3>
     <ol>
-      <li><span class="he"><b>ודאו ש־<code dir="ltr">dashboard.html</code> יושב בתיקיית הרשומות.</b> אם התקנתם עם שורת ההתקנה, הוא כבר שם. אם הורדתם zip ועוד לא חילצתם, לחלץ קודם (לחיצה ימנית ← «חלץ הכול» בווינדוס, לחיצה כפולה במק), והקובץ יהיה בתיקייה שחולצה.</span>
-      <span class="en"><b>Make sure <code>dashboard.html</code> sits in your records folder.</b> If you installed with the one-line prompt, it already does. If you downloaded a zip and haven't extracted it, extract it first (right-click ← "Extract All" on Windows, double-click on Mac), and the file will be in the extracted folder.</span></li>
-      <li><span class="he"><b>פתחו את הקובץ בדפדפן שתומך בגישה לתיקיות</b>, כרום, למשל. לרוב מספיקה לחיצה כפולה. אם נפתחה תוכנה אחרת: לחיצה ימנית ← «פתח באמצעות» ← הדפדפן.</span>
-      <span class="en"><b>Open the file in a folder-capable browser</b>, Chrome, for instance. A double-click usually does it. If another program opened: right-click ← "Open with" ← the browser.</span></li>
-      <li><span class="he"><b>לחצו «בחירת התיקייה»</b> ובחרו את התיקייה שבה יושב הקובץ, היא תיקיית הרשומות. הדפדפן ישאל אם לאשר גישה; זה האישור היחיד שהלוח צריך, והוא נשאר בתוך המחשב שלכם. אפשר גם פשוט לגרור את התיקייה אל החלון.</span>
-      <span class="en"><b>Click "choose the folder"</b> and pick the folder the file sits in, that is the records folder. The browser asks to approve access; that is the only approval the dashboard needs, and it stays inside your machine. Dragging the folder onto the window works too.</span></li>
-      <li><span class="he"><b>זהו.</b> שבעת קובצי הרשומות נוצרים אם הם עוד לא קיימים, ונקראים אם הם כבר שם. אם בתיקייה יש רק <code dir="ltr">my-record.md</code>, הלוח קורא אותו ולא יוצר שבעה קבצים. אם יש את שניהם, מוצגים השבעה, בלי מיזוג. מהרגע הזה הלוח מציג את מה שבאמת כתוב.</span>
-      <span class="en"><b>That is it.</b> The seven record files are created if they do not exist yet, and read if they do. If the folder has only <code>my-record.md</code>, the dashboard reads that and does not create the seven files. If both are present, the seven are shown, with no merge. From that moment the dashboard shows what is really written.</span></li>
+      <li><b>Make sure <code>dashboard.html</code> sits in your records folder.</b> If you installed with the one-line prompt, it already does. If you downloaded a zip and haven't extracted it, extract it first (right-click ← "Extract All" on Windows, double-click on Mac), and the file will be in the extracted folder.</li>
+      <li><b>Open the file in a folder-capable browser</b>, Chrome, for instance. A double-click usually does it. If another program opened: right-click ← "Open with" ← the browser.</li>
+      <li><b>Click "choose the folder"</b> and pick the folder the file sits in, that is the records folder. The browser asks to approve access; that is the only approval the dashboard needs, and it stays inside your machine. Dragging the folder onto the window works too.</li>
+      <li><b>That is it.</b> The seven record files are created if they do not exist yet, and read if they do. If the folder has only <code>my-record.md</code>, the dashboard reads that and does not create the seven files. If both are present, the seven are shown, with no merge. From that moment the dashboard shows what is really written.</li>
     </ol>
     <figure class="shot screen detail" style="border-style:solid">
-      <img src="img/dashboard-gate.png" alt="מסך הפתיחה של הלוח: כרטיס «חיבור לתיקייה» עם כפתור בחירת התיקייה ורמז הגרירה" width="668" loading="lazy">
-      <figcaption class="small"><span class="he">נקודת הפתיחה, בוחרים תיקייה אחת; האישור של הדפדפן נשאר בתוך המחשב.</span><span class="en">The starting point, pick one folder; the browser's approval stays inside your machine.</span></figcaption>
+      <img src="img/dashboard-gate.png" alt="The dashboard's opening screen: a card for connecting a folder, with a button to choose the folder and a hint about dragging it" width="668" loading="lazy">
+      <figcaption class="small">The starting point, pick one folder; the browser's approval stays inside your machine.</figcaption>
     </figure>
     <figure class="shot screen" style="border-style:solid">
-      <img src="img/dashboard-board.png" alt="הלוח אחרי חיבור: פס האלרגיות למעלה, שאלות פתוחות, תרופות, ציר הזמן ותיבת הקליטה" width="1280">
-      <figcaption class="small"><span class="he">הלוח אחרי חיבור, הרשומות במקום אחד, האלרגיות תמיד למעלה.</span><span class="en">The dashboard after connecting, the records in one place, allergies always on top.</span></figcaption>
+      <img src="img/dashboard-board.png" alt="The dashboard after connecting: the allergies strip on top, open questions, medications, the timeline and the inbox" width="1280">
+      <figcaption class="small">The dashboard after connecting, the records in one place, allergies always on top.</figcaption>
     </figure>
-    <p><span class="he">אם הדפדפן לא מציע גישה לתיקיות, ממשיכים במסלול המלא דרך השיחה, שמלווה כל שמירה קובץ אחד בכל פעם, או פותחים את הלוח בדפדפן מחשב שתומך בגישה לתיקיות. שני כלי הפרטיות עובדים גם בלי חיבור.</span>
-    <span class="en">If the browser does not offer folder access, continue through the complete conversation path, which guides each save one file at a time, or open the dashboard in a folder-capable desktop browser. Both privacy tools work without a folder connection.</span></p>
+    <p>If the browser does not offer folder access, continue through the complete conversation path, which guides each save one file at a time, or open the dashboard in a folder-capable desktop browser. Both privacy tools work without a folder connection.</p>
 
-    <h3><span class="he">מעגל העבודה, פנימה והחוצה</span><span class="en">The working loop, in and out</span></h3>
-    <p><span class="he"><b>פנימה.</b> בסוף שיחה (או כשמבקשים «תני לי בלוק עדכון»), השיחה נותנת בלוק טקסט אחד עם כל מה שחדש. מעתיקים, עוברים ללוח, מדביקים בפאנל «הדבקה מהשיחה» ולוחצים «בדיקת הבלוק». כל פריט מוצג בנפרד: מה הוא ולאן הוא הולך; מחילים פריט־פריט או «החלת הכול». עד שלא לחצתם החלה, שום דבר לא נכתב.</span>
-    <span class="en"><b>In.</b> At the end of a conversation (or on "give me an update block"), the conversation hands one text block with everything new. Copy it, switch to the dashboard, paste into the "paste from the conversation" panel, click "check the block." Each item shows separately: what it is and where it goes; apply item by item or "apply all." Until you click apply, nothing is written.</span></p>
-    <pre class="block" dir="rtl">◇ עדכון מהשיחה · 31.7.2026
-תסמינים + · 31.7 · כאב ראש, בינוני, אחרי צהריים
-ציר הזמן + · 31.7 · ביקור אצל רופאת המשפחה
-שאלות + · ק-05 · האם שווה בדיקת דם נוספת · כי החולשה נמשכת</pre>
-    <p><span class="he">כל שורה מתחילה בשם היעד (תסמינים, ציר הזמן, תרופות, שאלות, תיבת קליטה, פרופיל או ממצאים), אחר כך <code dir="ltr">+ ·</code>, ואחר כך השורה עצמה, בדיוק כפי שתיכנס לקובץ. הדבקתם והלוח אומר שלא זוהו שורות? הכי פשוט לבקש מהשיחה: «תני לי את הבלוק שוב, בתבנית של הלוח». אם החלה נכשלת (למשל כי התיקייה זזה), הפריט נשאר ממתין ולא הולך לאיבוד.</span>
-    <span class="en">Every line starts with the target name (symptoms, timeline, medications, questions, intake box, profile, or findings), then <code>+ ·</code>, then the line itself, exactly as it will land in the file. Pasted and the dashboard says no update lines found? Simplest ask: "give me the block again, in the dashboard's format." If an apply fails (say the folder moved), the item stays pending and is not lost.</span></p>
+    <h3>The working loop, in and out</h3>
+    <p><b>In.</b> At the end of a conversation (or on "give me an update block"), the conversation hands one text block with everything new. Copy it, switch to the dashboard, paste into the "paste from the conversation" panel, click "check the block." Each item shows separately: what it is and where it goes; apply item by item or "apply all." Until you click apply, nothing is written.</p>
+    <pre class="block">◇ Update from the chat · 2026-07-31
+Symptoms + · 2026-07-31 · headache, moderate, in the afternoon
+Timeline + · 2026-07-31 · visit with the family doctor
+Questions + · Q-05 · is another blood test worth doing · because the weakness continues</pre>
+    <p>Every line starts with the target name (symptoms, timeline, medications, questions, intake box, profile, or findings), then <code>+ ·</code>, then the line itself, exactly as it will land in the file. Pasted and the dashboard says no update lines found? Simplest ask: "give me the block again, in the dashboard's format." If an apply fails (say the folder moved), the item stays pending and is not lost.</p>
     <figure class="shot screen detail" style="border-style:solid">
-      <img src="img/dashboard-sync.png" alt="פאנל ההדבקה אחרי «בדיקת הבלוק»: שלושה פריטים ממתינים, כפתור החלה ליד כל אחד, ולמטה, שום דבר עוד לא נכתב, כל פריט מחכה להחלה" width="792" loading="lazy">
-      <figcaption class="small"><span class="he">אותו בלוק אחרי «בדיקת הבלוק», כל פריט ממתין בנפרד; עד שלוחצים החלה, שום דבר לא נכתב.</span><span class="en">The same block after "check the block", each item waits separately; until you click apply, nothing is written.</span></figcaption>
+      <img src="img/dashboard-sync.png" alt="The paste panel after checking the block: three items waiting, an apply button beside each one, and a line saying nothing has been written yet" width="792" loading="lazy">
+      <figcaption class="small">The same block after "check the block", each item waits separately; until you click apply, nothing is written.</figcaption>
     </figure>
     <figure class="shot screen detail" style="border-style:solid">
-      <img src="img/dashboard-sync-applied.png" alt="פאנל ההדבקה אחרי החלה אחת: שני פריטים עדיין ממתינים, והפריט שהוחל כבר לא ברשימה" width="792" loading="lazy">
-      <figcaption class="small"><span class="he">אחרי החלה אחת, הפריט נכנס לקובץ שלו, והשאר ממשיכים להמתין. פריט־פריט, בקצב שלכם.</span><span class="en">After one apply, that item lands in its file, the rest keep waiting. Item by item, at your pace.</span></figcaption>
+      <img src="img/dashboard-sync-applied.png" alt="The paste panel after one apply: two items still waiting, and the applied item is no longer in the list" width="792" loading="lazy">
+      <figcaption class="small">After one apply, that item lands in its file, the rest keep waiting. Item by item, at your pace.</figcaption>
     </figure>
-    <p><span class="he"><b>החוצה.</b> בפתיחת שיחה חדשה, לוחצים «העתקת בלוק ההקשר» ומדביקים בהודעה הראשונה. השיחה מקבלת תמונת מצב קצרה שמכוונת אותה. חשוב לדעת: הבלוק מנווט, הוא לא נושא את כל התיק. ההמשכיות האמיתית מגיעה מכך שהרשומות עצמן זמינות לשיחה, בפרויקט (הקבצים מועלים כקובצי פרויקט וקיימים בכל שיחה חדשה בו), או בעבודה על תיקייה (השיחה קוראת את הקבצים ישירות). בשיחת אינטרנט רגילה בלי הקבצים, מדביקים גם את הרשומות הרלוונטיות, לא רק את הבלוק.</span>
-    <span class="en"><b>Out.</b> When opening a new conversation, click "copy the context block" and paste it as the first message. The conversation gets a short snapshot that orients it. Note: the block points the way, it does not carry the whole record. Real continuity comes from the records themselves being available to the conversation, in a project (the files are uploaded as project sources and persist across every new chat in it), or in folder-based work (the conversation reads the files directly). In a plain web chat without the files, paste the relevant records too, not just the block.</span></p>
+    <p><b>Out.</b> When opening a new conversation, click "copy the context block" and paste it as the first message. The conversation gets a short snapshot that orients it. Note: the block points the way, it does not carry the whole record. Real continuity comes from the records themselves being available to the conversation, in a project (the files are uploaded as project sources and persist across every new chat in it), or in folder-based work (the conversation reads the files directly). In a plain web chat without the files, paste the relevant records too, not just the block.</p>
     <figure class="shot screen" style="border-style:solid">
-      <img src="img/dashboard-context.png" alt="פאנל «הקשר חזרה לשיחה» עם כפתור העתקת בלוק ההקשר" width="792" loading="lazy">
-      <figcaption class="small"><span class="he">לפני שיחה חדשה, «העתקת בלוק ההקשר»: תמונת מצב קצרה שמכוונת, לא נושאת את כל התיק.</span><span class="en">Before a new conversation, "copy the context block": a short snapshot that orients; it does not carry the whole record.</span></figcaption>
+      <img src="img/dashboard-context.png" alt="The panel for bringing context back to the conversation, with the button that copies the context block" width="792" loading="lazy">
+      <figcaption class="small">Before a new conversation, "copy the context block": a short snapshot that orients; it does not carry the whole record.</figcaption>
     </figure>
 
-    <h3><span class="he">סיור בפאנלים</span><span class="en">A tour of the panels</span></h3>
+    <h3>A tour of the panels</h3>
     <ul>
-      <li><span class="he"><b>הדבקה מהשיחה</b>, הלב. הבלוק נבדק כאן ומוחל בלחיצה. ליד כל פאנל כפתור «?» עם הסבר במקום.</span><span class="en"><b>Paste from the conversation</b>, the heart. The block is checked here and applied on a click. Every panel has a "?" button with help in place.</span></li>
-      <li><span class="he"><b>הקשר חזרה לשיחה</b>, התנועה ההפוכה, בלחיצה אחת.</span><span class="en"><b>Context back to the conversation</b>, the reverse motion, one click.</span></li>
-      <li><span class="he"><b>תיבת קליטה</b>, מה שנקלט ועוד לא סודר. המיון קורה בשיחה, כשנוח.</span><span class="en"><b>Intake box</b>, what was captured and not yet sorted. Sorting happens in conversation, when convenient.</span></li>
-      <li><span class="he"><b>שאלות פתוחות</b>, מרכז הכובד: מה שממתין לצוות המטפל, כל שאלה עם הנימוק שלה.</span><span class="en"><b>Open questions</b>, the center of gravity: what waits for the care team, each question with its reasoning.</span></li>
-      <li><span class="he"><b>תרופות</b>, האלרגיות תמיד בראש הקובץ ותמיד בפס העליון. דבר לא נמחק; גם מה שהופסק נשאר, עם הסיבה.</span><span class="en"><b>Medications</b>, allergies always top the file and the top strip. Nothing is deleted; stopped items stay, with the reason.</span></li>
-      <li><span class="he"><b>יומן תסמינים</b>, שורה ליום. ימים חסרים זה נורמלי; רופאים מחפשים תבנית, לא שלמות.</span><span class="en"><b>Symptom log</b>, a line per day. Missing days are normal; doctors look for a pattern, not completeness.</span></li>
-      <li><span class="he"><b>ציר הזמן</b>, מה קרה ומתי: ביקורים, ניסיונות ומה יצא מהם, מסמכים. החדש למעלה.</span><span class="en"><b>Timeline</b>, what happened and when: visits, attempts and their outcomes, documents. Newest on top.</span></li>
-      <li><span class="he"><b>דוחות</b>, מה שנשמר בתיקיית <code dir="ltr">reports</code> מופיע כאן. דוח חדש הוא הצעד היחיד ששומרים בעצמכם: השיחה מכינה את הקובץ המלא, ואתם שומרים, פעם אחת, בליווי שלה.</span><span class="en"><b>Reports</b>, whatever is saved in the <code>reports</code> folder shows here. A new report is the one step you save yourself: the conversation prepares the complete file, you save it, once, walked through.</span></li>
+      <li><b>Paste from the conversation</b>, the heart. The block is checked here and applied on a click. Every panel has a "?" button with help in place.</li>
+      <li><b>Context back to the conversation</b>, the reverse motion, one click.</li>
+      <li><b>Intake box</b>, what was captured and not yet sorted. Sorting happens in conversation, when convenient.</li>
+      <li><b>Open questions</b>, the center of gravity: what waits for the care team, each question with its reasoning.</li>
+      <li><b>Medications</b>, allergies always top the file and the top strip. Nothing is deleted; stopped items stay, with the reason.</li>
+      <li><b>Symptom log</b>, a line per day. Missing days are normal; doctors look for a pattern, not completeness.</li>
+      <li><b>Timeline</b>, what happened and when: visits, attempts and their outcomes, documents. Newest on top.</li>
+      <li><b>Reports</b>, whatever is saved in the <code>reports</code> folder shows here. A new report is the one step you save yourself: the conversation prepares the complete file, you save it, once, walked through.</li>
     </ul>
 
-    <h3><span class="he">שני כלי הפרטיות</span><span class="en">The two privacy tools</span></h3>
-    <p><span class="he"><b>צנזור חזותי</b>, לתמונות של מסמכים, לפני שהן מגיעות לשיחה. טוענים צילום, משחירים באצבע או בעכבר את מה שלא צריך לצאת (שם, ת״ז, מספר תיק), נותנים שם חדש ומורידים עותק נקי. ההשחרה נצרבת בפיקסלים של העותק, אי אפשר להסיר אותה. המקור לא משתנה, ואותו לא מעלים. קובצי PDF לא נתמכים בגרסה הזאת, מצלמים את העמוד או עושים צילום מסך, וזה עובד מצוין. הכלי זמין גם <a href="censor.html">כאן באתר</a>, בלי החבילה.</span>
-    <span class="en"><b>Visual censor</b>, for document photos, before they reach a conversation. Load a photo, black out what must not leave (name, ID, file number) by finger or mouse, rename, download a clean copy. The redaction is burned into the copy's pixels, it cannot be removed. The original is untouched, and it is the copy you upload. PDFs are not supported in this version, photograph or screenshot the page instead, which works fine. The tool is also available <a href="censor.html">here on the site</a>, package or not.</span></p>
-    <p><span class="he"><b>ניקוי טקסט</b>, לטקסט שעומד לצאת החוצה: סיכום לשיתוף, שאלה לפורום. הכלי מסמן לבדיקה את המזהים של מי שהרשומה עליו: תעודת זהות (עם בדיקת ספרת ביקורת), שם, כתובת מדויקת, מספרי תיק, טלפון ודוא״ל. כשהרשומה מנוהלת עבור מישהו אחר, המזהים המסומנים הם קודם כול שלו. סימון מיותר מבטלים בלחיצה; «העתקת העותק הנקי» מחליפה כל סימון פעיל בסוגריים, למשל [שם]. שמות רופאים ומוסדות נשארים בכוונה: מקור הטיפול הוא לא זהות המטופל או המטופלת. הבדיקה שלכם היא הקובעת, הכלי עוזר לעיניים, לא מחליף אותן.</span>
-    <span class="en"><b>Text scrub</b>, for text about to go out: a summary to share, a forum question. It marks, for your review, the record subject's identifiers: ID number (checksum-verified), name, exact address, file numbers, phone, email. When the record is kept for someone else, the marked identifiers are first of all theirs. Click an unneeded mark to clear it; "copy the clean version" replaces each active mark with brackets, e.g. [name]. Clinician names and institutions stay by design: the provenance of care is not the patient's identity. Your review decides, the tool helps the eyes, it does not replace them.</span></p>
+    <h3>The two privacy tools</h3>
+    <p><b>Visual censor</b>, for document photos, before they reach a conversation. Load a photo, black out what must not leave (name, ID, file number) by finger or mouse, rename, download a clean copy. The redaction is burned into the copy's pixels, it cannot be removed. The original is untouched, and it is the copy you upload. PDFs are not supported in this version, photograph or screenshot the page instead, which works fine. The tool is also available <a href="censor.html">here on the site</a>, package or not.</p>
+    <p><b>Text scrub</b>, for text about to go out: a summary to share, a forum question. It marks, for your review, the record subject's identifiers: ID number (checksum-verified), name, exact address, file numbers, phone, email. When the record is kept for someone else, the marked identifiers are first of all theirs. Click an unneeded mark to clear it; "copy the clean version" replaces each active mark with brackets, e.g. [name]. Clinician names and institutions stay by design: the provenance of care is not the patient's identity. Your review decides, the tool helps the eyes, it does not replace them.</p>
     <figure class="shot screen" style="border-style:solid">
-      <img src="img/dashboard-scrub.png" alt="לשונית ניקוי הטקסט בלוח: תיבת הדבקה לטקסט שעומד לצאת, לפני סימון המזהים" width="780" loading="lazy">
-      <figcaption class="small"><span class="he">ניקוי טקסט, המזהים מסומנים לבדיקה שלכם; «העתקת העותק הנקי» מחליפה כל סימון בסוגריים.</span><span class="en">Text scrub, identifiers marked for your review; "copy the clean version" replaces each mark with brackets.</span></figcaption>
+      <img src="img/dashboard-scrub.png" alt="The text clean-up tab in the dashboard: a box for pasting text that is about to leave, before identifiers are marked" width="780" loading="lazy">
+      <figcaption class="small">Text scrub, identifiers marked for your review; "copy the clean version" replaces each mark with brackets.</figcaption>
     </figure>
 
-    <h3><span class="he">גיבוי ושחזור</span><span class="en">Backup and restore</span></h3>
-    <p><span class="he">«גיבוי, הורדת הכול» מוריד קובץ אחד מתוארך עם כל רשומות הטקסט. שומרים אותו במקום שני: ענן, החסן נייד, או מייל לעצמכם. שחזור הוא משימת שיחה: נותנים לשיחה את קובץ הגיבוי והיא בונה את הקבצים מחדש, אחד־אחד, בליווי מלא. תמונות ודוחות לא נכנסים לקובץ הגיבוי, אותם מגבים בהעתקת התיקייה כולה.</span>
-    <span class="en">"Backup, download everything" saves one dated file with all the text records. Keep it somewhere second: cloud, USB drive, or an email to yourself. Restore is a conversation task: hand the backup file to the conversation and it rebuilds the files one by one, fully walked. Photos and reports are not in the backup file, back those up by copying the whole folder.</span></p>
+    <h3>Backup and restore</h3>
+    <p>"Backup, download everything" saves one dated file with all the text records. Keep it somewhere second: cloud, USB drive, or an email to yourself. Restore is a conversation task: hand the backup file to the conversation and it rebuilds the files one by one, fully walked. Photos and reports are not in the backup file, back those up by copying the whole folder.</p>
 
-    <h3><span class="he">מצב קליטה בלוח</span><span class="en">Capture mode and the dashboard</span></h3>
-    <p><span class="he">בתקופה קשה, כשאין כוח לסדר, מצב קליטה עובד גם כאן: מספרים לשיחה בלי שום מבנה, והיא שומרת הכול אצלה. כשמדביקים את בלוק העדכון, הרישומים נכנסים לתיבת הקליטה וממתינים. המיון קורה אחר כך, בשיחת שחזור, כשיש כוח. הלוח לא דורש כלום בזמן אמת.</span>
-    <span class="en">In a hard period, when there is no energy to organize, capture mode works here too: tell the conversation with no structure at all, and it holds everything. When the update block is pasted, the entries land in the intake box and wait. Sorting happens later, in a reconstruction session, when there is energy. The dashboard demands nothing in real time.</span></p>
+    <h3>Capture mode and the dashboard</h3>
+    <p>In a hard period, when there is no energy to organize, capture mode works here too: tell the conversation with no structure at all, and it holds everything. When the update block is pasted, the entries land in the intake box and wait. Sorting happens later, in a reconstruction session, when there is energy. The dashboard demands nothing in real time.</p>
 
-    <h3><span class="he">אם משהו לא עובד</span><span class="en">If something does not work</span></h3>
+    <h3>If something does not work</h3>
     <ul>
-      <li><span class="he"><b>לחצתם «בדיקת הבלוק» ולא קרה כלום?</b> כנראה הבלוק לא בתבנית שהלוח יודע לקרוא. הכי פשוט לחזור לשיחה ולבקש: «תני לי את בלוק העדכון שוב». (ואם בא לכם להבין למה, הלוח מחפש שורות שמתחילות בשם של קובץ יעד ואחריו <code dir="ltr">+ ·</code>.)</span><span class="en"><b>Clicked "check the block" and nothing happened?</b> The block probably isn't in the format the dashboard reads. The simplest fix: go back to the conversation and ask, "give me the update block again." (If you'd like to know why, the dashboard looks for lines that start with a target file's name followed by <code>+ ·</code>.)</span></li>
-      <li><span class="he"><b>החלתם עדכון והוא נכשל?</b> שום דבר לא אבד, הפריט פשוט ממתין. ודאו שתיקיית הרשומות עדיין במקומה, רעננו את הדף, והתחברו אליה שוב.</span><span class="en"><b>Applied an update and it failed?</b> Nothing is lost, the item is simply waiting. Make sure the records folder is still where it was, refresh the page, and reconnect to it.</span></li>
-      <li><span class="he"><b>הלוח מבקש שוב את התיקייה?</b> זה קורה מעצמו אחרי זמן־מה, וזה בסדר גמור. לוחצים «בחירת התיקייה» עוד פעם, והרשומות שלמות כמו שהיו.</span><span class="en"><b>The dashboard asking for the folder again?</b> That happens on its own after a while, and it's completely fine. Click "choose the folder" once more, and the records are intact as they were.</span></li>
-      <li><span class="he"><b>פתחתם והמסך ריק?</b> קרוב לוודאי שנבחרה בטעות תיקייה אחרת. התחברו שוב, והפעם בחרו את התיקייה שבה יושב <code dir="ltr">dashboard.html</code>.</span><span class="en"><b>Opened it and the screen is empty?</b> Most likely a different folder got picked by mistake. Reconnect, and this time choose the folder that <code>dashboard.html</code> sits in.</span></li>
-      <li><span class="he"><b>משהו אחר מוזר?</b> הקבצים שלכם תמיד פתוחים לקריאה, אפשר להציץ בהם בכל עורך טקסט ולראות בדיוק מה כתוב בהם. ואם משהו נתקע, פשוט ספרו לשיחה מה קרה; היא יודעת לעזור.</span><span class="en"><b>Something else odd?</b> Your files are always open to read, you can peek at them in any text editor and see exactly what's written. And if something's stuck, just tell the conversation what happened; it knows how to help.</span></li>
+      <li><b>Clicked "check the block" and nothing happened?</b> The block probably isn't in the format the dashboard reads. The simplest fix: go back to the conversation and ask, "give me the update block again." (If you'd like to know why, the dashboard looks for lines that start with a target file's name followed by <code>+ ·</code>.)</li>
+      <li><b>Applied an update and it failed?</b> Nothing is lost, the item is simply waiting. Make sure the records folder is still where it was, refresh the page, and reconnect to it.</li>
+      <li><b>The dashboard asking for the folder again?</b> That happens on its own after a while, and it's completely fine. Click "choose the folder" once more, and the records are intact as they were.</li>
+      <li><b>Opened it and the screen is empty?</b> Most likely a different folder got picked by mistake. Reconnect, and this time choose the folder that <code>dashboard.html</code> sits in.</li>
+      <li><b>Something else odd?</b> Your files are always open to read, you can peek at them in any text editor and see exactly what's written. And if something's stuck, just tell the conversation what happened; it knows how to help.</li>
     </ul>
-    <p class="notice"><span class="he"><b>מה הלוח לא עושה:</b> לא ניגש לרשת. לא שולח כלום לאף אחד. לא מוחק דבר לבד. לא מחליט במקומך. לא דורש ממך כלום כדי שהרשומות ימשיכו להיות שלכם, הן קבצים פשוטים בתיקייה שלכם, עם הלוח ובלעדיו.</span>
-    <span class="en"><b>What the dashboard never does:</b> touch the network. Send anything to anyone. Delete anything on its own. Decide for you. Require anything for the records to stay yours, they are plain files in your folder, dashboard or not.</span></p>
-    <p class="notice"><span class="he"><b>ואל תהפכו את הלוח ל־ChatGPT Site.</b> Site אפשר לפרסם לכל מי שברשת, ושיחות שבהן יוצרים או עורכים Site עשויות לשמש לאימון המודל כשההגדרה «Improve the model for everyone» דלוקה. הלוח נבנה לרוץ כקובץ מקומי אחד, בלי רשת, וזה מה ששומר את המידע הרפואי אצלכם.</span>
-    <span class="en"><b>And do not turn the dashboard into a ChatGPT Site.</b> A Site can be published to anyone on the internet, and chats in which you create or edit a Site may be used for model training when "Improve the model for everyone" is on. The dashboard is built to run as one local file, with no network, which is what keeps the medical information with you.</span></p>
+    <p class="notice"><b>What the dashboard never does:</b> touch the network. Send anything to anyone. Delete anything on its own. Decide for you. Require anything for the records to stay yours, they are plain files in your folder, dashboard or not.</p>
+    <p class="notice"><b>And do not turn the dashboard into a ChatGPT Site.</b> A Site can be published to anyone on the internet, and chats in which you create or edit a Site may be used for model training when "Improve the model for everyone" is on. The dashboard is built to run as one local file, with no network, which is what keeps the medical information with you.</p>
   </section>
 
   <!-- ════════════════ PRIVACY WALKTHROUGHS ════════════════ -->
   <section class="guide" id="privacy">
-    <h2><span class="he">הליכי הפרטיות, פלטפורמה־פלטפורמה</span><span class="en">The privacy walkthroughs, platform by platform</span></h2>
-    <p><span class="he">ההצעה לעבור על זה מגיעה כבר בהתקנה, וחוזרת פעם אחת לפני הייצוא הראשון. שתי דקות, פעם אחת. הצעדים המדויקים, נבדקו 26.11.2026, בעמוד <a href="privacy.html#settings">הפרטיות</a>. המסכים משתנים, והקובע הוא מה שמופיע אצלכם.</span>
-    <span class="en">The offer to go over this arrives right at install, and repeats once before the first export. Two minutes, once. The exact steps, checked 26.11.2026, are on the <a href="privacy.html#settings">privacy page</a>. Screens change, and what appears in your account is what counts.</span></p>
+    <h2>The privacy walkthroughs, platform by platform</h2>
+    <p>The offer to go over this arrives right at install, and repeats once before the first export. Two minutes, once. The exact steps, checked 26.11.2026, are on the <a href="privacy.html#settings">privacy page</a>. Screens change, and what appears in your account is what counts.</p>
 
-    <h3><span class="he">בחשבון Claude</span><span class="en">In a Claude account</span></h3>
+    <h3>In a Claude account</h3>
     <ol>
-      <li><span class="he">נכנסים להגדרות החשבון (Settings) ← מחפשים את אזור הפרטיות או Data.</span><span class="en">Open account Settings ← find the privacy or Data area.</span></li>
-      <li><span class="he"><b>שימוש בשיחות לאימון המודל:</b> אם מופיעה בחשבון שלכם אפשרות כזו, מחליטים בה במודע. מי שמעדיף שהשיחות לא ישמשו לאימון, מכבה אותה. בחלק מסוגי החשבונות ברירת המחדל שונה; אם ההגדרה לא במקום המתואר, מחפשים «privacy» או «data» בהגדרות.</span><span class="en"><b>Using conversations for model training:</b> if such an option appears on your account, decide it consciously. Prefer your conversations not used for training? Turn it off. Defaults differ across account types; if the setting is not where described, search "privacy" or "data" in Settings.</span></li>
-      <li><span class="he">שווה להכיר גם את משך שמירת השיחות ואת אפשרות המחיקה, כפי שמוצגים בחשבון.</span><span class="en">Worth knowing the conversation-retention and deletion options too, as shown in the account.</span></li>
-      <li><span class="he"><b>סיכום חודשי, Reflect:</b> יצא מבטא ב־24.11.2026. כשהזיכרון דלוק הוא מסכם את נושאי השיחות, והסיכומים השמורים נשארים עד <bdi dir="ltr"><code>Delete stored reflections</code></bdi>. שיחות בסתר ושיחות עם חיבור בריאות לא נכנסות. <a href="https://support.claude.com/en/articles/15672559-see-your-monthly-recap" rel="noopener">המקור</a>, נקרא 26.11.2026.</span><span class="en"><b>Monthly recap, Reflect:</b> it left beta on 24.11.2026. When memory is on it summarizes chat topics, and stored reflections stay until Delete stored reflections. Incognito chats and chats that use a health integration are left out. <a href="https://support.claude.com/en/articles/15672559-see-your-monthly-recap" rel="noopener">Source</a>, read 26.11.2026.</span></li>
+      <li>Open account Settings ← find the privacy or Data area.</li>
+      <li><b>Using conversations for model training:</b> if such an option appears on your account, decide it consciously. Prefer your conversations not used for training? Turn it off. Defaults differ across account types; if the setting is not where described, search "privacy" or "data" in Settings.</li>
+      <li>Worth knowing the conversation-retention and deletion options too, as shown in the account.</li>
+      <li><b>Monthly recap, Reflect:</b> it left beta on 24.11.2026. When memory is on it summarizes chat topics, and stored reflections stay until Delete stored reflections. Incognito chats and chats that use a health integration are left out. <a href="https://support.claude.com/en/articles/15672559-see-your-monthly-recap" rel="noopener">Source</a>, read 26.11.2026.</li>
     </ol>
 
-    <h3><span class="he">בחשבון ChatGPT</span><span class="en">In a ChatGPT account</span></h3>
+    <h3>In a ChatGPT account</h3>
     <ol>
-      <li><span class="he">תמונת הפרופיל ← <b>Settings</b> ← <b>Data Controls</b>.</span><span class="en">Profile picture ← <b>Settings</b> ← <b>Data Controls</b>.</span></li>
-      <li><span class="he"><b>«Improve the model for everyone»:</b> אם ההגדרה מופיעה בחשבון שלכם, מחליטים בה במודע; מי שמעדיף שהשיחות לא ישמשו לאימון, מכבה. לא מוצאים? מחפשים «data» בהגדרות.</span><span class="en"><b>"Improve the model for everyone":</b> if it appears on your account, decide it consciously; prefer not to feed training, turn it off. Not finding it? Search "data" in Settings.</span></li>
-      <li><span class="he">שווה להכיר שם גם את ייצוא הנתונים ומחיקת שיחות.</span><span class="en">Worth knowing the data-export and chat-deletion options there too.</span></li>
-      <li><span class="he"><b>Health:</b> מ־19.11.2026 שיחות Health יכולות ליצור זיכרון כללי כשהזיכרון דלוק. Health זמין בארצות הברית, לא בישראל. <a href="https://help.openai.com/en/articles/20001036-health-in-chatgpt" rel="noopener">המקור</a>, נקרא 26.11.2026.</span><span class="en"><b>Health:</b> from 19.11.2026, Health chats can create general memories when memory is on. Health is available in the United States, not in Israel. <a href="https://help.openai.com/en/articles/20001036-health-in-chatgpt" rel="noopener">Source</a>, read 26.11.2026.</span></li>
+      <li>Profile picture ← <b>Settings</b> ← <b>Data Controls</b>.</li>
+      <li><b>"Improve the model for everyone":</b> if it appears on your account, decide it consciously; prefer not to feed training, turn it off. Not finding it? Search "data" in Settings.</li>
+      <li>Worth knowing the data-export and chat-deletion options there too.</li>
+      <li><b>Health:</b> from 19.11.2026, Health chats can create general memories when memory is on. Health is available in the United States, not in Israel. <a href="https://help.openai.com/en/articles/20001036-health-in-chatgpt" rel="noopener">Source</a>, read 26.11.2026.</li>
     </ol>
     <figure class="shot screen" style="border-style:solid">
-      <img src="img/chatgpt-data-controls.png" alt="חלונית Data controls בהגדרות ChatGPT: Improve the model for everyone למעלה, ולמטה ייצוא ומחיקה" width="681" loading="lazy">
-      <figcaption class="small"><span class="he">Settings ← Data Controls, כאן מחליטים במודע על «Improve the model for everyone», וכאן גם ייצוא הנתונים ומחיקת שיחות.</span><span class="en">Settings ← Data Controls, where "Improve the model for everyone" is decided consciously, and where data export and chat deletion live.</span></figcaption>
+      <img src="img/chatgpt-data-controls.png" alt="The Data controls panel in ChatGPT settings: Improve the model for everyone at the top, export and delete below" width="681" loading="lazy">
+      <figcaption class="small">Settings ← Data Controls, where "Improve the model for everyone" is decided consciously, and where data export and chat deletion live.</figcaption>
     </figure>
-    <h3><span class="he">עוד שלושה דברים, בשורה אחת</span><span class="en">Three more things, one line each</span></h3>
+    <h3>Three more things, one line each</h3>
     <ul>
-      <li><span class="he"><b>חיבורי נתוני בריאות</b>, ב־Claude וב־ChatGPT (Health), זמינים כרגע רק בארצות הברית, ולכן אינם רלוונטיים בישראל. Advolog לא נשענת עליהם: הרשומה היא הקבצים שלכם.</span>
-      <span class="en"><b>Health-data integrations</b>, in Claude and in ChatGPT (Health), are currently available in the United States only, so they do not apply in Israel. Advolog does not rely on them: the record is your files.</span></li>
-      <li><span class="he"><b>הכתבה קולית:</b> עברית אינה ברשימת שפות ההכתבה ש־Claude מפרסם. אם ההכתבה לא מדייקת אצלכם, מקלידים, והכול עובד.</span>
-      <span class="en"><b>Voice dictation:</b> Hebrew is not on Claude's published list of dictation languages. If dictation is not accurate for you, type, and everything works.</span></li>
-      <li><span class="he"><b>Custom GPTs יוצאים משימוש</b> (OpenAI מתכננת להפסיק אותם ב־11.12.2026). Advolog בנויה על Projects, לא על GPTs, ולכן שום דבר לא משתנה אצלכם.</span>
-      <span class="en"><b>Custom GPTs are being retired</b> (OpenAI plans to end them on 11.12.2026). Advolog is built on Projects, not GPTs, so nothing changes for you.</span></li>
+      <li><b>Health-data integrations</b>, in Claude and in ChatGPT (Health), are currently available in the United States only, so they do not apply in Israel. Advolog does not rely on them: the record is your files.</li>
+      <li><b>Voice dictation:</b> Hebrew is not on Claude's published list of dictation languages. If dictation is not accurate for you, type, and everything works.</li>
+      <li><b>Custom GPTs are being retired</b> (OpenAI plans to end them on 11.12.2026). Advolog is built on Projects, not GPTs, so nothing changes for you.</li>
     </ul>
-    <p class="muted"><span class="he">ובכל מקרה, בלי קשר להגדרות: הכלי לא מבקש מזהים, וכל ייצוא עובר קודם את רשימת הבדיקה: מה בפנים, מה מסירים, לאן זה הולך.</span>
-    <span class="en">And regardless of settings: the tool never asks for identifiers, and every export passes the checklist first: what is inside, what to remove, where it goes.</span></p>
+    <p class="muted">And regardless of settings: the tool never asks for identifiers, and every export passes the checklist first: what is inside, what to remove, where it goes.</p>
   </section>
 
   <!-- ════════════════ AUTOMATIONS ════════════════ -->
   <section class="guide" id="automations">
-    <h2><span class="he">מתכוני אוטומציה</span><span class="en">Automation recipes</span></h2>
-    <p class="notice warn"><span class="he"><b>השכבה הכי מתחלפת בחבילה.</b> תכונות תזמון של פלטפורמות משתנות בלי להודיע, ולכן כל בדיקה כאן עומדת גם <b>כפרומפט להדבקה</b>: מדביקים אותו בשיחה והעוזרת מריצה את אותה הבדיקה, בלי תלות בשום תכונת תזמון. ההדבקה היא המסלול המובטח; התזמון הוא רק נוחות, למי שיש בחשבונו תכונת משימות מתוזמנות.</span>
-    <span class="en"><b>The most change-prone layer in the package.</b> Platform scheduling features change without notice, so each check here also stands <b>as a prompt you paste</b>: paste it into the conversation and the assistant runs the same check, with no dependence on any scheduling feature. Pasting is the guaranteed path; scheduling is just a convenience, for accounts that have a scheduled-tasks feature.</span></p>
-    <p><span class="he">כל אוטומציה מוצעת בשיחה בכרטיס ברור (מה היא עושה, מה קוראת, מה כותבת, איך מכבים) ולא קיימת בלי הסכמה מפורשת. הפלט תמיד נוחת בתיבת הקליטה כהצעה. שום דבר לא נכנס לרשומות בלי אישור.</span>
-    <span class="en">Every automation is offered in conversation as a clear card (what it does, reads, writes, how to turn it off) and does not exist without explicit consent. Output always lands in the intake box as a proposal. Nothing enters the records without your approval.</span></p>
+    <h2>Automation recipes</h2>
+    <p class="notice warn"><b>The most change-prone layer in the package.</b> Platform scheduling features change without notice, so each check here also stands <b>as a prompt you paste</b>: paste it into the conversation and the assistant runs the same check, with no dependence on any scheduling feature. Pasting is the guaranteed path; scheduling is just a convenience, for accounts that have a scheduled-tasks feature.</p>
+    <p>Every automation is offered in conversation as a clear card (what it does, reads, writes, how to turn it off) and does not exist without explicit consent. Output always lands in the intake box as a proposal. Nothing enters the records without your approval.</p>
     <div class="tblwrap"><table>
       <thead><tr>
-        <th><span class="he">מה</span><span class="en">What</span></th>
-        <th><span class="he">הפרומפט להדבקה (המסלול המובטח)</span><span class="en">The prompt you paste (the guaranteed path)</span></th>
-        <th><span class="he">תזמון, אם יש בחשבון</span><span class="en">Scheduling, where the account has it</span></th>
+        <th>What</th>
+        <th>The prompt you paste (the guaranteed path)</th>
+        <th>Scheduling, where the account has it</th>
       </tr></thead>
       <tbody>
         <tr>
-          <td><span class="he">סריקת מחקר וקהילות</span><span class="en">Research &amp; community sweep</span></td>
-          <td><code dir="ltr">package/prompts/sweep.md</code><br><span class="small muted"><span class="he">הדבקה פעם בחודש; רובדי הראיות נאכפים; «אין חדש» היא תוצאה שלמה.</span><span class="en">Paste monthly; evidence tiers enforced; "nothing new" is a complete result.</span></span></td>
-          <td><span class="he">Claude: משימה מתוזמנת חודשית שמדביקה את הפרומפט, אם התכונה קיימת בחשבון. ChatGPT: משימה (Task) חודשית עם אותו פרומפט.</span><span class="en">Claude: a monthly scheduled task that pastes the prompt, where the feature exists. ChatGPT: a monthly Task carrying the same prompt.</span></td>
+          <td>Research &amp; community sweep</td>
+          <td><code dir="ltr">package/prompts/sweep.md</code><br><span class="small muted">Paste monthly; evidence tiers enforced; "nothing new" is a complete result.</span></td>
+          <td>Claude: a monthly scheduled task that pastes the prompt, where the feature exists. ChatGPT: a monthly Task carrying the same prompt.</td>
         </tr>
         <tr>
-          <td><span class="he">בדיקת טריות התיקייה</span><span class="en">Folder freshness check</span></td>
-          <td><code dir="ltr">package/prompts/freshness.md</code><br><span class="small muted"><span class="he">לרוב מיותר לתזמן, «תתעדכני» עושה את זה ממילא.</span><span class="en">Rarely worth scheduling, "catch up" already does it.</span></span></td>
-          <td><span class="he">כמו למעלה, אם בכלל.</span><span class="en">As above, if at all.</span></td>
+          <td>Folder freshness check</td>
+          <td><code dir="ltr">package/prompts/freshness.md</code><br><span class="small muted">Rarely worth scheduling, "catch up" already does it.</span></td>
+          <td>As above, if at all.</td>
         </tr>
         <tr>
-          <td><span class="he">בדיקת יכולות ועדכוני הכלי</span><span class="en">Capabilities &amp; toolkit updates</span></td>
-          <td><code dir="ltr">package/prompts/capabilities.md</code><br><span class="small muted"><span class="he">מקורות רשמיים בלבד, כל טענה מקושרת ומתוארכת, עד עשר שורות. אם יצאה גרסה חדשה של Advolog, סוקרת אותה, מסבירה מה כל שיפור יכול לתת לכם, ונותנת לבחור מה לאמץ; מחילה רק את הנבחר, גיבוי קודם, בלי לאבד רשומות (הסכימות רק מוסיפות).</span><span class="en">Official sources only, every claim linked and dated, ten lines max. If a newer Advolog version is out, it reviews it for you, explains what each improvement could do for you, lets you pick what to adopt, and applies only your picks, backup first, without losing your records (schemas only add).</span></span></td>
-          <td><span class="he">משימה חודשית, כנ"ל.</span><span class="en">A monthly task, as above.</span></td>
+          <td>Capabilities &amp; toolkit updates</td>
+          <td><code dir="ltr">package/prompts/capabilities.md</code><br><span class="small muted">Official sources only, every claim linked and dated, ten lines max. If a newer Advolog version is out, it reviews it for you, explains what each improvement could do for you, lets you pick what to adopt, and applies only your picks, backup first, without losing your records (schemas only add).</span></td>
+          <td>A monthly task, as above.</td>
         </tr>
         <tr>
-          <td><span class="he">סיכום סשן / מסירה</span><span class="en">Session wrap-up / handoff</span></td>
-          <td><code dir="ltr">package/prompts/wrapup.md</code><br><span class="small muted"><span class="he">מופעל ידנית בסוף ישיבה, בכל רגע שרוצים. העוזרת מציעה את אותו הדבר מעצמה אחרי רישום או אחרי כמה משימות.</span><span class="en">Run manually at the end of a sitting, whenever you like. The assistant offers the same thing on her own after a log entry or a few tasks.</span></span></td>
-          <td><span class="he">לא מתוזמן, התנהגות שיחה.</span><span class="en">Not scheduled, conversational behavior.</span></td>
+          <td>Session wrap-up / handoff</td>
+          <td><code dir="ltr">package/prompts/wrapup.md</code><br><span class="small muted">Run manually at the end of a sitting, whenever you like. The assistant offers the same thing on her own after a log entry or a few tasks.</span></td>
+          <td>Not scheduled, conversational behavior.</td>
         </tr>
       </tbody>
     </table></div>
   </section>
 
-  <p><a class="btn line" href="index.html"><span class="he">← חזרה לדף הבית</span><span class="en">← Back home</span></a></p>
+  <p><a class="btn line" href="index.html">← Back home</a></p>
 </div>
 </main>
 
 <footer>
   <div class="wrap">
-    <p><span class="he">הבהרה בריאותית: הכלי אינו ייעוץ רפואי ואינו מחליף רופא/ה; הוא עוזר לארגן מידע ולנסח שאלות לצוות המטפל.</span>
-    <span class="en">Health disclaimer: this tool is not medical advice and does not replace clinicians; it helps organize information and phrase questions for the care team.</span></p>
+    <p>Health disclaimer: this tool is not medical advice and does not replace clinicians; it helps organize information and phrase questions for the care team.</p>
   </div>
 </footer>
 
 <div id="toast" role="status" aria-live="polite"></div>
-<script>
-/* copy buttons that serve the visible language's block; each names its
-   source element ids as "heId|enId". */
-(function(){
-  document.querySelectorAll('[data-copy-lang]').forEach(function(b){
-    b.addEventListener('click', function(){
-      var he = document.documentElement.getAttribute('data-lang')==='he';
-      var ids = (b.getAttribute('data-copy-lang') || '').split('|');
-      var src = document.getElementById(he ? ids[0] : ids[1]);
-      if (src) window.advCopy(src.textContent, b);
-    });
-  });
-})();
-</script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "0efd51f120204acdb8bb6a7e6b82efdf"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

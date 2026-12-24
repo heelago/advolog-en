@@ -13,7 +13,7 @@
 }
 .topnav a+a::before {content:""; position:absolute; inset-inline-start:0; width:1px; height:18px; background:#d5beaa}
 .topbar .topnav a[aria-current]::before,.topnav a[aria-current]+a::before {display:none}
-.topbar .nav-tools #langBtn,.topbar .nav-tools #scaleBtn {position:static; inset:auto}
+.topbar .nav-tools #scaleBtn {position:static; inset:auto}
 .nav-tools .nav-more {padding:0; margin:0; border:0}
 .nav-tools summary::-webkit-details-marker {display:none}
 .topbar .nav-more summary::before {content:none}

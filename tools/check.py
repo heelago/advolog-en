@@ -76,7 +76,6 @@ HEBREW_PENDING = [
     "package/setup/dashboard-guide.md",
     "package/setup/platform-facts.md",
     "package/prompts/gallery.md",
-    "docs/assets/gallery-data.js",
     "CHANGELOG.md",
     "CONTRIBUTING.md",
     ".github/",
@@ -208,9 +207,18 @@ def check_no_hebrew(errors: list[str]) -> None:
     generated = set(build.planned_outputs())
     package_pending = any(row.startswith("package/") for row in HEBREW_PENDING)
     copies = 0
+    core = build.html_escape((ROOT / "package" / "core.md").read_text(encoding="utf-8").rstrip() + "\n")
+    embedded = f"<!-- embed:instructions -->\n{core}\n<!-- /embed:instructions -->"
     for path in _edition_files():
         rel = path.relative_to(ROOT).as_posix()
-        lines = [n for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1)
+        text = path.read_text(encoding="utf-8")
+        if is_pending("package/core.md") and path.suffix == ".html" and embedded in text:
+            # A page that embeds the pending core word for word. The rest of the page still counts.
+            without = text.replace(embedded, "\n" * embedded.count("\n"))
+            if HEBREW_RE.search(core):
+                copies += 1
+            text = without
+        lines = [n for n, line in enumerate(text.splitlines(), 1)
                  if HEBREW_RE.search(line)]
         if not lines:
             continue
@@ -828,7 +836,7 @@ def check_single_file_headers(errors: list[str]) -> None:
 
 
 def check_gallery(errors: list[str]) -> None:
-    """The How to use page is one data block. Every case needs its English fields."""
+    """The How to use page is one data block. Every case needs all its fields."""
     path = ROOT / "docs" / "assets" / "gallery-data.js"
     if not path.is_file():
         errors.append("missing docs/assets/gallery-data.js")
@@ -844,7 +852,7 @@ def check_gallery(errors: list[str]) -> None:
         return
     fields = (
         "id", "situation", "boundary", "persona",
-        "title_en", "when_en", "prompts_en", "exchange_en", "limit_en",
+        "title", "when", "prompts", "exchange", "limit",
     )
     keys = [s.get("key") for s in data.get("situations", [])]
     if len(keys) != 14 or len(set(keys)) != 14:
