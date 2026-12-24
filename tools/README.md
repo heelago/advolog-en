@@ -15,4 +15,6 @@ python3 tools/check.py
 
 `setup_flow.py` holds the setup switches. `flow_states.py` builds and checks every switch state in a temporary copy.
 
+`dash_check.mjs` checks the dashboard: `node tools/dash_check.mjs`. It needs Node, and `check.py` does not run it.
+
 A monthly facts routine is not in this version. The paste for it is `package/prompts/capabilities.md`. It would draft a note. It would not push.
