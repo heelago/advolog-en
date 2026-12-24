@@ -2,7 +2,7 @@ Part 15 of 25. Open this part when using the dashboard. This part continues part
 Files in this part: package/dashboard.html (2/5)
 
 ===== FILE package/dashboard.html (2/5) =====
-          <div class="phelp" id="h-q">The list waiting for your care team. Each question comes from the chat with its reason: why it's worth asking, and who to ask. After a visit, tell the chat what was asked and what was answered, and it prepares the update.</div>
+          <div class="phelp" id="h-q">The list waiting for your care team. Each question comes from the chat with its reason: why it's worth asking, and who to ask. After a visit, tell the chat what was asked and what was answered, and it prepares the update. Answered and set-aside questions stay in the file and aren't listed here.</div>
           <p class="sub">Waiting for your care team.</p>
           <div id="p-q"></div>
         </div>
@@ -188,7 +188,6 @@ function parseSingle(text){
     if(f && f!==current){ current=f; if(out.files[f]==null) out.files[f]=''; else out.files[f]+='\n'; return; }
     if(current) out.files[current]+=l+'\n'; else out.lead.push(l);
   });
-  Object.keys(out.files).forEach(function(f){ out.files[f]=out.files[f].replace(/^\n+/,'').replace(/\n$/,''); });
 ===== END package/dashboard.html (2/5) =====
 
 ===== END PART 15 =====

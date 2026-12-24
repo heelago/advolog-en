@@ -16,7 +16,7 @@ const html = read("package/dashboard.html");
 const block = html.match(/\/\* PURE-START \*\/([\s\S]*?)\/\* PURE-END \*\//);
 assert.ok(block, "PURE-START and PURE-END are missing from package/dashboard.html");
 const d = vm.runInNewContext(`${block[1]}
-;({RECORDS, FILE_TO_SECTION, NAMES, template, fileFor, today, parseSingle, buildSingle, entryLines,
+;({RECORDS, FILE_TO_SECTION, NAMES, template, fileFor, today, parseSingle, buildSingle, entryLines, openQuestionLines,
    allergyLine, allergyIndex, allergyState, parseSync, subjectNames, scrubDetect})`);
 
 let count = 0;
@@ -73,6 +73,17 @@ check("saving my-record.md loses nothing", () => {
 
 check("a fresh file has no entries", () => {
   for (const file of d.RECORDS) same(d.entryLines(d.template(file)), []);
+});
+
+check("the open questions leave out what was answered or set aside, and nothing else", () => {
+  const ids = (text) => d.openQuestionLines(text).map((l) => l.match(/Q-\d+/)[0]);
+  same(ids(fixture("open-questions.md")), ["Q-02", "Q-03"]);
+  same(ids(d.parseSingle(single).files["open-questions.md"]), ["Q-02", "Q-03"]);
+  // The dashboard adds a new question right under the Last updated line.
+  const text = "# Open questions\nLast updated: 2026-12-03 · chat\n\nQ-09 · new\n## Open\n- Q-01 · a\n## Asked\n- Q-02 · b\n"
+    + "## Answered (answer kept)\n- Q-03 · c\n## Deferred\n- Q-04 · d\n## **Set aside by the team**\n- Q-05 · e\n## Something else\n- Q-06 · f";
+  same(ids(text), ["Q-09", "Q-01", "Q-02", "Q-04", "Q-06"]);
+  same(d.openQuestionLines(d.template("open-questions.md")), []);
 });
 
 check("allergy states", () => {

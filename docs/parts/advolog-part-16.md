@@ -2,6 +2,7 @@ Part 16 of 25. Open this part when using the dashboard. This part continues part
 Files in this part: package/dashboard.html (3/5)
 
 ===== FILE package/dashboard.html (3/5) =====
+  Object.keys(out.files).forEach(function(f){ out.files[f]=out.files[f].replace(/^\n+/,'').replace(/\n$/,''); });
   var seenTitle=false, seenUpdated=false;
   out.lead=out.lead.filter(function(l){ var p=l.trim();
     if(!seenTitle && (/^#\s+my record$/i.test(p) || p==='# '+OLD_TITLE)){ seenTitle=true; return false; }
@@ -23,6 +24,13 @@ function entryLines(text){ var lines=String(text||'').split('\n'), u=lines.findI
   return (u>=0?lines.slice(u+1):lines).filter(function(l){ l=l.trim();
     if(!l||l[0]==='#') return false;                  /* blank lines and headings */
     return !/^[-\u2013\u2014\s]*$/.test(l); }); }     /* dash placeholders already in people's files */
+
+/* The questions still waiting: everything except what sits under an "Answered" or a
+   "Set aside" heading. A heading this can't read hides nothing. */
+function openQuestionLines(text){ var closed=false;
+  return entryLines(String(text||'').split('\n').map(function(l){
+    if(/^\s*#/.test(l)){ closed=/^(?:answered|set aside)\b/i.test(plainName(l)); return l; }
+    return closed&&!isUpdated(l)?'':l; }).join('\n')); }
 
 /* The allergy line. Showing "not recorded" over a listed allergy is the worst thing this
    page could do, so anything it can't read as "not recorded" or "none" shows as listed. */
@@ -188,16 +196,6 @@ document.querySelectorAll('[data-chk]').forEach(function(b){
 /* @anchor: connect, the guided first step */
 if(!window.showDirectoryPicker){
   $('connectBtn').disabled=true;
-  $('gateMsg').innerHTML='<b>This browser can\'t open a folder.</b> The dashboard is made for a computer: open this file in Chrome or Edge there. On a phone, keep working in the chat, with my-record.md.';
-}
-async function connectWith(handle){
-  dir=handle;
-  await loadAll(); $('gate').hidden=true; $('v-board').classList.add('on'); $('exportBtn').disabled=false;
-  if(!loadNote) toast('Connected. Your records are loaded.'); else toast(loadNote);
-}
-$('connectBtn').onclick=async function(){
-  var h; try{ h=await window.showDirectoryPicker({mode:'readwrite'}); }
-  catch(e){
 ===== END package/dashboard.html (3/5) =====
 
 ===== END PART 16 =====

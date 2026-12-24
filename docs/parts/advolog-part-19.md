@@ -43,7 +43,7 @@ On the web and on a phone, the record is one file, `my-record.md`, one save at t
 The recommended default is medium effort where the plan offers it. Do not raise effort only because this is visit prep.
 
 <!-- facts:models-en -->
-The recommended default, where the plan offers it: Opus 5.5 at medium effort. Do not turn thinking off. Fable is an optional step on a paid plan, not on Free, and only for a hard decision, conflicting information, or complex bureaucracy. The assistant offers it once and does not switch it itself. In Claude, open the model picker and choose Fable. Checked against the plan-access page on Nov 11, 2026. Your screen decides.
+The recommended default, where the plan offers it: Opus 5.6 at medium effort, on a paid plan. On Free, use the default. Fable is an optional step on a paid plan, not on Free, and only for a hard decision, conflicting information, or complex bureaucracy. The assistant offers it once and does not switch it itself. In Claude, open the model picker and choose Fable. The default was checked on Dec 24, 2026, and Fable's plans on Nov 11, 2026. Your screen decides.
 <!-- /facts:models-en -->
 
 ## Uploads, and a file for the doctor

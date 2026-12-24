@@ -1,6 +1,8 @@
 # Illustration and animation list
 
-Approved 12.12.2026. This pass builds only entries 8 to 21 (situation chip and card icons) and entry 6 (the copy-button micro-interaction), as small inline SVGs. Clay illustrations, raster images, video, and autoplaying animation stay on this list for later.
+This is the Hebrew edition's list, kept as background. It describes that site, so it has right-to-left layouts and Israeli figures. It isn't a plan for this edition.
+
+Approved Dec 12, 2026. This pass builds only entries 8 to 21 (situation chip and card icons) and entry 6 (the copy-button micro-interaction), as small inline SVGs. Clay illustrations, raster images, video, and autoplaying animation stay on this list for later.
 
 Palette: cream #F3EEE7, terracotta #C2653C, chocolate ink #5A3A28, sand, oak.
 

@@ -175,7 +175,7 @@
       <div class="col">
         <div class="panel" data-anchor="questions-panel">
           <h3>Open questions <span class="chip" id="c-q">0</span> <button class="ph" data-for="h-q" aria-label="Explain this panel">?</button></h3>
-          <div class="phelp" id="h-q">The list waiting for your care team. Each question comes from the chat with its reason: why it's worth asking, and who to ask. After a visit, tell the chat what was asked and what was answered, and it prepares the update.</div>
+          <div class="phelp" id="h-q">The list waiting for your care team. Each question comes from the chat with its reason: why it's worth asking, and who to ask. After a visit, tell the chat what was asked and what was answered, and it prepares the update. Answered and set-aside questions stay in the file and aren't listed here.</div>
           <p class="sub">Waiting for your care team.</p>
           <div id="p-q"></div>
         </div>
@@ -383,6 +383,13 @@ function entryLines(text){ var lines=String(text||'').split('\n'), u=lines.findI
   return (u>=0?lines.slice(u+1):lines).filter(function(l){ l=l.trim();
     if(!l||l[0]==='#') return false;                  /* blank lines and headings */
     return !/^[-\u2013\u2014\s]*$/.test(l); }); }     /* dash placeholders already in people's files */
+
+/* The questions still waiting: everything except what sits under an "Answered" or a
+   "Set aside" heading. A heading this can't read hides nothing. */
+function openQuestionLines(text){ var closed=false;
+  return entryLines(String(text||'').split('\n').map(function(l){
+    if(/^\s*#/.test(l)){ closed=/^(?:answered|set aside)\b/i.test(plainName(l)); return l; }
+    return closed&&!isUpdated(l)?'':l; }).join('\n')); }
 
 /* The allergy line. Showing "not recorded" over a listed allergy is the worst thing this
    page could do, so anything it can't read as "not recorded" or "none" shows as listed. */
@@ -613,18 +620,18 @@ async function loadAll(){
 /* @anchor: render, simple honest views: entry-looking lines from each file */
 /* teaching empty states, each panel says what will appear here and how it arrives (P-47) */
 var EMPTIES={
- 'open-questions.md':'No questions yet. When something in the chat is worth asking, it lands here with the reason.',
+ 'open-questions.md':'No open questions right now. When something in the chat is worth asking, it lands here with the reason.',
  'symptoms.md':"The log is empty, and that's fine. A first entry is one sentence in the chat: \"Log a headache since noon.\"",
  'timeline.md':'The timeline fills up from the chat: a visit, a treatment that was tried, a document. One line per event, newest first.',
  'medications.md':'No medications recorded yet. "I don\'t take anything" is worth a line too, and allergies matter most.',
  'inbox.md':'Empty. Everything is sorted. Whatever comes in next waits here until you sort it.'};
-function fill(panelId, chipId, name, max){ var ls=entryLines(files[name]), p=$(panelId); p.innerHTML='';
+function fill(panelId, chipId, name, max, lines){ var ls=lines||entryLines(files[name]), p=$(panelId); p.innerHTML='';
   if(chipId) $(chipId).textContent=ls.length;
   if(!ls.length){ var e=document.createElement('div'); e.className='empty';
     e.textContent=EMPTIES[name]||"Nothing here yet, and that's fine."; p.appendChild(e); return; }
   ls.slice(0,max||6).forEach(function(l){ var d=document.createElement('div'); d.className='item'; d.dir='auto'; d.textContent=stripMd(l); p.appendChild(d); }); }
 async function render(){
-  fill('p-q','c-q','open-questions.md',5);
+  fill('p-q','c-q','open-questions.md',5,openQuestionLines(files['open-questions.md']));
   fill('p-sy','c-sy','symptoms.md',5);
   fill('p-tl','c-tl','timeline.md',5);
   fill('p-meds',null,'medications.md',6);

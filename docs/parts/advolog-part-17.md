@@ -2,6 +2,16 @@ Part 17 of 25. Open this part when using the dashboard. This part continues part
 Files in this part: package/dashboard.html (4/5)
 
 ===== FILE package/dashboard.html (4/5) =====
+  $('gateMsg').innerHTML='<b>This browser can\'t open a folder.</b> The dashboard is made for a computer: open this file in Chrome or Edge there. On a phone, keep working in the chat, with my-record.md.';
+}
+async function connectWith(handle){
+  dir=handle;
+  await loadAll(); $('gate').hidden=true; $('v-board').classList.add('on'); $('exportBtn').disabled=false;
+  if(!loadNote) toast('Connected. Your records are loaded.'); else toast(loadNote);
+}
+$('connectBtn').onclick=async function(){
+  var h; try{ h=await window.showDirectoryPicker({mode:'readwrite'}); }
+  catch(e){
     if(e && e.name==='AbortError') $('gateMsg').textContent='No folder was chosen. You can try again.';
     else $('gateMsg').textContent="The folder didn't connect. Try Chrome or Edge on a computer. You can also keep working in the chat alone.";
     return;
@@ -57,18 +67,18 @@ async function loadAll(){
 /* @anchor: render, simple honest views: entry-looking lines from each file */
 /* teaching empty states, each panel says what will appear here and how it arrives (P-47) */
 var EMPTIES={
- 'open-questions.md':'No questions yet. When something in the chat is worth asking, it lands here with the reason.',
+ 'open-questions.md':'No open questions right now. When something in the chat is worth asking, it lands here with the reason.',
  'symptoms.md':"The log is empty, and that's fine. A first entry is one sentence in the chat: \"Log a headache since noon.\"",
  'timeline.md':'The timeline fills up from the chat: a visit, a treatment that was tried, a document. One line per event, newest first.',
  'medications.md':'No medications recorded yet. "I don\'t take anything" is worth a line too, and allergies matter most.',
  'inbox.md':'Empty. Everything is sorted. Whatever comes in next waits here until you sort it.'};
-function fill(panelId, chipId, name, max){ var ls=entryLines(files[name]), p=$(panelId); p.innerHTML='';
+function fill(panelId, chipId, name, max, lines){ var ls=lines||entryLines(files[name]), p=$(panelId); p.innerHTML='';
   if(chipId) $(chipId).textContent=ls.length;
   if(!ls.length){ var e=document.createElement('div'); e.className='empty';
     e.textContent=EMPTIES[name]||"Nothing here yet, and that's fine."; p.appendChild(e); return; }
   ls.slice(0,max||6).forEach(function(l){ var d=document.createElement('div'); d.className='item'; d.dir='auto'; d.textContent=stripMd(l); p.appendChild(d); }); }
 async function render(){
-  fill('p-q','c-q','open-questions.md',5);
+  fill('p-q','c-q','open-questions.md',5,openQuestionLines(files['open-questions.md']));
   fill('p-sy','c-sy','symptoms.md',5);
   fill('p-tl','c-tl','timeline.md',5);
   fill('p-meds',null,'medications.md',6);
@@ -203,19 +213,6 @@ function scrubRender(){
   var total=0; Object.keys(SCRUB_LABELS).forEach(function(t){ if(counts[t]){ total+=counts[t];
     var s=document.createElement('span'); s.textContent=SCRUB_LABELS[t]+' · '+counts[t]; leg.appendChild(s); }});
   if(!total){ var s=document.createElement('span'); s.textContent='No identifiers found. It can miss some, so read the text yourself.'; leg.appendChild(s); }
-  $('scrubOut').querySelectorAll('mark').forEach(function(mk){ mk.onclick=function(){
-    var r=scrubRanges[+mk.dataset.i]; r.on=!r.on; scrubRender(); };});
-  $('scrubCopyBtn').hidden=false; $('scrubNote').hidden=false;
-}
-$('scrubBtn').onclick=function(){
-  scrubText=$('scrubIn').value; if(!scrubText.trim()){ toast('Paste some text first.'); return; }
-  scrubRanges=scrubDetect(scrubText,$('scrubNames').value); scrubRender();
-};
-$('scrubCopyBtn').onclick=function(){
-  var out='', pos=0;
-  scrubRanges.forEach(function(r){ out+=scrubText.slice(pos,r.s);
-    out+= r.on? '['+SCRUB_LABELS[r.t]+']' : scrubText.slice(r.s,r.e); pos=r.e; });
-  out+=scrubText.slice(pos);
 ===== END package/dashboard.html (4/5) =====
 
 ===== END PART 17 =====

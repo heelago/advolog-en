@@ -15,6 +15,7 @@ The first American English edition. It is based on the Hebrew edition's version 
 - The list of what to cover before an upload names the Social Security number and insurance member IDs.
 - The examples are about American appointments, insurance letters and bills.
 - The figures on the Why page are American, each with its source.
+- Seven short films with English captions, and a sample prep page to read or print.
 - Dates are written `2026-12-03` in record files, and with the month as a word where a person reads them.
 
 **What stayed the same**
