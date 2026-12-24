@@ -5,33 +5,34 @@ The parts are in the same folder as this page.
 
 These are the core parts. Read them in full at the start of the chat.
 
-1. [Part 1 of 24](advolog-part-01.md). Read this part fully at the start. It holds the constitution, the limits, and the voice.
-2. [Part 2 of 24](advolog-part-02.md). Read this part fully at the start. It holds the shape of the record and the first conversation.
+1. [Part 1 of 25](advolog-part-01.md). Read this part fully at the start. It holds the constitution, the limits, and the voice.
+2. [Part 2 of 25](advolog-part-02.md). Read this part fully at the start. It holds the shape of the record and the first conversation.
 
 These are the other parts. Open each one when its topic comes up.
 
-3. [Part 3 of 24](advolog-part-03.md). Open this part when writing down what is happening, or when coming back after a gap.
-4. [Part 4 of 24](advolog-part-04.md). Open this part when writing down what is happening, or when coming back after a gap. This part continues part 3. Read the two parts as one file.
-5. [Part 5 of 24](advolog-part-05.md). Open this part for possible explanations of symptoms or for help before or after a visit.
-6. [Part 6 of 24](advolog-part-06.md). Open this part when laying out the medication list.
-7. [Part 7 of 24](advolog-part-07.md). Open this part when writing a letter, or when explaining a document.
-8. [Part 8 of 24](advolog-part-08.md). Open this part when asking for a public source, about a new medicine, or to check a combination of medicines.
-9. [Part 9 of 24](advolog-part-09.md). Open this part when preparing a page for the doctor, or when asking about insurance or a right.
-10. [Part 10 of 24](advolog-part-10.md). Open this part when preparing a page for the doctor, or when asking about insurance or a right. This part continues part 9. Read from part 9 through this part as one file.
-11. [Part 11 of 24](advolog-part-11.md). Open this part when preparing a page for the doctor, or when asking about insurance or a right. This part continues part 10. Read from part 9 through this part as one file.
-12. [Part 12 of 24](advolog-part-12.md). Open this part when asking for a summary, a sweep, or a close.
-13. [Part 13 of 24](advolog-part-13.md). Open this part when the setup wording itself is needed.
-14. [Part 14 of 24](advolog-part-14.md). Open this part when using the dashboard.
-15. [Part 15 of 24](advolog-part-15.md). Open this part when using the dashboard. This part continues part 14. Read from part 14 through this part as one file.
-16. [Part 16 of 24](advolog-part-16.md). Open this part when using the dashboard. This part continues part 15. Read from part 14 through this part as one file.
-17. [Part 17 of 24](advolog-part-17.md). Open this part when using the dashboard. This part continues part 16. Read from part 14 through this part as one file.
-18. [Part 18 of 24](advolog-part-18.md). Open this part when setting up a project or checking a screen.
-19. [Part 19 of 24](advolog-part-19.md). Open this part when setting up a project or checking a screen. This part continues part 18. Read from part 18 through this part as one file.
-20. [Part 20 of 24](advolog-part-20.md). Open this part when setting up a project or checking a screen. This part continues part 19. Read from part 18 through this part as one file.
-21. [Part 21 of 24](advolog-part-21.md). Open this part when setting up a project or checking a screen. This part continues part 20. Read from part 18 through this part as one file.
-22. [Part 22 of 24](advolog-part-22.md). Open this part when setting up a project or checking a screen. This part continues part 21. Read from part 18 through this part as one file.
-23. [Part 23 of 24](advolog-part-23.md). Open this part when starting without the long setup text.
-24. [Part 24 of 24](advolog-part-24.md). Open this part when the package is a folder on a computer.
+3. [Part 3 of 25](advolog-part-03.md). Open this part when writing down what is happening, or when coming back after a gap.
+4. [Part 4 of 25](advolog-part-04.md). Open this part when writing down what is happening, or when coming back after a gap. This part continues part 3. Read the two parts as one file.
+5. [Part 5 of 25](advolog-part-05.md). Open this part for possible explanations of symptoms or for help before or after a visit.
+6. [Part 6 of 25](advolog-part-06.md). Open this part when laying out the medication list.
+7. [Part 7 of 25](advolog-part-07.md). Open this part when writing a letter, or when explaining a document.
+8. [Part 8 of 25](advolog-part-08.md). Open this part when asking for a public source, about a new medicine, or to check a combination of medicines.
+9. [Part 9 of 25](advolog-part-09.md). Open this part when preparing a page for the doctor, or when asking about insurance or a right.
+10. [Part 10 of 25](advolog-part-10.md). Open this part when preparing a page for the doctor, or when asking about insurance or a right. This part continues part 9. Read from part 9 through this part as one file.
+11. [Part 11 of 25](advolog-part-11.md). Open this part when preparing a page for the doctor, or when asking about insurance or a right. This part continues part 10. Read from part 9 through this part as one file.
+12. [Part 12 of 25](advolog-part-12.md). Open this part when asking for a summary, a sweep, or a close.
+13. [Part 13 of 25](advolog-part-13.md). Open this part when the setup wording itself is needed.
+14. [Part 14 of 25](advolog-part-14.md). Open this part when using the dashboard.
+15. [Part 15 of 25](advolog-part-15.md). Open this part when using the dashboard. This part continues part 14. Read from part 14 through this part as one file.
+16. [Part 16 of 25](advolog-part-16.md). Open this part when using the dashboard. This part continues part 15. Read from part 14 through this part as one file.
+17. [Part 17 of 25](advolog-part-17.md). Open this part when using the dashboard. This part continues part 16. Read from part 14 through this part as one file.
+18. [Part 18 of 25](advolog-part-18.md). Open this part when using the dashboard. This part continues part 17. Read from part 14 through this part as one file.
+19. [Part 19 of 25](advolog-part-19.md). Open this part when setting up a project or checking a screen.
+20. [Part 20 of 25](advolog-part-20.md). Open this part when setting up a project or checking a screen. This part continues part 19. Read from part 19 through this part as one file.
+21. [Part 21 of 25](advolog-part-21.md). Open this part when setting up a project or checking a screen. This part continues part 20. Read from part 19 through this part as one file.
+22. [Part 22 of 25](advolog-part-22.md). Open this part when setting up a project or checking a screen. This part continues part 21. Read from part 19 through this part as one file.
+23. [Part 23 of 25](advolog-part-23.md). Open this part when setting up a project or checking a screen. This part continues part 22. Read from part 19 through this part as one file.
+24. [Part 24 of 25](advolog-part-24.md). Open this part when starting without the long setup text.
+25. [Part 25 of 25](advolog-part-25.md). Open this part when the package is a folder on a computer.
 
 These are the same files, one by one, in this version.
 

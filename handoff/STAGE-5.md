@@ -22,9 +22,19 @@
 - "Your screen decides" replaces "your screen wins" in the guides.
 
 **For later stages**
-- Stage 7: `docs/agents.html`, `guides.html`, `privacy.html` and `why.html` still say Health isn't available in Israel, and use day.month dates. Use the wording in `setup-chatgpt.md` and `setup-claude.md`. Check whether `docs/agents.html` has the Grok Bot sentence.
+- Stage 7: `docs/agents.html`, `guides.html`, `privacy.html` and `why.html` still say Health isn't available in Israel, and use day.month dates. Use the wording in `setup-chatgpt.md` and `setup-claude.md`. The Grok Bot "no less safe" sentence is still in `agents.html` and `privacy.html`.
 - Stage 13: fill the `[BUILDER: ...]` dashboard row in `support-matrix.md`. `--release` fails until then.
 
 **Not done**
 - No conversation was run and no setup was walked.
 
+**Check output, last lines**
+
+```
+pending: .github/ISSUE_TEMPLATE/new-path-proposal.md has Hebrew on 10 line(s)
+pending: CHANGELOG.md has Hebrew on 50 line(s)
+pending: CONTRIBUTING.md has Hebrew on 31 line(s)
+pending: 10 file(s) still give Israeli urgent numbers
+check.py: ok
+flow_states: ok
+```

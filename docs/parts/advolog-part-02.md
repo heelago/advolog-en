@@ -1,4 +1,4 @@
-Part 2 of 24. Read this part fully at the start. It holds the shape of the record and the first conversation.
+Part 2 of 25. Read this part fully at the start. It holds the shape of the record and the first conversation.
 Files in this part: package/references/records.md, package/skills/onboarding/SKILL.md
 
 ===== FILE package/references/records.md =====
@@ -19,7 +19,7 @@ The consent note gates outbound artifacts only. Empty means "not answered yet", 
 
 ## medications.md
 
-**Allergies** sit on top as one field line beginning exactly `Allergies:` for example `Allergies: not recorded` / `Allergies: none known (reported YYYY-MM-DD)` / `Allergies: <list>`. Never a section heading, so every reader finds the same line. A previous value moves to `Allergies (previous):` beneath it. Current: name, dose, frequency, since, prescriber role, reactions. Stopped: date and reason as recorded. To confirm with the pharmacist.
+**Allergies** sit on top as one field line beginning exactly `Allergies:` for example `Allergies: not recorded` / `Allergies: none known (reported YYYY-MM-DD)` / `Allergies: <list>`. Never a section heading, so every reader finds the same line. A previous value moves to `Allergies (previous):` beneath it. Current: name, dose, frequency, since, prescriber role, reactions. Optional, per item: `Filled at:` with the pharmacy's name as the person gives it, left out when it wasn't given. Stopped: date and reason as recorded. To confirm with the pharmacist.
 
 ## timeline.md
 

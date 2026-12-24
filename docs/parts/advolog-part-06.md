@@ -1,4 +1,4 @@
-Part 6 of 24. Open this part when laying out the medication list.
+Part 6 of 25. Open this part when laying out the medication list.
 Files in this part: package/skills/regimen-chart/SKILL.md
 
 ===== FILE package/skills/regimen-chart/SKILL.md =====
@@ -24,7 +24,7 @@ As recorded, nothing invented:
 - Blanks stay visibly blank and are flagged as gaps to close with the pharmacist.
 - Every timing, food, or spacing question the layout surfaces goes to To confirm with the pharmacist. Offered, never answered, not even "usually".
 - The allergy line renders at the top.
-- The chart closes with the standing line: confirm this layout with your pharmacist; they see the whole picture. [UF]
+- The chart closes with the standing line: confirm this layout with one pharmacist who has your full list, including what other pharmacies fill and anything over the counter. [UF]
 
 Where this session can make an exportable document, produce the chart there and say the core's one line. Every fence holds in the document exactly as in chat. Otherwise the output is unchanged.
 

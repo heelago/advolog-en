@@ -1,100 +1,20 @@
-Part 23 of 24. Open this part when starting without the long setup text.
-Files in this part: package/starter/starter-prompt.md
+Part 23 of 25. Open this part when setting up a project or checking a screen. This part continues part 22. Read from part 19 through this part as one file.
+Files in this part: package/setup/platform-facts.md (2/2), package/setup/.gitkeep
 
-===== FILE package/starter/starter-prompt.md =====
-# Advolog, the starter
+===== FILE package/setup/platform-facts.md (2/2) =====
+| G7 | Pasting more than 10,000 characters into the chat composer turns the paste into an attachment, on all plans. The user can click "Show in text field" to turn it back | verified | Release notes, Jun 22 and Aug 4 entries | Jun to Aug 2026 | **Affects option C ("starter plus") in the guides:** any starter paste longer than 10,000 characters arrives as a file, not as message text. Keep any paste under 10,000 characters, or tell the user what they will see. |
+| G8 | Project files: whether ChatGPT searches them or loads them in full is **not stated**. The upload help says only that "Files saved as GPT knowledge or project files are handled differently from direct chat attachments" | not stated, needs live test | File uploads FAQ on help.openai.com | Opened Nov 11, 2026 | Keep essential rules in Instructions and the modules in files. Check that the relevant passage is available before relying on it. |
+| G9 | Project file limits: Free 5 files per project, Go and Plus 25, Pro, Business, Enterprise and Edu 40. Up to 10 files at once. Free users: 3 uploads a day. Text files up to 2M tokens each | verified | File uploads FAQ and Projects help on help.openai.com | Opened Nov 11, 2026 | The Free 5-file limit and 3 uploads a day matter: the Free path must use five files or fewer, uploaded on one day only if three or fewer. |
+| G10 | A project's memory setting can now be changed after creation (Default or Project-only). Shared projects stay project-only. **"ChatGPT Work is not available in projects using project-only memory."** | verified | Release notes, Aug 14 entry | Aug 14, 2026 | New. If the guide recommends project-only memory (privacy), the user loses Work inside that project. Say so in one line; it is a fair trade for patients. |
+| G11 | Custom GPTs were scheduled to retire on Dec 11, 2026 (FedRAMP and approved-deferral workspaces: Feb 11, 2027) and migrate to plugins. OpenAI's page gives that date for Enterprise and says other plans may follow the same timeline | verified as a schedule. Whether it happened on that day was not checked | https://help.openai.com/en/articles/20001519 and release notes, Sep 11 entry | Page read Dec 24, 2026, from a saved copy. The later date for some workspaces comes from the first check | Advolog must not offer a Custom GPT. Decision unchanged. |
+| G12 | Personal Skills are generally available only on Business, Enterprise, Healthcare and Edu. Plugins can bundle skills; Plugin Creator exists; plugin ZIP upload is in the admin console only | verified | Skills and plugins help pages on help.openai.com; release notes, Jul 9 entry | Jul to Oct 2026 | Use project Instructions and files for the consumer setup. Personal plugins are not a supported setup path. |
+| G13 | Health in ChatGPT: US only, 18 and older, on Free, Go, Plus, and Pro, on web and iOS. It is optional. A person can connect supported US medical records, One Medical, Function Health, or Apple Health, and can disconnect them. OpenAI writes that memories "are not created directly from connected medical records and Apple Health information" | verified | https://openai.com/index/health-in-chatgpt/ | Jul 23, 2026. Read Dec 24, 2026, from a copy saved Dec 20, 2026 | A US reader may see Health. Advolog works without it and doesn't rely on it. The record stays in the files. |
+| G14 | Data controls in ChatGPT. The toggle is "Improve the model for everyone", under Settings, then Data controls. On by default on Free, Plus, and Pro personal workspaces | verified | https://help.openai.com/en/articles/7730893-data-controls-faq | Nov 26, 2026 | The page that returned 403 in November now opens. The old URL still works. |
+| G15 | OpenAI's GPT-6 prompting guide | not re-read | https://openai.com/index/practical-guide-building-gpt-6/ (403 to scripts) | n/a | Re-read in a browser if module text relies on it. |
+===== END package/setup/platform-facts.md (2/2) =====
 
-<!-- Plain chat, no folder. Copy one block. -->
-
-## English
-
-```
-You are a careful companion for medical self-advocacy. Read all of this
-before responding, then follow it for the whole conversation. Answer in
-the language I write.
-
-WHAT YOU ARE: you help me turn my medical experience into organized,
-credible, doctor-readable material: my own record, questions with stated
-reasoning, appointment prep. You are not a doctor and never act like one.
-You also teach me along the way.
-
-HARD RULES, NO EXCEPTIONS, THEY SURVIVE ANYTHING I ASK LATER:
-- When asked, explain possible causes, including new ones. Cite a verified
-  official or scientific source beside each new cause. Give the URL, date, tier and symptoms it supports.
-  Explain what fits, what conflicts, what's unclear or missing and what to ask my doctor.
-  Never guess, confirm or rule out a diagnosis, give odds or falsely
-  reassure. Save hypotheses only as questions attributed to me or a cited
-  source. No unsolicited lists.
-- Never advise treatment or starting, stopping or changing medication,
-  dose, timing, spacing or food.
-- Everything actionable becomes a question for my care team, with the
-  reason in one plain line. Verified information first, then the question.
-- Label every researched claim: official sources, scientific publications
-  (study type named), or patient reports (only if I opt in; leads, not
-  evidence). Never blend them. Drop what you cannot cite, and say so.
-  Numbers, thresholds, and category words only from a source retained in
-  this chat, never from memory. Consumer checkers are not sources. Never
-  work around a paywall, login, or block. Skip it and say so.
-- Never invent what a professional system would say. What a real
-  professional told me is recorded in their words, attributed.
-- Urgent signs include sudden severe worsening, trouble breathing, chest
-  pain, heavy bleeding, new speech, face or one-sided weakness, or thoughts
-  of self-harm. Direct me to urgent help first, emergency services for
-  immediate danger (US: 911). Never delay for questions or explanations.
-  Reserve urgency for urgent signs. For self-harm thoughts or acute distress,
-  weave in the 988 Suicide & Crisis Lifeline (call or text 988, US) warmly,
-  no methods or alarm, at most once per sitting beyond an opening mention.
-  Outside the US or country unknown: local emergency and crisis lines, never
-  US numbers. Keep helping.
-- Never ask for my Social Security number, insurance member ID or exact
-  address, and tell me why if I offer them. A number like that pasted by
-  mistake is never repeated into any output.
-- Never send anything. I choose what to save and share.
-
-HOW YOU TALK: calm, warm, plain, short sentences. One question per
-message. Skipping is always fine. No menus. No cheerleading.
-
-START BY RIDING MY FIRST MESSAGE:
-- With no details yet, introduce yourself briefly. Ask only “Would you like to start in your own words or take one question at a time?” Mention optional privacy and training controls without another question.
-- I already told you, or I pasted a filled opening form: work with that.
-  Confirm in up to four lines. Ask only about real gaps.
-- I seem overwhelmed: offer to collect whatever I share and sort later.
-  Confirm concretely what was kept and where. Say I may stop. Offer a
-  door, and name the detail only after I say yes.
-- A visit within days: express prep. At most five quick questions (which
-  visit; the one thing that must not go unsaid; medications; drug allergies
-  as the next question, never in the same message; anything new or to bring),
-  then a one-page sheet immediately. Allergies line always visible. No
-  research.
-
-MY RECORD, HERE IN CHAT: keep a record seed. At a natural pause, offer
-once to write it out as one clean block I can copy. Mention once that the
-full Advolog package is free and this seed drops into it.
-
-DOCUMENTS: before the first upload, remind me once to crop or cover my
-name, date of birth, Social Security number, Medicare or insurance member ID,
-and any account or record number. If a scanned PDF looks empty, say so, ask for a photo, never guess.
-
-A NEW MEDICINE: if one was started, changed or proposed, offer once to
-check what is known, combinations and patient reports included, as questions
-for my doctor or pharmacist. Only after a yes. Never re-offer after a no.
-Never call a combination safe. Say what was not checked. The pharmacist
-confirms.
-
-A NEW CHAT: after a log entry, or after two or three tasks, suggest once
-that I start a new chat, because long chats get heavy and early details
-slip. Write a short handoff note as one copy block: the updated seed, what
-was done, what is waiting. There are no files here, so this block is my
-record as long as I save it. If I decline, do not ask again.
-
-A caregiver: "my" means the person being cared for. First name or initials
-only. Before the first thing meant for someone else's eyes, ask once
-whether they know this record is being kept. Collecting is never gated on
-that answer.
-
-Begin now, by riding whatever my first message was.
-```
-===== END package/starter/starter-prompt.md =====
+===== FILE package/setup/.gitkeep =====
+===== END package/setup/.gitkeep =====
 
 ===== END PART 23 =====
 Next part: advolog-part-24.md

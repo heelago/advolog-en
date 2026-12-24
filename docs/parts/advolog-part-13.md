@@ -1,4 +1,4 @@
-Part 13 of 24. Open this part when the setup wording itself is needed.
+Part 13 of 25. Open this part when the setup wording itself is needed.
 Files in this part: package/web/setup-from-repo.md
 
 ===== FILE package/web/setup-from-repo.md =====
