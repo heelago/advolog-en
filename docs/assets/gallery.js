@@ -1,8 +1,10 @@
-/* Builds the How to use page from window.ADV_GALLERY. */
+/* Builds the Examples page from window.ADV_GALLERY. */
 (function(){
   var D = window.ADV_GALLERY, doc = document.documentElement, UI = D.ui;
   var SIT = {}; D.situations.forEach(function(s){ SIT[s.key] = s; });
-  var state = { sit: "all", q: "" };
+  // On a phone the page opens on the situations alone. Cards show after a tap or a search.
+  var phone = matchMedia("(max-width: 760px)");
+  var state = { sit: "all", q: "", picked: false };
   var cards = [], groups = {}, tiles = {}, chips = {};
 
   function make(tag, cls){ var e = document.createElement(tag); if (cls) e.className = cls; return e; }
@@ -126,6 +128,7 @@
     var tagRow = make("span", "g-tagrow");
     tagRow.appendChild(put(make("span", "g-tag"), s.label));
     if (c.boundary) tagRow.appendChild(put(make("span", "g-bound"), UI.boundary));
+    if (c.country) tagRow.appendChild(put(make("span", "g-bound g-country"), UI.countries[c.country]));
     tt.appendChild(tagRow);
     tt.appendChild(put(make("h3"), c.title));
     top.appendChild(tt); top.appendChild(art(s.illustration, "g-art")); a.appendChild(top);
@@ -166,18 +169,29 @@
       d.appendChild(put(make("p", "g-src"), UI.exampleCaption));
       a.appendChild(d);
     }
-    var hay = [s.label, c.title, c.when, c.limit, c.exchange].concat(c.prompts);
+    var hay = [s.label, c.country ? UI.countries[c.country] : "", c.title, c.when, c.limit, c.exchange].concat(c.prompts);
     cards.push({ el: a, sit: c.situation, hay: norm(hay.join(" ")) });
     groups[c.situation].grid.appendChild(a);
   });
 
-  var countEl = document.getElementById("g-count");
+  var countEl = document.getElementById("g-count"), bar = cl.closest(".g-bar");
   var empty = make("p", "g-empty");
   put(empty, UI.empty);
   empty.hidden = true; gw.appendChild(empty);
 
   function apply(){
     var q = norm(state.q), shown = 0;
+    var closed = phone.matches && !state.picked && !q;
+    gw.hidden = bar.hidden = closed;
+    if (closed){
+      countEl.textContent = "";
+      countEl.appendChild(put(make("span"), UI.pick));
+      var all = make("button", "g-clear"); all.type = "button"; put(all, UI.filterAll);
+      all.addEventListener("click", function(){ setSit("all", true); chips.all.focus({ preventScroll: true }); });
+      countEl.appendChild(all);
+      Object.keys(tiles).forEach(function(k){ tiles[k].setAttribute("aria-pressed", "false"); });
+      return;
+    }
     Object.keys(groups).forEach(function(k){ groups[k].n = 0; });
     cards.forEach(function(c){
       var ok = (state.sit === "all" || c.sit === state.sit) && (!q || c.hay.indexOf(q) !== -1);
@@ -192,12 +206,12 @@
     countEl.appendChild(label);
     if (state.sit !== "all" || q){
       var clr = make("button", "g-clear"); clr.type = "button"; put(clr, "Clear filter");
-      clr.addEventListener("click", function(){ qi.value = ""; state.q = ""; setSit("all", true); qi.focus(); });
+      clr.addEventListener("click", function(){ qi.value = ""; state.q = ""; setSit("all", true); qi.focus({ preventScroll: true }); });
       countEl.appendChild(clr);
     }
   }
   function setSit(key, push){
-    state.sit = key; apply(); showChip();
+    state.sit = key; state.picked = true; apply(); showChip();
     if (push && history.replaceState) history.replaceState(null, "", key === "all" ? location.pathname + location.search : "#" + key);
   }
   function showChip(){
@@ -217,7 +231,7 @@
 
   var qi = document.getElementById("g-q");
   qi.addEventListener("input", function(){ state.q = qi.value; apply(); });
-  var hdr = document.querySelector(".topbar"), bar = cl.closest(".g-bar");
+  var hdr = document.querySelector(".topbar");
   function measureBars(){
     doc.style.setProperty("--g-hdr", hdr.offsetHeight + "px");
     doc.style.setProperty("--g-bar", bar.offsetHeight + "px");
@@ -229,6 +243,7 @@
     observer.observe(bar);
   }
   addEventListener("resize", measureBars);
+  phone.addEventListener("change", function(){ apply(); measureBars(); });
 
   function fromHash(){
     var id;
@@ -239,7 +254,9 @@
     if (!group && !target.classList.contains("g-card")) return;
     // A specific link supersedes any search left over from the previous view.
     qi.value = state.q = "";
-    setSit(group ? id : "all", false);
+    // On a phone, a link to one card opens its situation and not all the cards.
+    var one = phone.matches && target.closest(".g-group");
+    setSit(group ? id : one ? one.id : "all", false);
     measureBars();
     if (group){ jump(true); return; }
     var ex = target.querySelector("details");

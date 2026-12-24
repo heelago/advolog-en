@@ -935,7 +935,7 @@ def check_single_file_headers(errors: list[str]) -> None:
 
 
 def check_gallery(errors: list[str]) -> None:
-    """The How to use page is one data block. Every case needs all its fields."""
+    """The Examples page is one data block. Every case needs all its fields."""
     path = ROOT / "docs" / "assets" / "gallery-data.js"
     if not path.is_file():
         errors.append("missing docs/assets/gallery-data.js")
@@ -957,8 +957,9 @@ def check_gallery(errors: list[str]) -> None:
     if len(keys) != 14 or len(set(keys)) != 14:
         errors.append(f"gallery situations: expected 14 unique keys, got {len(keys)}")
     cases = data.get("cases", [])
-    if len(cases) != 35:
-        errors.append(f"gallery cases: expected 35, got {len(cases)}")
+    if len(cases) != 38:
+        errors.append(f"gallery cases: expected 38, got {len(cases)}")
+    countries = data.get("ui", {}).get("countries", {})
     seen = set()
     for case in cases:
         cid = case.get("id", "?")
@@ -970,6 +971,8 @@ def check_gallery(errors: list[str]) -> None:
                 errors.append(f"gallery case {cid} is missing {field}")
         if case.get("situation") not in keys:
             errors.append(f"gallery case {cid} has an unknown situation")
+        if "country" in case and case["country"] not in countries:
+            errors.append(f"gallery case {cid} has an unknown country")
     page = (ROOT / "docs" / "gallery.html").read_text(encoding="utf-8")
     if "gallery-data.js" not in page or "gallery.js" not in page:
         errors.append("gallery.html does not load the data block and the builder")
