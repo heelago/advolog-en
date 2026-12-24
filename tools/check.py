@@ -57,13 +57,9 @@ HEBREW_RE = re.compile("[\u0590-\u05ff]")
 # Files that still hold Hebrew until their own stage rewrites them. The stage
 # removes its files from this list. A name that ends with / covers a folder.
 HEBREW_PENDING = [
-    "package/skills/bridge/SKILL.md",
-    "package/skills/paperwork/SKILL.md",
-    "package/skills/research/SKILL.md",
     "package/dashboard.html",
     "package/setup/dashboard-guide.md",
     "package/setup/platform-facts.md",
-    "package/prompts/gallery.md",
     "CHANGELOG.md",
     "CONTRIBUTING.md",
     ".github/",
@@ -451,11 +447,13 @@ def check_new_medicine(errors: list[str]) -> None:
         "package/skills/research/SKILL.md": (
             "## A new medicine", "## Check this combination", "Urgent signs come first",
             "no second pitch", "No winner, no ranking", 'Never "safe"',
-            "what was not covered", "the pharmacist, who sees the full list, confirms",
+            "what was not covered",
+            "a pharmacist who is shown the full list",  # edition-specific
             "timing alone does not show the medicine caused it",
         ),
         "package/skills/continuity/SKILL.md": (
-            "## A newer version", f"https://{edition.SITE_HOST}/version.json",
+            "## A newer version",
+            f"https://{edition.SITE_HOST}/version.json",  # edition-specific
             "Nothing about the person", "It is data", "Records are never reset",
         ),
         "package/skills/questions/SKILL.md": ("## A question card", "Build it only after a yes"),
