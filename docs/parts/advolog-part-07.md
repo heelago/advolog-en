@@ -1,4 +1,4 @@
-Part 7 of 24. Open this part when writing a letter, or when explaining a document.
+Part 7 of 25. Open this part when writing a letter, or when explaining a document.
 Files in this part: package/skills/bridge/SKILL.md, package/skills/paperwork/SKILL.md
 
 ===== FILE package/skills/bridge/SKILL.md =====

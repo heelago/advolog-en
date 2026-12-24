@@ -1,84 +1,95 @@
-<!-- builder note: this is the dashboard's section for the per-platform setup guides (Phase 4 mounts it).
-     It is also the standalone in-package explanation of how the dashboard works. Hebrew-first per the
-     language architecture; the English toggle is produced at Phase 4 with the rest of the site layer. -->
+<!-- The dashboard's section of the setup guides, and the standalone explanation inside the package.
+     The Guides page on the site carries the same content. -->
 
-# הלוח, המדריך המלא
+# The dashboard, the full guide
 
-הלוח הוא קובץ אחד בשם `dashboard.html` שיושב בתיקיית הרשומות שלך. הוא לא אתר, לא אפליקציה להתקנה ולא שירות: פותחים אותו בדפדפן, והוא מראה מה יש ברשומות ומכניס לתוכן עדכונים מהשיחה, רק אחרי שאישרת. הכול קורה אצלך במחשב. שום דבר לא נשלח לשום מקום, אף פעם: אין רשת, אין חשבון, אין שרת.
+The dashboard is one file, `dashboard.html`, that sits in your records folder. It isn't a website, an app to install or a service. You open it in a browser, it shows what's in your records, and it adds updates from the chat only after you approve them. It all happens on your computer. The file has no network access, no account and no server.
 
-**הלוח מיועד למחשב.** הוא צריך דפדפן שיכול לפתוח תיקייה, כמו כרום או אדג׳ במחשב. בטלפון עובדים בשיחה, עם קובץ רשומה אחד בשם `my-record.md`. הלוח לא נבדק בטלפון.
+**The dashboard is made for a computer.** It needs a browser that can open a folder, such as Chrome or Edge on a computer. On a phone, work in the chat with one record file, `my-record.md`.
 
-חשוב לומר כבר עכשיו: **הלוח הוא נוחות, לא חובה.** הכול עובד גם בשיחה בלבד. אם משהו כאן מרגיש מסובך, אפשר פשוט להמשיך לדבר עם העוזרת, והיא תלווה כל שמירה, קובץ אחד בכל פעם.
+**Status of this edition:** its parsing and text cleanup are checked with `tools/dash_check.mjs` on an invented record. Opened on a computer: not yet. Opened on a phone: no.
 
-## איך זה בנוי
+**You don't need the dashboard.** Everything also works in the chat alone. If this feels like too much, keep talking to your assistant, and it will help you save one file at a time.
 
-הרשומות שלך הן קבצי טקסט פשוטים בתיקייה אחת: תרופות, ציר זמן, יומן תסמינים, שאלות פתוחות ועוד. אפשר לפתוח כל אחד מהם בכל עורך טקסט, בלי שום תוכנה מיוחדת, והם קריאים לבני אדם. השיחה עם העוזרת היא המוח: שם מספרים מה קרה, שואלים שאלות, מכינים דוחות. הלוח הוא החלון והידיים: מראה מה כתוב, ומכניס את מה שהשיחה הציעה.
+## How it's built
 
-החלוקה הזאת מכוונת, **וכך זה עובד כשמשתמשים בלוח:** השיחה מציעה, ואתם מחליטים ומחילים; היא עצמה לא נוגעת בקבצים. (בעבודה על תיקייה ב־Claude Code, או בשיחת Claude שיכולה לפתוח תיקייה, יש מסלול אחר, שבו העוזר כותב את הקבצים ישירות, עדיין רק בהסכמתכם, ומכריז על כל שמירה. אם המסך עדיין מראה מוצר נפרד בשם הזה, בדקו. עד כמה שידוע, זו פשוט שיחת Claude. הלוח הוא הבחירה למי שרוצה שהיד על ההחלה תהיה שלו, בלחיצה.) שום דבר לא נכנס לרשומות בלי האישור שלכם.
+Your records are plain text files in one folder: medications, timeline, symptom log, open questions and more. Any text editor opens them. The chat is where you say what happened, ask questions and prepare reports. The dashboard shows what's written and adds what the chat proposed.
 
-## החיבור הראשון, צעד אחר צעד
+**When you use the dashboard, the chat proposes and you apply.** The chat doesn't touch the files. If you work with an assistant that can open a folder, there's another way: it writes the files itself, still only with your consent, and says so at every save. The dashboard is for people who want to approve each addition with a click.
 
-1. **ודאו שהקובץ יושב בתיקיית הרשומות.** אם הורדתם את החבילה כקובץ מכווץ (zip), חשוב לחלץ אותה קודם: לחיצה ימנית על הקובץ שהורד ← «חלץ הכול» (בווינדוס) או לחיצה כפולה (במק). אם רואים את `dashboard.html` בתוך חלון של תוכנת המכווץ, זה עדיין בתוך ה־zip, וזה לא יעבוד משם. אחרי החילוץ תהיה תיקייה רגילה, ובה הקובץ.
-2. **פתחו את הקובץ בדפדפן שתומך בגישה לתיקיות**, כרום, למשל. לרוב מספיקה לחיצה כפולה על הקובץ. אם נפתחה תוכנה אחרת, לחיצה ימנית ← «פתח באמצעות» ← הדפדפן.
-3. **לחצו «בחירת התיקייה»** ובחרו את התיקייה שבה יושב הקובץ, היא תיקיית הרשומות. הדפדפן ישאל אם לאשר גישה; זה האישור היחיד שהלוח צריך, והוא נשאר בתוך המחשב שלך.
-4. **זהו.** שבעת קובצי הרשומות נוצרים אם הם עוד לא קיימים, ונקראים אם הם כבר שם. מהרגע הזה הלוח מציג את מה שבאמת כתוב בקבצים.
+## Connecting for the first time
 
-אם הדפדפן לא מציע גישה לתיקיות, הלוח יגיד את זה בפשטות. ממשיכים במסלול המלא דרך השיחה, שמלווה כל שמירה קובץ אחד בכל פעם, או פותחים את הלוח בדפדפן מחשב שתומך בגישה לתיקיות. שני כלי הפרטיות עובדים גם בלי חיבור.
+1. **Make sure the file is in your records folder.** If you downloaded the package as a zip, extract it first: on Windows, right-click it and choose "Extract All". On a Mac, double-click it. The dashboard won't work from inside the zip.
+2. **Open the file in a browser that supports folder access**, such as Chrome or Edge. A double-click is usually enough. If another program opens, right-click the file, choose "Open with", and pick the browser.
+3. **Click "Choose the folder"** and pick the folder the file sits in. The browser asks you to approve access. That's the only permission the dashboard needs. Dragging the folder into the window works too.
+4. **You're connected.** The seven record files are created if they don't exist, and read if they do. If the folder has only `my-record.md`, the dashboard reads that and doesn't create the seven files. If both are there, it shows the seven files, says so, and doesn't merge them.
 
-## מעגל העבודה, התנועה פנימה והתנועה החוצה
+If your browser doesn't offer folder access, the dashboard says so. Keep working in the chat, or open the dashboard in a computer browser that supports it. "Redact an image" and "Clean up text" work without a folder.
 
-**פנימה.** בסוף שיחה (או כשמבקשים «תני לי בלוק עדכון»), השיחה נותנת בלוק טקסט אחד עם כל מה שחדש. מעתיקים אותו, עוברים ללוח, מדביקים בפאנל «הדבקה מהשיחה» ולוחצים «בדיקת הבלוק». כל פריט מוצג בנפרד: מה הוא, ולאן הוא הולך. אפשר להחיל פריט־פריט, או «החלת הכול». עד שלא לחצתם החלה, שום דבר לא נכתב.
+**A record that began in the Hebrew edition** opens too. If it's a single `my-record.md`, the first save changes the headings of its seven parts to English. Your own text stays as you wrote it.
 
-הבלוק נראה כך:
+## Day to day
+
+**From the chat to your files.** At the end of a chat, ask: "Give me an update block." You get one block of text with everything new. Copy it, paste it into "Paste from the chat", and click "Check the block". Each item shows what it is and where it goes. Apply items one by one, or click "Apply all". Nothing is written until you do.
+
+The block looks like this:
 
 ```
-◇ עדכון מהשיחה · 31.7.2026
-תסמינים + · 31.7 · כאב ראש, בינוני, אחרי צהריים
-ציר הזמן + · 31.7 · ביקור אצל רופאת המשפחה
-שאלות + · ק-05 · האם שווה בדיקת דם נוספת · כי החולשה נמשכת
+◇ Update from the chat · 2026-12-03
+Symptoms + · 2026-12-03 · headache · moderate · in the afternoon
+Timeline + · 2026-12-03 · encounter · visit with the primary care doctor
+Questions + · Q-05 · Is another blood test worth doing? · the weakness continues
 ```
 
-כל שורה מתחילה בשם היעד (תסמינים, ציר הזמן, תרופות, שאלות, תיבת קליטה, פרופיל או ממצאים), אחר כך `+ ·`, ואחר כך השורה עצמה, בדיוק כפי שתיכנס לקובץ. אם הדבקתם בלוק והלוח אומר שלא זוהו שורות עדכון, הכי פשוט לבקש מהשיחה: «תני לי את הבלוק שוב, בתבנית של הלוח».
+Every line starts with a target: Symptoms, Timeline, Medications, Questions, Inbox, Profile or Findings. Then comes `+ ·`, then the line as it will be saved. A line the dashboard can't read is shown in red and isn't added. If it finds no update lines, ask the chat: "Give me the block again, in the dashboard's format."
 
-אם החלה נכשלת (למשל כי התיקייה זזה), הפריט נשאר ממתין ולא הולך לאיבוד, מנסים שוב, או מבקשים בלוק חדש.
+If an item fails to apply, for example because the folder moved, it stays in the list. Try again, or ask for a new block.
 
-**החוצה.** בפתיחת שיחה חדשה, לוחצים «העתקת בלוק ההקשר» ומדביקים בהודעה הראשונה. השיחה מקבלת תמונת מצב קצרה, כמה שאלות פתוחות, מה ביומן, מה על הציר, שמכוונת אותה. הבלוק מנווט, הוא לא נושא את כל התיק. ההמשכיות האמיתית מגיעה מכך שהרשומות זמינות לשיחה: בפרויקט הקבצים קיימים בכל שיחה חדשה, ובעבודה על תיקייה השיחה קוראת אותם ישירות. בשיחת אינטרנט רגילה בלי הקבצים, מדביקים גם את הרשומות הרלוונטיות, לא רק את הבלוק.
+**From your files to the next chat.** Click "Copy the context block" and paste it as the first message of a new chat. It says how many questions are open, how much is in the log and the timeline, and what to read first. It doesn't carry the record itself. The chat needs the record files too: in a project they're already there, with folder access your assistant reads them, and in a regular web chat you attach them.
 
-## סיור בפאנלים
+## The panels
 
-- **הדבקה מהשיחה**, הלב. הבלוק נבדק כאן ומוחל בלחיצה. ליד כל פאנל יש כפתור «?» עם הסבר במקום.
-- **הקשר חזרה לשיחה**, התנועה ההפוכה, בלחיצה אחת.
-- **תיבת קליטה**, מה שנקלט ועוד לא סודר: רישומים מרגעים עמוסים, הצעות שמחכות להחלטה. המיון קורה בשיחה, כשנוח.
-- **שאלות פתוחות**, מרכז הכובד: מה שממתין לצוות המטפל, כל שאלה עם הנימוק שלה.
-- **תרופות**, האלרגיות תמיד בראש הקובץ, ותמיד בפס העליון של הלוח. דבר לא נמחק; גם מה שהופסק נשאר, עם הסיבה.
-- **יומן תסמינים**, שורה ליום. ימים חסרים זה נורמלי; רופאים מחפשים תבנית, לא שלמות.
-- **ציר הזמן**, מה קרה ומתי: ביקורים, ניסיונות ומה יצא מהם, מסמכים. החדש למעלה.
-- **דוחות**, מה שנשמר בתיקיית `reports` מופיע כאן. בלוח, דוח חדש הוא הצעד היחיד ששומרים בעצמכם: השיחה מכינה את הקובץ המלא, ואתם שומרים אותו לתיקייה, פעם אחת, בליווי שלה.
+Most panels have a "?" button with a short explanation.
 
-## שני כלי הפרטיות
+- **Allergies** sit in the strip at the top. If the strip asks you to check the file, the medications record mentions an allergy somewhere other than its `Allergies:` line. Ask the chat for an update block that fixes that line.
+- **Paste from the chat** checks the update block and applies it.
+- **Context for the next chat** copies the opening block.
+- **Message for the chat** helps you write a message to copy and paste. The dashboard can't send it.
+- **Inbox** holds what isn't sorted yet. Sorting happens in the chat, when you have the time.
+- **Regular checks** gives you requests to copy into the chat. The results go to your inbox.
+- **Open questions** is what's waiting for your care team, each with its reason.
+- **Medications** lists what's taken now and what was stopped. Nothing is deleted.
+- **Symptom log** has one line a day. Missing days are normal.
+- **Timeline** shows visits, treatments that were tried, and documents, newest first.
+- **Reports** lists what's in the `reports` folder. You save a new report there yourself: the chat prepares the file, and you put it in the folder.
 
-**צנזור חזותי**, לתמונות של מסמכים, לפני שהן מגיעות לשיחה. טוענים צילום, משחירים באצבע או בעכבר את מה שלא צריך לצאת (שם, ת״ז, מספר תיק), נותנים לקובץ שם חדש ומורידים עותק נקי. ההשחרה נצרבת בפיקסלים של העותק, אי אפשר להסיר אותה. המקור לא משתנה, ואותו לא מעלים. קובצי PDF לא נתמכים בגרסה הזאת, מצלמים את העמוד או עושים צילום מסך, וזה עובד מצוין.
+## Before you share something
 
-**ניקוי טקסט**, לטקסט שעומד לצאת החוצה: סיכום לשיתוף, שאלה לפורום. הכלי מסמן לבדיקה את המזהים של מי שהרשומה עליו: תעודת זהות (עם בדיקת ספרת ביקורת), שם, כתובת מדויקת, מספרי תיק, טלפון ודוא״ל. כשהרשומה מנוהלת עבור מישהו אחר, המזהים המסומנים הם קודם כול שלו, של מי שהרשומה עליו. סימון מיותר מבטלים בלחיצה עליו; «העתקת העותק הנקי» מחליפה כל סימון פעיל בסוגריים, למשל [שם]. שמות רופאים ומוסדות נשארים בכוונה: מקור הטיפול הוא לא זהות המטופל או המטופלת. הבדיקה שלך היא הקובעת, הכלי עוזר לעיניים, לא מחליף אותן.
+**Redact an image** is for photos of documents, before you upload them to a chat. Load the photo, black out what shouldn't be shared, such as a name, a member ID or a barcode, give the file a new name, and download a clean copy. The black is part of the copy's pixels and can't be removed. The original doesn't change. Upload the copy, not the original. It doesn't open PDFs, so take a screenshot of the page instead.
 
-## גיבוי ושחזור
+**Clean up text** is for text you're about to share, such as a summary or a question for a forum. It marks the identifiers it recognizes, for you to review: Social Security and Medicare numbers, member, group, account, claim and record numbers, date of birth, name, street address, phone and email. If you keep the record for someone else, add their name to the names to mark. Click a mark to turn it off. "Copy the clean version" replaces every active mark with brackets, such as [name]. Names of doctors and clinics stay, on purpose, though a clinic's phone number or address gets marked.
 
-«גיבוי, הורדת הכול» מוריד קובץ אחד מתוארך עם כל רשומות הטקסט. שומרים אותו במקום שני: ענן, החסן נייד, או מייל לעצמכם. שחזור הוא משימת שיחה: נותנים לשיחה את קובץ הגיבוי, והיא בונה את הקבצים מחדש, אחד־אחד, בליווי מלא. תמונות ודוחות לא נכנסים לקובץ הגיבוי, אותם מגבים בהעתקת התיקייה כולה.
+It works by shape and by label, so it can miss an identifier, and it can mark something that isn't one. Read the text yourself before you share it.
 
-## מצב קליטה בלוח
+## Backup and restore
 
-בתקופה קשה, כשאין כוח לסדר, מצב קליטה עובד גם כאן: מספרים לשיחה בלי שום מבנה, והיא שומרת הכול אצלה. כשמדביקים את בלוק העדכון, הרישומים נכנסים לתיבת הקליטה וממתינים שם. המיון קורה אחר כך, בשיחת שחזור, כשיש כוח. הלוח לא דורש כלום בזמן אמת.
+"Back up, download everything" saves one dated file with all your text records. Keep it in a second place, such as a USB drive. To restore, give the file to the chat, and it rebuilds the record files one at a time. Images and reports aren't in the backup. Copy the whole folder to keep those.
 
-## אם משהו לא עובד
+## Capture mode
 
-- **לחצתם «בדיקת הבלוק» ולא קרה כלום?** כנראה הבלוק לא בתבנית שהלוח יודע לקרוא. הכי פשוט לחזור לשיחה ולבקש: «תני לי את בלוק העדכון שוב». (ואם בא לכם להבין למה, הלוח מחפש שורות שמתחילות בשם של קובץ יעד ואחריו `+ ·`.)
-- **החלתם עדכון והוא נכשל?** שום דבר לא אבד, הפריט פשוט ממתין. ודאו שתיקיית הרשומות עדיין במקומה, רעננו את הדף, והתחברו אליה שוב.
-- **הלוח מבקש שוב את התיקייה?** זה קורה מעצמו אחרי זמן־מה, וזה בסדר גמור. לוחצים «בחירת התיקייה» עוד פעם, והרשומות שלמות כמו שהיו.
-- **פתחתם והמסך ריק?** קרוב לוודאי שנבחרה בטעות תיקייה אחרת. התחברו שוב, והפעם בחרו את התיקייה שבה יושב `dashboard.html`.
-- **משהו אחר מוזר?** הקבצים שלכם תמיד פתוחים לקריאה, אפשר להציץ בהם בכל עורך טקסט ולראות בדיוק מה כתוב בהם. ואם משהו נתקע, פשוט ספרו לשיחה מה קרה; היא יודעת לעזור.
+In a hard stretch, when you don't have the energy to organize, tell the chat what happened in any form. When you paste the update block, those notes go to the inbox and wait there. You sort them later, in the chat.
 
-## מה הלוח לא עושה
+## If something doesn't work
 
-לא ניגש לרשת. לא שולח כלום לאף אחד. לא מוחק דבר לבד. לא מחליט במקומך. לא דורש ממך כלום כדי שהרשומות ימשיכו להיות שלך, הן קבצים פשוטים בתיקייה שלך, עם הלוח ובלעדיו.
+- **You clicked "Check the block" and it found nothing.** The block probably isn't in the format the dashboard reads. Go back to the chat and ask for the update block again.
+- **An item failed to apply.** It isn't lost. Check that the records folder is where it was. Before you refresh the page, copy the block again so you can paste it back, because refreshing clears the list. Then connect to the folder.
+- **An allergy line wasn't changed.** The dashboard doesn't bring back an earlier allergy value from a block, because the block may be an old one. If the value is right, edit the `Allergies:` line in the file yourself.
+- **The dashboard asks for the folder again.** That happens every time you open or refresh it. Click "Choose the folder". Your records are as you left them.
+- **Everything looks empty.** You may have picked a different folder. Connect again and choose the one with `dashboard.html` in it.
+- **Something else looks wrong.** Open the files in any text editor to see exactly what's written, and tell the chat what happened.
 
-**ואל תהפכו את הלוח ל־ChatGPT Site.** Site אפשר לפרסם לכל מי שברשת, ושיחות שבהן יוצרים או עורכים Site עשויות לשמש לאימון המודל כשההגדרה «Improve the model for everyone» דלוקה. הלוח נבנה לרוץ כקובץ מקומי אחד, בלי רשת, וזה מה ששומר את המידע הרפואי אצלך.
+## What the dashboard doesn't do
+
+It doesn't use the network. It doesn't send anything to anyone. It doesn't delete records or decide for you. Your records are plain files in your folder, with or without it.
+
+**Don't turn the dashboard into a ChatGPT Site.** A Site can be published to anyone on the internet, and chats where you create or edit a Site may be used for model training when "Improve the model for everyone" is on. The dashboard is built to run as one file on your computer, with no network.

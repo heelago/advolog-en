@@ -1,109 +1,93 @@
-Part 20 of 24. Open this part when setting up a project or checking a screen. This part continues part 19. Read from part 18 through this part as one file.
-Files in this part: package/setup/dashboard-guide.md, package/setup/support-matrix.md
+Part 20 of 25. Open this part when setting up a project or checking a screen. This part continues part 19. Read from part 19 through this part as one file.
+Files in this part: package/setup/setup-grok.md, package/setup/agents.md
 
-===== FILE package/setup/dashboard-guide.md =====
-<!-- builder note: this is the dashboard's section for the per-platform setup guides (Phase 4 mounts it).
-     It is also the standalone in-package explanation of how the dashboard works. Hebrew-first per the
-     language architecture; the English toggle is produced at Phase 4 with the rest of the site layer. -->
+===== FILE package/setup/setup-grok.md =====
+# Open the Advolog folder with Grok Bot
 
-# הלוח, המדריך המלא
+What you share is your choice. Telling Grok Bot about your meds and symptoms is no less safe than telling ChatGPT or Claude, and Dot walks you through the privacy options so you can decide knowingly. [Privacy and approvals](https://docs.grok.com/grok-bot/approvals-security-and-privacy)
 
-הלוח הוא קובץ אחד בשם `dashboard.html` שיושב בתיקיית הרשומות שלך. הוא לא אתר, לא אפליקציה להתקנה ולא שירות: פותחים אותו בדפדפן, והוא מראה מה יש ברשומות ומכניס לתוכן עדכונים מהשיחה, רק אחרי שאישרת. הכול קורה אצלך במחשב. שום דבר לא נשלח לשום מקום, אף פעם: אין רשת, אין חשבון, אין שרת.
+**Where is the record?** In a folder setup the file is `package/my-record.md`, beside `core.md`. Keep the main copy in a folder on your own computer. If the folder is on Grok Bot’s cloud computer, the record lives there too, and every Bot you own can access it. Ask the Bot to name the computer and folder holding the file. For a cloud folder, ask for a downloadable copy. Downloading leaves the cloud copy in place. [Computer and apps](https://docs.grok.com/grok-bot/computer-and-apps)
 
-**הלוח מיועד למחשב.** הוא צריך דפדפן שיכול לפתוח תיקייה, כמו כרום או אדג׳ במחשב. בטלפון עובדים בשיחה, עם קובץ רשומה אחד בשם `my-record.md`. הלוח לא נבדק בטלפון.
+## Open the folder and choose permissions
 
-חשוב לומר כבר עכשיו: **הלוח הוא נוחות, לא חובה.** הכול עובד גם בשיחה בלבד. אם משהו כאן מרגיש מסובך, אפשר פשוט להמשיך לדבר עם העוזרת, והיא תלווה כל שמירה, קובץ אחד בכל פעם.
+If your screen looks different, the screen wins.
 
-## איך זה בנוי
+1. If you need the package, use the [v1.0.0 setup instructions](https://github.com/heelago/advolog-en/blob/v1.0.0/package/web/setup-from-repo.md). One yes downloads the public package only. The Bot downloads and extracts into a new folder used only for this, for example `/workspace/advolog-package/`. Before the download it checks that the folder does not exist or is empty. If it has files, it never reuses it: it picks a new unique name. It never extracts into an existing project folder, a shared working folder such as `/workspace/advolog/`, or the current folder. Ask the Bot to write the exact absolute path on its own line, in plain text. After extraction, reopen the `package/` folder inside that path. Ask the Bot to read `AGENTS.md` and `core.md` before starting. If it cannot read them, stop here and do not go on with the folder setup.
+2. Opening a folder requires no template import. If you later choose to add a third-party template, read the terms shown first. Adding it accepts those terms. [Templates and terms](https://docs.grok.com/grok-bot/bots)
+3. On desktop, open Settings → General → Bot and keep Auto Review on. It checks each action before it runs. Under Custom rules add one rule for reading your record and another for sharing a file outside the chat. For each rule the fields are When Grok Bot wants to: and then It should:. The choice is Allow automatically or Ask first, then Add Rule. Choose Ask first. Check the file and destination on any approval card. You handle all sending yourself. [Approval rules](https://docs.grok.com/grok-bot/approvals-security-and-privacy)
+4. Connect apps opens from the sidebar. On mobile: the avatar, then Connect apps. It is not a Settings row. An installed app may still ask you to sign in. You can skip it. The record needs no mailbox or Drive connection. On a computer: Settings → Computer → Your computer, then Execution on this computer. The choices are Ask every time, Always allow, and Never allow. Ask every time is the default and the recommendation. Before a desktop is listed, the label may read Execution on local computer. Read 3.12.2026. [Computer and apps](https://docs.grok.com/grok-bot/computer-and-apps)
+5. No scheduled routines are packed. After setup, choose a check from `prompts/` and paste it whenever you want. If you later decide to schedule one, click the bot's name at the top of the chat to open its details. Routines are on the Details tab, in Instruction and When to run. Read 3.12.2026. [Routines](https://docs.grok.com/grok-bot/skills-routines-and-automations)
+===== END package/setup/setup-grok.md =====
 
-הרשומות שלך הן קבצי טקסט פשוטים בתיקייה אחת: תרופות, ציר זמן, יומן תסמינים, שאלות פתוחות ועוד. אפשר לפתוח כל אחד מהם בכל עורך טקסט, בלי שום תוכנה מיוחדת, והם קריאים לבני אדם. השיחה עם העוזרת היא המוח: שם מספרים מה קרה, שואלים שאלות, מכינים דוחות. הלוח הוא החלון והידיים: מראה מה כתוב, ומכניס את מה שהשיחה הציעה.
+===== FILE package/setup/agents.md =====
+# A personal agent, how to choose a setup
 
-החלוקה הזאת מכוונת, **וכך זה עובד כשמשתמשים בלוח:** השיחה מציעה, ואתם מחליטים ומחילים; היא עצמה לא נוגעת בקבצים. (בעבודה על תיקייה ב־Claude Code, או בשיחת Claude שיכולה לפתוח תיקייה, יש מסלול אחר, שבו העוזר כותב את הקבצים ישירות, עדיין רק בהסכמתכם, ומכריז על כל שמירה. אם המסך עדיין מראה מוצר נפרד בשם הזה, בדקו. עד כמה שידוע, זו פשוט שיחת Claude. הלוח הוא הבחירה למי שרוצה שהיד על ההחלה תהיה שלו, בלחיצה.) שום דבר לא נכנס לרשומות בלי האישור שלכם.
+One framework. Look at what is actually here, and guide the person to the best setup they can use. There is only one yes, and it downloads the public package. Nothing is sent. The record is files, named `my-record.md`, not memory and not chat history.
 
-## החיבור הראשון, צעד אחר צעד
+Advolog builds on what each AI can already do and gives it the role and framework of a personal medical advocate. Claude, ChatGPT, Codex, Dot, and Grok Bot are supported paths.
 
-1. **ודאו שהקובץ יושב בתיקיית הרשומות.** אם הורדתם את החבילה כקובץ מכווץ (zip), חשוב לחלץ אותה קודם: לחיצה ימנית על הקובץ שהורד ← «חלץ הכול» (בווינדוס) או לחיצה כפולה (במק). אם רואים את `dashboard.html` בתוך חלון של תוכנת המכווץ, זה עדיין בתוך ה־zip, וזה לא יעבוד משם. אחרי החילוץ תהיה תיקייה רגילה, ובה הקובץ.
-2. **פתחו את הקובץ בדפדפן שתומך בגישה לתיקיות**, כרום, למשל. לרוב מספיקה לחיצה כפולה על הקובץ. אם נפתחה תוכנה אחרת, לחיצה ימנית ← «פתח באמצעות» ← הדפדפן.
-3. **לחצו «בחירת התיקייה»** ובחרו את התיקייה שבה יושב הקובץ, היא תיקיית הרשומות. הדפדפן ישאל אם לאשר גישה; זה האישור היחיד שהלוח צריך, והוא נשאר בתוך המחשב שלך.
-4. **זהו.** שבעת קובצי הרשומות נוצרים אם הם עוד לא קיימים, ונקראים אם הם כבר שם. מהרגע הזה הלוח מציג את מה שבאמת כתוב בקבצים.
+The order: if one folder can be opened and downloaded into, that is the first path. The assistant downloads the package, unpacks it and does the rest itself, and tells the person only what is left for them to do. The short starter text, `starter/`, is for a plain chat with no folder. If a Claude Project is on the screen, that is the primary surface, with the coordinator off. If the chat is ChatGPT, a private project with project-only memory. If you are already Dot or Grok Bot, stay there under the rules below. Without any of those, a plain chat with the short instructions and one file. Claude Duet is available in Israel on the Pro, Max, Ultra, and Team plans. Checked 11.12.2026: https://support.claude.com/en/articles/17631495-get-started-with-claude-duet. It has not been tested with Advolog yet, so it is not a supported path. If the screen differs, the screen wins. The exact privacy steps are on the site privacy page, checked 26.11.2026.
 
-אם הדפדפן לא מציע גישה לתיקיות, הלוח יגיד את זה בפשטות. ממשיכים במסלול המלא דרך השיחה, שמלווה כל שמירה קובץ אחד בכל פעם, או פותחים את הלוח בדפדפן מחשב שתומך בגישה לתיקיות. שני כלי הפרטיות עובדים גם בלי חיבור.
+## Where the package is extracted
 
-## מעגל העבודה, התנועה פנימה והתנועה החוצה
+For every agent with a folder, including Grok Bot, Claude Code, and Codex. After the one yes:
 
-**פנימה.** בסוף שיחה (או כשמבקשים «תני לי בלוק עדכון»), השיחה נותנת בלוק טקסט אחד עם כל מה שחדש. מעתיקים אותו, עוברים ללוח, מדביקים בפאנל «הדבקה מהשיחה» ולוחצים «בדיקת הבלוק». כל פריט מוצג בנפרד: מה הוא, ולאן הוא הולך. אפשר להחיל פריט־פריט, או «החלת הכול». עד שלא לחצתם החלה, שום דבר לא נכתב.
+1. Download and extract into a new folder used only for this. For example:
+   `/workspace/advolog-package/`
+   or another unique name, with the version that was downloaded.
+2. Before the download, check that the folder does not exist or is empty. If it has files, never reuse it: pick a new unique name. A name already taken is never used again.
+3. Never extract into an existing project folder, a shared working folder, or the current folder.
+4. Say the exact absolute path actually used, on its own line, in plain text, so right-to-left text does not garble it. If it is not a local folder, give a downloadable copy.
+5. Check quietly that the instructions and the needed parts were read, and say so in one line. The details only if asked, or if something is missing.
 
-הבלוק נראה כך:
+## A Claude Project
 
-```
-◇ עדכון מהשיחה · 31.7.2026
-תסמינים + · 31.7 · כאב ראש, בינוני, אחרי צהריים
-ציר הזמן + · 31.7 · ביקור אצל רופאת המשפחה
-שאלות + · ק-05 · האם שווה בדיקת דם נוספת · כי החולשה נמשכת
-```
+One main chat. Project files hold `web/instructions.md`, `web/advolog-modules.md`, and `my-record.md` if it already exists.
 
-כל שורה מתחילה בשם היעד (תסמינים, ציר הזמן, תרופות, שאלות, תיבת קליטה, פרופיל או ממצאים), אחר כך `+ ·`, ואחר כך השורה עצמה, בדיוק כפי שתיכנס לקובץ. אם הדבקתם בלוק והלוח אומר שלא זוהו שורות עדכון, הכי פשוט לבקש מהשיחה: «תני לי את הבלוק שוב, בתבנית של הלוח».
+When creating the project, checked 3.12.2026: `Project coordinator` is off by default. Leave it off. The screen can show a card, Let Claude coordinate this project. Leave that card unclicked. On opens a Claude Code style project. Off gives a normal project. A side thread starts on its own only if the switch is left on.
 
-אם החלה נכשלת (למשל כי התיקייה זזה), הפריט נשאר ממתין ולא הולך לאיבוד, מנסים שוב, או מבקשים בלוק חדש.
+Instructions, checked 3.12.2026: on the project page, the right panel Instructions, then Add, which opens Set project instructions, then Save instructions. The row then shows Edit. If the screen still shows Add, then Edit, then the Project instructions field, that is the 26.11.2026 path. If the screen still shows the 23.11.2026 path, that is the older fallback: the gear, Project settings, the Memory tab, the same field. Files: the Context Add menu. Checked 3.12.2026: Upload from device (Files or Folder), Add text content, GitHub, and Drive. To delete a project: the chevron next to the project name in the header, then Delete.
 
-**החוצה.** בפתיחת שיחה חדשה, לוחצים «העתקת בלוק ההקשר» ומדביקים בהודעה הראשונה. השיחה מקבלת תמונת מצב קצרה, כמה שאלות פתוחות, מה ביומן, מה על הציר, שמכוונת אותה. הבלוק מנווט, הוא לא נושא את כל התיק. ההמשכיות האמיתית מגיעה מכך שהרשומות זמינות לשיחה: בפרויקט הקבצים קיימים בכל שיחה חדשה, ובעבודה על תיקייה השיחה קוראת אותם ישירות. בשיחת אינטרנט רגילה בלי הקבצים, מדביקים גם את הרשומות הרלוונטיות, לא רק את הבלוק.
+Memory: each project has its own. `Use account memory` may be on. For a medical record, consider turning it off, so details do not come in from other chats. Health topics are not saved to memory by default, unless Include sensitive topics in memory is on. Leave that off. A memory file the assistant writes, such as `MEMORY.md`, may say only that setup is done and the record lives in `my-record.md`.
 
-## סיור בפאנלים
+Monthly recap, Reflect: when memory is on, Claude summarizes chat topics. Stored reflections stay until they are deleted with Delete stored reflections on the Reflect page. Incognito chats, and chats that use a health integration, are left out of the recap. Read 26.11.2026: https://support.claude.com/en/articles/15672559-see-your-monthly-recap
 
-- **הדבקה מהשיחה**, הלב. הבלוק נבדק כאן ומוחל בלחיצה. ליד כל פאנל יש כפתור «?» עם הסבר במקום.
-- **הקשר חזרה לשיחה**, התנועה ההפוכה, בלחיצה אחת.
-- **תיבת קליטה**, מה שנקלט ועוד לא סודר: רישומים מרגעים עמוסים, הצעות שמחכות להחלטה. המיון קורה בשיחה, כשנוח.
-- **שאלות פתוחות**, מרכז הכובד: מה שממתין לצוות המטפל, כל שאלה עם הנימוק שלה.
-- **תרופות**, האלרגיות תמיד בראש הקובץ, ותמיד בפס העליון של הלוח. דבר לא נמחק; גם מה שהופסק נשאר, עם הסיבה.
-- **יומן תסמינים**, שורה ליום. ימים חסרים זה נורמלי; רופאים מחפשים תבנית, לא שלמות.
-- **ציר הזמן**, מה קרה ומתי: ביקורים, ניסיונות ומה יצא מהם, מסמכים. החדש למעלה.
-- **דוחות**, מה שנשמר בתיקיית `reports` מופיע כאן. בלוח, דוח חדש הוא הצעד היחיד ששומרים בעצמכם: השיחה מכינה את הקובץ המלא, ואתם שומרים אותו לתיקייה, פעם אחת, בליווי שלה.
+Scheduled checkups: the texts in `prompts/` (sweep, freshness, capabilities, weekly log). Where the screen offers a scheduled task, that text is the task. Do not connect email or a drive for the record.
 
-## שני כלי הפרטיות
+Privacy: Settings, Privacy, turn off Help Improve our AI models. The name on the screen may differ slightly. Checked 26.11.2026.
 
-**צנזור חזותי**, לתמונות של מסמכים, לפני שהן מגיעות לשיחה. טוענים צילום, משחירים באצבע או בעכבר את מה שלא צריך לצאת (שם, ת״ז, מספר תיק), נותנים לקובץ שם חדש ומורידים עותק נקי. ההשחרה נצרבת בפיקסלים של העותק, אי אפשר להסיר אותה. המקור לא משתנה, ואותו לא מעלים. קובצי PDF לא נתמכים בגרסה הזאת, מצלמים את העמוד או עושים צילום מסך, וזה עובד מצוין.
+## A ChatGPT project
 
-**ניקוי טקסט**, לטקסט שעומד לצאת החוצה: סיכום לשיתוף, שאלה לפורום. הכלי מסמן לבדיקה את המזהים של מי שהרשומה עליו: תעודת זהות (עם בדיקת ספרת ביקורת), שם, כתובת מדויקת, מספרי תיק, טלפון ודוא״ל. כשהרשומה מנוהלת עבור מישהו אחר, המזהים המסומנים הם קודם כול שלו, של מי שהרשומה עליו. סימון מיותר מבטלים בלחיצה עליו; «העתקת העותק הנקי» מחליפה כל סימון פעיל בסוגריים, למשל [שם]. שמות רופאים ומוסדות נשארים בכוונה: מקור הטיפול הוא לא זהות המטופל או המטופלת. הבדיקה שלך היא הקובעת, הכלי עוזר לעיניים, לא מחליף אותן.
+A private project, checked 3.12.2026: the + next to Projects in the sidebar (it may also show Add new project), which opens Create project. The fields are Project name and Default memory. Instructions: Project actions, next to Share, then Project settings. The dialog has Project name, Instructions, Memory with a Default button, and Space access. Edit Instructions, then Save. Open the raw address of `web/instructions.md` in the browser, select all, copy, and paste. The chat does not retype or summarize it. The text starts with # Advolog constitution. Files: the Sources tab beside Chats, Add sources, the Upload tile. The drag zone may not work. If GitHub cannot be reached, or the zip cannot be read, upload `web/instructions.md` and `web/advolog-modules.md`. `web/instructions.md` is the same text as `core.md`. Attach `my-record.md`. A new chat: the composer says New chat in, then the project name. Project actions is on the project's row in the sidebar. The project page has Share and a ... button. The Project actions menu shows Project settings and Pin project. Delete: the Delete project button inside Project settings, then Delete permanently. Files saved in Space are not deleted. A draft about you does not need the file. Leave blanks for missing details. A draft about someone else waits for the file and readable consent.
 
-## גיבוי ושחזור
+Project-only memory, checked 26.11.2026: Project actions, next to Share, Project settings, under Memory, Project-only memory. It may take a few hours. ChatGPT Work is not available inside that project (checked 14.8.2026).
 
-«גיבוי, הורדת הכול» מוריד קובץ אחד מתוארך עם כל רשומות הטקסט. שומרים אותו במקום שני: ענן, החסן נייד, או מייל לעצמכם. שחזור הוא משימת שיחה: נותנים לשיחה את קובץ הגיבוי, והיא בונה את הקבצים מחדש, אחד־אחד, בליווי מלא. תמונות ודוחות לא נכנסים לקובץ הגיבוי, אותם מגבים בהעתקת התיקייה כולה.
+OpenAI writes, on the Health in ChatGPT page read on 26.11.2026: for someone else's information, use a separate account or a separate project with project-only memory and uploaded files. For health chats, a separate project with that same memory. That matches this setup, and the path for keeping a record for someone close, only with consent. https://help.openai.com/en/articles/20001036-health-in-chatgpt
 
-## מצב קליטה בלוח
+Health itself is available in the United States, not in Israel. When memory is on, conversations that use Health can create memories for later chats. Do not put health details into memory.
 
-בתקופה קשה, כשאין כוח לסדר, מצב קליטה עובד גם כאן: מספרים לשיחה בלי שום מבנה, והיא שומרת הכול אצלה. כשמדביקים את בלוק העדכון, הרישומים נכנסים לתיבת הקליטה וממתינים שם. המיון קורה אחר כך, בשיחת שחזור, כשיש כוח. הלוח לא דורש כלום בזמן אמת.
+Privacy: Settings, Data controls, turn off Improve the model for everyone. On a personal account it is on by default. Checked 26.11.2026.
 
-## אם משהו לא עובד
+Scheduled checkups: where the screen offers a Task, the text is one of the files in `prompts/`.
 
-- **לחצתם «בדיקת הבלוק» ולא קרה כלום?** כנראה הבלוק לא בתבנית שהלוח יודע לקרוא. הכי פשוט לחזור לשיחה ולבקש: «תני לי את בלוק העדכון שוב». (ואם בא לכם להבין למה, הלוח מחפש שורות שמתחילות בשם של קובץ יעד ואחריו `+ ·`.)
-- **החלתם עדכון והוא נכשל?** שום דבר לא אבד, הפריט פשוט ממתין. ודאו שתיקיית הרשומות עדיין במקומה, רעננו את הדף, והתחברו אליה שוב.
-- **הלוח מבקש שוב את התיקייה?** זה קורה מעצמו אחרי זמן־מה, וזה בסדר גמור. לוחצים «בחירת התיקייה» עוד פעם, והרשומות שלמות כמו שהיו.
-- **פתחתם והמסך ריק?** קרוב לוודאי שנבחרה בטעות תיקייה אחרת. התחברו שוב, והפעם בחרו את התיקייה שבה יושב `dashboard.html`.
-- **משהו אחר מוזר?** הקבצים שלכם תמיד פתוחים לקריאה, אפשר להציץ בהם בכל עורך טקסט ולראות בדיוק מה כתוב בהם. ואם משהו נתקע, פשוט ספרו לשיחה מה קרה; היא יודעת לעזור.
+## Dot
 
-## מה הלוח לא עושה
+The same ChatGPT setting, Improve the model for everyone, also covers a dot's conversations, actions, and automations. Read 26.11.2026. A dot has its own memory, and it stays on even when ChatGPT's memory is off. A single item cannot be deleted. Deleting the dot starts deleting its memory. Do not tell it health details you would not want kept. Do not connect a mailbox for the record. Setup is the same instruction, and the same package.
 
-לא ניגש לרשת. לא שולח כלום לאף אחד. לא מוחק דבר לבד. לא מחליט במקומך. לא דורש ממך כלום כדי שהרשומות ימשיכו להיות שלך, הן קבצים פשוטים בתיקייה שלך, עם הלוח ובלעדיו.
+## Grok Bot
 
-**ואל תהפכו את הלוח ל־ChatGPT Site.** Site אפשר לפרסם לכל מי שברשת, ושיחות שבהן יוצרים או עורכים Site עשויות לשמש לאימון המודל כשההגדרה «Improve the model for everyone» דלוקה. הלוח נבנה לרוץ כקובץ מקומי אחד, בלי רשת, וזה מה ששומר את המידע הרפואי אצלך.
-===== END package/setup/dashboard-guide.md =====
+What you share is your choice. Telling Grok Bot about your meds and symptoms is no less safe than telling ChatGPT or Claude, and Dot walks you through the privacy options so you can decide knowingly. [Privacy and approvals](https://docs.grok.com/grok-bot/approvals-security-and-privacy)
 
-===== FILE package/setup/support-matrix.md =====
-# Support matrix
+Keep `package/my-record.md` on your own computer. Every Bot you own shares one cloud computer. You can ask a personal Bot what it remembers and ask it to forget. Resetting a chat leaves its memory in place. Reopen `package/` and follow `AGENTS.md` to read `core.md` first. [Folder setup and permissions](setup-grok.md)
 
-<!-- Dated support matrix. Version 2.1.0. Fact rows live in platform-facts.md.
-     This file does not name a model. -->
+## Claude Code, or a folder agent such as Codex
 
-**As of 23.12.2026, version 2.1.0.** Built and checked locally. The offer about a new medicine and the combination check were walked in short Hebrew conversations with an invented persona, outside the Claude and ChatGPT apps. Setup, the dashboard on a phone, and the version check against the live site had no live run in this version. In version 2.0.0, four temporary chats on ChatGPT web tested setup and responses to fictional cases in Hebrew and English, without saved projects or Claude. The Grok Bot template updates separately.
+Claude Code reads `CLAUDE.md`. Codex reads `AGENTS.md`. The two files match, and both send you to `core.md` first. The folder is the setup: the record sits beside the package, not in a shared folder. After a download, close and reopen `package/` so the file loads. Scheduled checkups: read `prompts/` when asked, or put that text in a scheduled task if the screen offers one. Do not connect email for the record. The training switch is the account's, and the steps are on the privacy page.
 
-Supported paths: Claude, ChatGPT, Codex, Dot, and Grok Bot. Claude Duet is available in Israel on the Pro, Max, Ultra, and Team plans. Checked on 11.12.2026 on the [help page](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet). It has not been tested with Advolog yet, so it is not a supported path. If your screen looks different, the screen wins.
-<!-- switch:flow-matrix-en -->
-<!-- /switch:flow-matrix-en -->
+## A plain chat
 
-Claude is the primary surface when no tool is picked yet. ChatGPT is supported when that is the account you have.
-
-Do not keep the record in a shared project or a shared folder.
-===== END package/setup/support-matrix.md =====
+When there is no project and no folder: paste `web/instructions.md` (at most 7,000 characters) and upload one file, `web/advolog-modules.md`. Save `my-record.md` at the end. Keep health details out of memory. A checkup is pasting the prompt, when you want it.
+===== END package/setup/agents.md =====
 
 ===== END PART 20 =====
 Next part: advolog-part-21.md
