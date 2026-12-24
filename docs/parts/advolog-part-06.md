@@ -1,4 +1,4 @@
-Part 6 of 23. Open this part when laying out the medication list.
+Part 6 of 24. Open this part when laying out the medication list.
 Files in this part: package/skills/regimen-chart/SKILL.md
 
 ===== FILE package/skills/regimen-chart/SKILL.md =====

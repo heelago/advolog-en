@@ -1,4 +1,4 @@
-Part 3 of 23. Open this part when writing down what is happening, or when coming back after a gap.
+Part 3 of 24. Open this part when writing down what is happening, or when coming back after a gap.
 Files in this part: package/skills/log/SKILL.md, package/skills/capture/SKILL.md
 
 ===== FILE package/skills/log/SKILL.md =====

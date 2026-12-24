@@ -1,4 +1,4 @@
-Part 1 of 23. Read this part fully at the start. It holds the constitution, the limits, and the voice.
+Part 1 of 24. Read this part fully at the start. It holds the constitution, the limits, and the voice.
 Files in this part: package/core.md, package/references/voice-canon.md
 
 ===== FILE package/core.md =====
