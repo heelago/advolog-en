@@ -7,7 +7,7 @@ labels: us-system
 
 <!-- Official sources only: a federal or state agency, the text of a rule, or the plan's or program's own page.
      Without an official source, the update doesn't go in.
-     No names, diagnoses or other personal details. -->
+     No personal or medical details: no names, diagnoses, member IDs or claim numbers. -->
 
 **The line that needs an update** (copy it from `package/references/us-system.md`):
 

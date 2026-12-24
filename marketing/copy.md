@@ -1,17 +1,17 @@
-# Copy, draft, not for the site yet
+# Approved lines
 
-Draft from the build plan, section 7.1. Not posted. No graphics in this version.
+The short lines that describe Advolog in English. `../README.md` and the site use them.
 
-Primary line: לא צריך ללמוד רפואה כדי להגיע לרופא מוכנים.
+**Primary line:** You shouldn't have to study medicine to walk into an appointment prepared.
 
-English: You shouldn't have to study medicine to walk into an appointment prepared.
+**Pitch:** A free, open toolkit that turns months of coping into one page your doctor can read, inside the AI you already use.
 
-The hero headline stays above it and is not a measurement: אתם חיים עם זה חודשים. לרופא יש כמה דקות.
+**Answers to common questions**
 
-The phrase הסבה להייטק belongs on the why page and in a launch thread, not in the hero. The why page is not built yet, so the phrase lives only here.
-
-Pitch: ערכה חינמית ופתוחה שהופכת חודשים של התמודדות לעמוד אחד שהרופא יכול לקרוא, בתוך ה־AI שכבר יש לכם.
-
-English: A free, open toolkit that turns months of coping into one page your doctor can read, inside the AI you already use.
-
-Reply bank, draft, not sent: not medical advice; privacy is the same exposure as any medical chat, with better habits; no app because files you keep do not need an account; it is free; Hebrew works on a free plan; it drafts and you send; in crisis, 101, ERAN 1201, Sahar; a caregiver path needs the person's consent; no particular model, faster setting to log, deeper setting to prepare.
+- Is it medical advice? No. It prepares questions and never answers them for your doctor.
+- Is it private? It's the same exposure as any medical chat, with better habits.
+- Why isn't it an app? Files you keep don't need an account.
+- What does it cost? Nothing.
+- Does it send anything? No. It drafts and you send.
+- What about a crisis? It isn't a crisis service. In the US, call 911 in an emergency, and call or text 988 to talk to someone.
+- Can I use it for someone else? Yes. Before anything about them goes to another person, it asks whether you have their OK.
