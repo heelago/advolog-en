@@ -1,4 +1,4 @@
-/* Page links stay in the same order in both languages and on small screens. */
+/* Seven page links in a row. Under 1000px the same seven sit in the menu. */
 .topbar {background:#fffaf2; border-block-end:1px solid #deceb9; z-index:50}
 .topbar .inner {position:relative; display:grid; grid-template-columns:auto 1fr auto; gap:16px; padding:14px 28px; max-width:1200px}
 .topbar .brand {display:inline-flex; align-items:center; gap:5px; padding:0; min-height:36px; font-size:24px; letter-spacing:-.04em; line-height:1; color:#321e13}
@@ -35,35 +35,30 @@
 }
 .nav-more nav a,.nav-more strong {display:block; padding:10px 14px; font-size:16px; line-height:1.35; text-decoration:none; color:#372014; border-radius:6px!important}
 .nav-more nav strong {border-block-start:1px solid #d5beaa; margin-top:7px; padding-bottom:3px; color:#934121; font-size:14px}
-@media(max-width:960px) {
-  .topbar .inner {padding:9px 15px; gap:10px}
-  .topbar .topnav a {font-size:15px; padding-inline:10px}
-  .topbar .brand {font-size:22px}
-  .topbar .nav-tools :is(summary,.tbtn) {padding-inline:8px}
-}
-@media(max-width:840px) {
-  html:not(:has(.gl)) {scroll-padding-block-start:112px}
-  .topbar .inner {grid-template-columns:auto 1fr; padding:8px 14px 6px; gap:5px}
-  .nav-tools {grid-row:1; grid-column:2; justify-self:end; gap:6px}
-  .topbar .topnav {grid-column:1/-1; width:min(100%,540px)}
-  .topbar .topnav a {flex:auto; min-height:40px; padding:6px 4px}
-  .topbar .brand {font-size:21px; gap:3px}
-  .topbar .brand img {width:29px; height:29px}
-  .topbar .nav-tools :is(summary,.tbtn) {font-size:14px; min-height:36px}
+.other-edition {padding:6px 8px; font-size:15px; text-underline-offset:3px; color:#40271b; white-space:nowrap}
+.nav-tools .nav-more {display:none}
+footer .outside {margin-top:2px}
+footer .brand {font-size:22px}
+footer .more-from {margin:16px 0 2px}
+@media(max-width:1000px) {
+  .topbar .topnav {display:none}
+  .nav-tools .nav-more {display:block}
+  .topbar .inner {grid-template-columns:auto 1fr; padding:9px 15px; gap:10px}
+  .topbar .nav-tools {justify-self:end}
+  .topbar .nav-tools :is(summary,.tbtn) {min-height:44px; min-width:44px}
+  .other-edition {display:inline-flex; align-items:center; min-height:44px}
   .nav-more nav {inset-inline-end:10px}
+  .nav-more nav a[aria-current] {border-radius:6px!important}
 }
 @media(max-width:380px) {
   .topbar .inner {padding-inline:8px}
-  .topbar .topnav a {font-size:14px}
+  .topbar .brand {font-size:19px; gap:3px}
+  .topbar .brand img {width:28px; height:28px}
+  .topbar .nav-tools {gap:2px}
   .topbar .nav-tools :is(summary,.tbtn) {padding-inline:6px}
-  .topbar .brand {font-size:19px}
-  .nav-tools {gap:4px}
-}
-@media(max-width:345px) {
-  .topbar .brand img {width:23px; height:23px}
-  .topbar .brand {font-size:18px}
-  .topbar .nav-tools :is(summary,.tbtn) {padding-inline:4px}
+  .other-edition {padding-inline:4px}
 }
 @media(forced-colors:active) {
   .topbar a[aria-current],.nav-more:has([aria-current]) summary {outline:2px solid; text-decoration:underline}
 }
+@media print {.topbar,.skip,footer,#toast {display:none!important}}

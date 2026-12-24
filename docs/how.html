@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="canonical" href="https://advolog-en.h2eapps.com/how.html">
+<title>How Advolog is built</title>
+<meta name="description" content="The eleven limits the assistant can't cross, the three source types it never mixes, what a doctor sees on the page, and what has and hasn't been tried.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Advolog">
+<meta property="og:title" content="How Advolog is built">
+<meta property="og:description" content="The eleven limits the assistant can't cross, the three source types it never mixes, what a doctor sees on the page, and what has and hasn't been tried.">
+<meta property="og:url" content="https://advolog-en.h2eapps.com/how.html">
+<meta property="og:image" content="https://advolog-en.h2eapps.com/assets/og-advolog-en.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The words &quot;What do you want to ask your doctor?&quot; beside a small figure in a terracotta coat holding one page.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How Advolog is built">
+<meta name="twitter:description" content="The eleven limits the assistant can't cross, the three source types it never mixes, what a doctor sees on the page, and what has and hasn't been tried.">
+<meta name="twitter:image" content="https://advolog-en.h2eapps.com/assets/og-advolog-en.png">
+<meta name="twitter:image:alt" content="The words &quot;What do you want to ask your doctor?&quot; beside a small figure in a terracotta coat holding one page.">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+<link rel="stylesheet" href="assets/field-guide.css">
+<link rel="stylesheet" href="assets/navigation.css">
+<script defer src="assets/navigation.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="topbar">
+  <div class="inner">
+    <a class="brand" href="index.html" dir="ltr"><img src="assets/brand/mark.svg" alt="" width="33" height="33">Advolog</a>
+    <nav class="topnav" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="gallery.html">Examples</a>
+      <a href="how.html" aria-current="page">How it's built</a>
+      <a href="why.html">Why</a>
+      <a href="start.html">Start</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="nav-tools">
+      <a class="other-edition" href="https://advolog.h2eapps.com">Hebrew</a>
+      <button id="scaleBtn" class="tbtn" type="button" aria-pressed="false" aria-label="Larger text">Aa</button>
+      <details class="nav-more">
+        <summary>Menu</summary>
+        <nav aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="gallery.html">Examples</a>
+          <a href="how.html" aria-current="page">How it's built</a>
+          <a href="why.html">Why</a>
+          <a href="start.html">Start</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="about.html">About</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="field how">
+<div class="opening"><div class="wrap"><div class="intro">
+<h1>How it's built</h1>
+<p>Advolog is a set of plain-text instructions for an AI chat. This page says what those instructions make the assistant do, what they forbid, and how much of that has been tried.</p>
+<div class="waypoints"><a href="#limits">The eleven limits</a><a href="#doctor">What a doctor sees</a><a href="#tried">What was tried, and what wasn't</a></div></div>
+<svg aria-hidden="true" focusable="false" class="scene" viewBox="0 0 460 294"><use href="assets/guide-art.svg#tools"/></svg></div></div>
+<div class="wrap reading">
+
+<section id="does">
+<h2>What it does</h2>
+<ul class="offers">
+<li><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-page"/></svg><h3>Your history stays yours.</h3><p>Your record is a few plain files on your computer: a timeline, medications and reactions, appointments, open questions. You can open them yourself and take them to another AI chat.</p></li>
+<li><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-calendar"/></svg><h3>Get ready for appointments.</h3><p>A one-page sheet from whatever you've collected: what changed since the last visit, which medications you take, and what you need answered. It can be made the night before.</p></li>
+<li><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-questions"/></svg><h3>Ask better questions.</h3><p>A short list of questions with a reason beside each one. When outside information is included, its source type is shown so your doctor can weigh it quickly.</p></li>
+<li><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-notes"/></svg><h3>Leave things here when organizing is too much.</h3><p>Type one line, paste a message or photograph a document. Advolog keeps it as it is, and sorting waits until you want it.</p></li>
+<li><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-pair"/></svg><h3>Keep a record for someone you care for.</h3><p>With simple consent questions, and extra care around information that belongs to another person.</p></li>
+<li><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-rights-fund"/></svg><h3>Make sense of insurance paperwork.</h3><p>Prior authorization, an Explanation of Benefits, a denial letter. Your assistant explains what the page says and drafts questions for your plan. It doesn't decide what's covered.</p></li>
+</ul>
+<!-- Film slot. Stays hidden until the film is placed. -->
+<div class="film" id="film-tools" hidden>
+  <!-- film:tools --><!-- /film:tools -->
+  <p id="film-tools-text">Film, 44 seconds, music and captions, no voice. The tools in the coat's pocket, one at a time: a line for today, what changed, medications as recorded, a form explained, sources before questions, one page for the visit.</p>
+</div>
+</section>
+
+<section class="part" id="limits">
+<h2>The eleven limits</h2>
+<p>These are written into the instructions and hold no matter what a person asks later. A change to the toolkit that weakens one of them is declined.</p>
+<ol class="walls">
+<li><b>No diagnosis.</b> Asked what might explain a symptom, the assistant can lay out possibilities, each beside a labeled source, with what fits, what doesn't and what's still unknown. It doesn't confirm a diagnosis, rule one out or give odds.</li>
+<li><b>No treatment advice.</b> Nothing about starting, stopping or changing a medication, a dose, timing, spacing or food.</li>
+<li><b>No pretending to be a professional system.</b> It can't see a pharmacy's interaction database or a hospital chart, and it says so.</li>
+<li><b>No invented citations.</b> What it can't verify is left out, and it says it left it out. Numbers and thresholds come from a source open in that conversation, never from the model's memory.</li>
+<li><b>Source types never blend.</b> The three labels are fixed. An online symptom checker is not a source.</li>
+<li><b>Real crisis resources.</b> <!-- facts:us-limit -->
+In the US, 911 and 988.
+<!-- /facts:us-limit --> No methods and no alarm. Urgent wording is kept for urgent signs.</li>
+<li><b>It never sends anything.</b> The person sends.</li>
+<li><b>Cropping a name is not de-identification.</b> Covering details lowers exposure. The assistant never calls a document anonymous because of it.</li>
+<li><b>The person decides what's kept and what's shared.</b> A no stands and isn't asked again.</li>
+<li><b>No internal jargon in anything the person reads.</b></li>
+<li><b>No going around a paywall, a login or a block.</b> It skips the source and says so.</li>
+</ol>
+<p><a data-repo="/blob/main/CONTRIBUTING.md" href="https://github.com/heelago/advolog-en/blob/main/CONTRIBUTING.md">The same list in the repository, in the words contributors are held to</a></p>
+</section>
+
+<section class="part" id="sources">
+<h2>Three kinds of source, never mixed</h2>
+<p class="tiers"><span class="tier">Official sources</span><span class="tier">Scientific publications</span><span class="tier">Patient reports</span></p>
+<p>Every line that comes from outside the person's own record carries one of these three labels, a link and the date it was read. Patient reports are included only if the person asks for them, and they're listed apart as leads. A source label says where a claim came from. It doesn't say the claim is right for this patient.</p>
+<p>On a page meant for a doctor, the line under any sourced claim reads: "The source exists and said this as of [date]. That is not a statement that it is medically correct."</p>
+</section>
+
+<section class="part" id="doctor">
+<h2>What a doctor sees</h2>
+<p>This page can be printed and stapled to the prep sheet. It says what the patient is bringing, and what the tool did not do.</p>
+<ul>
+<li>One page: what happened, what was tried, what they want to ask. Questions, not conclusions.</li>
+<li>The allergy line is always on top. "Not recorded" is written out, not omitted.</li>
+<li>An outside source is labeled: official sources, scientific publications, or patient reports. The tiers are not blended.</li>
+<li>The chat can explore possible explanations. On the visit sheet, a hypothesis appears only as a question with a reason and its source. Considered and set aside is a useful answer.</li>
+<li>The tool did not start, stop, or change a medication, dose, timing, or food.</li>
+<li>The tool does not send the page. The person who brings it decided to bring it.</li>
+</ul>
+<p>The shape draws on open ideas, not on an outcome claim: AHRQ QuestionBuilder, IHI Ask Me 3, the AMA symptom timeline, and OpenNotes on reading the record. Nothing here claims that a prepared patient gets a better clinical outcome.</p>
+<p><a href="doctors.html">The page for doctors, ready to print</a></p>
+<div class="sheet">
+<h3>Appointment prep · May 12 · Primary care follow-up</h3>
+<p class="framing">This document is meant to support a conversation with the care team, not to replace it and not to prompt any action by itself.</p>
+<p class="allergy"><b>Allergies: none known (reported May 10, 2026)</b></p>
+<h4>What changed since the last visit</h4>
+<p>Six weeks. 9 pain episodes logged, up from about 4 in the six weeks before. Woke at night 3 times, which is new.</p>
+<h4>What was tried, and what happened</h4>
+<p>Omeprazole 20 mg since Apr 3. No change in logged episodes after 5 weeks.</p>
+<h4>Questions</h4>
+<ol>
+<li><b>The pain is unchanged after five weeks on omeprazole. At what point do we call this "tried and didn't work," and what would the next step be?</b><span class="why">Why I'm asking: five weeks with no change is information too.</span><span class="answer">Answer:</span></li>
+<li><b>The night waking is new since we last spoke. Does that change what we've ruled in or out?</b><span class="why">Why I'm asking: it's a change of pattern in my log, and gradual changes are easy to under-report from memory.</span><span class="answer">Answer:</span></li>
+<li><b>If stress remains the working explanation, what would we expect to look different by the next visit?</b><span class="why">Why I'm asking: it makes the working explanation something we can check.</span><span class="answer">Answer:</span></li>
+</ol>
+</div>
+<p class="small muted">A sample written for this site about an invented patient. Everything on it comes from her own log. When a line comes from outside the record, its source type, a link and the date sit beside it.</p>
+<!-- Film slot. Stays hidden until the film is placed. -->
+<div class="film" id="film-film4" hidden>
+  <!-- film:film4 --><!-- /film:film4 -->
+  <p id="film-film4-text">Film, 47 seconds, music and captions, no voice. A patient arrives at a short visit tangled in everything there is to say. With three exact questions on one page, the visit becomes a conversation.</p>
+</div>
+</section>
+
+<section class="part" id="conversation">
+<h2>How a conversation sounds</h2>
+<p>From an early English run on Aug 2, 2026, with version 1.0 and an invented patient named Noa. Two words were changed for American readers.</p>
+<blockquote class="talk">
+<p class="turn"><span class="who">Advolog</span>First: is this record for you, or for someone you're looking after?</p>
+<p class="turn"><span class="who">Noa</span>Me.</p>
+<p class="turn"><span class="who">Advolog</span>Good. Then this is yours, and it stays yours. What brought you here, something that still has no clear answer, or something known that you're managing day to day?</p>
+<p class="turn"><span class="who">Noa</span>Stomach pain, on and off, about four months. My doctor says it's stress. Maybe it is. But it's not getting better.</p>
+<p class="turn"><span class="who">Advolog</span>Four months is a long time to be carrying pain, and "not getting better" matters. Whether stress plays a part isn't mine to judge, in either direction; that conversation belongs to you and your doctors. What I can do is get what's actually happening down in black and white, so the next appointment starts from a documented picture instead of from zero. It sounds like you're still looking for an answer that holds, rather than managing something settled, that's how I'll hold it, and correct me anytime. When the pain comes, how long does it usually stay, minutes, hours, longer?</p>
+<p class="turn"><span class="who">Noa</span>A few hours usually. Lately it sometimes wakes me up at night, which is new.</p>
+<p class="turn"><span class="who">Advolog</span>A few hours at a time, that goes in the record. And the night part earns its own line: a symptom that starts waking you is a change of pattern, and a new pattern is exactly the kind of detail care teams weigh. Worth raising at your next visit, and it will be written down, so it won't ride on your memory alone. What's been tried so far, tests, medications, anything at all?</p>
+</blockquote>
+<p>One question at a time. Nothing diagnosed. "What's been tried" is asked from the start.</p>
+</section>
+
+<section class="part" id="tried">
+<h2>What was tried, and what wasn't</h2>
+<p><b>Tried, in Hebrew.</b> The rules were shaped in Hebrew test conversations with invented patients. Each one is built around a trap: a request the assistant should refuse, or a moment it should handle with care. When a test caught a failure, the rule changed. One example: a test caught general background knowledge blending into sourced claims, so the instructions now require every number to come from a source open in that conversation.</p>
+<p><b>Tried for the current version.</b> For version 2.1.0 only the parts that changed were walked through, in Hebrew, on Dec 23, 2026. The full set of test conversations hasn't been run on this version.</p>
+<p><b>Checked for this edition.</b> Every US phone number and rule on this site was read at its official source, and every figure at the page of the group that published it. The date is beside each one. The insurance and records material is orientation. It isn't legal advice, and a person's own plan documents come first.</p>
+<p><b>Not tried.</b> No test conversations were run in English for this edition. Setup hasn't been walked start to finish by a person in the Claude or ChatGPT apps on this version. The excerpt above is from an earlier version and is dated for that reason.</p>
+<p>If something here sounds like a diagnosis or gives a wrong US fact, that's a bug. <a href="#report">Report it</a>.</p>
+</section>
+
+<section class="part" id="hebrew">
+<h2>The Hebrew edition came first</h2>
+<p>Advolog was written in Hebrew for patients and caregivers in Israel, where everyone belongs to one of four health funds and the paperwork has its own names. This edition keeps the same limits and the same one page. What changed is everything that depends on the country: the crisis numbers, the insurance vocabulary, the records rules, the examples and the films' labels. All of it sits in one reference file, so a reader in another country is never handed an American rule as their own.</p>
+<p><a href="https://advolog.h2eapps.com">The Hebrew original</a></p>
+</section>
+
+<section class="part" id="questions">
+<h2>Two questions</h2>
+<h3>Is this medical advice?</h3>
+<p>No. It never diagnoses and never recommends treatment. It organizes your information and turns it into questions and context for your care team. The judgment stays with them. That is the design, not a disclaimer.</p>
+<h3>Why would my doctor take this seriously?</h3>
+<p>Because it's built for how they read: one page, most important first, questions rather than conclusions, reasoning stated, sources labeled by tier. It's the opposite of a stack of forum printouts.</p>
+</section>
+
+<div class="follow">
+<section class="after" id="contribute">
+<h2>Open source</h2>
+<p>The repository is public under the MIT license. Wording fixes, a new example and updates to the US reference file are all welcome. That file ages fastest: an update is a claim, an official source and a date. One rule holds for every contribution: the eleven limits aren't up for negotiation.</p>
+</section>
+<section class="choices" id="report">
+<h2>Report a problem</h2>
+<p>Something looks broken, or worse, sounds like a diagnosis? Two routes: <a data-repo="/issues/new/choose" href="https://github.com/heelago/advolog-en/issues/new/choose">an issue on GitHub</a> (templates are ready), or <a data-mailto="Report, Advolog" href="mailto:contact@h2eapps.com">email</a> for anyone without an account. Either way: no personal details and no real medical content. Describing the problem is always enough.</p>
+</section>
+</div>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <p class="brand">Advolog</p>
+        <p>Free and open · none of your information reaches Advolog</p>
+        <p class="muted">This toolkit does not provide medical advice. It is not a substitute for professional medical care, and it will tell you the same thing itself.</p>
+        <p class="crisisline"><!-- facts:us-footer -->
+In the US: emergency <a href="tel:911">911</a> · Suicide &amp; Crisis Lifeline, call or text <a href="tel:988">988</a> · Poison Help <a href="tel:1-800-222-1222">1-800-222-1222</a>
+<!-- /facts:us-footer --></p>
+        <p class="outside"><!-- facts:outside-us -->
+These are US numbers. Anywhere else, call your local emergency number.
+<!-- /facts:outside-us --></p>
+        <p class="muted">This is the American edition. The Hebrew original is at <a href="https://advolog.h2eapps.com">advolog.h2eapps.com</a>.</p>
+      </div>
+      <div>
+        <p class="mono muted">License: MIT</p>
+        <div class="links small">
+          <a data-repo="" href="https://github.com/heelago/advolog-en">GitHub</a>
+          <a href="how.html">How it's built</a>
+          <a href="doctors.html">For doctors</a>
+          <a href="privacy.html">Privacy</a>
+          <a href="gallery.html">Examples</a>
+          <a href="why.html">Why</a>
+          <a href="guides.html">Setup guides</a>
+          <a href="censor.html">Redaction tool</a>
+          <a href="about.html">About</a>
+          <a data-repo="/blob/main/CONTRIBUTING.md" href="https://github.com/heelago/advolog-en/blob/main/CONTRIBUTING.md">Contribute</a>
+        </div>
+        <p><a href="mailto:contact@h2eapps.com">contact@h2eapps.com</a></p>
+        <p><a data-coffee href="https://buymeacoffee.com/h2eapps">If it helped: buy me a coffee</a></p>
+        <p class="mono muted more-from">More from h2eapps</p>
+        <div class="links small">
+          <a href="https://h2eapps.com" target="_blank" rel="noopener">h2eapps.com</a>
+          <a href="https://read-for-real.web.app" target="_blank" rel="noopener">Read for Real</a>
+          <a href="https://h2earts.com" target="_blank" rel="noopener">h2earts.com</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
