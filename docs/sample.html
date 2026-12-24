@@ -57,7 +57,8 @@
 }
 @media print {
   html,body {background:white!important}
-  .letter {width:8.5in; height:11in; min-height:0; margin:0; padding:62px 72px 50px; box-shadow:none; overflow:hidden; break-after:avoid}
+  /* Shorter than the sheet on purpose: Safari sets the text a little larger, and a full 11in ran onto a second page. */
+  .letter {width:auto; max-width:none; min-height:9.6in; margin:0; padding:44px 72px 0; box-shadow:none; break-after:avoid}
 }
 </style>
 </head>

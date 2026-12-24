@@ -157,6 +157,21 @@ check("a line that can't be read is shown, not dropped", () => {
   same(d.parseSync("constructor + · a").orphans, ["constructor + · a"]);
 });
 
+const save = html.match(/async function flushSingle\(\)[\s\S]*?(?=\nasync function loadAll)/);
+assert.ok(save, "the save functions are missing from package/dashboard.html");
+for (const single of [false, true]) {
+  const box = vm.runInNewContext(`var files={'symptoms.md':'old'}, singleFile=${single}, singleLead='', broken=true, saved=null;
+    function buildSingle(f){ return f['symptoms.md']; } function today(){ return ''; } function toast(){}
+    var dir={getFileHandle:async function(){ return {createWritable:async function(){ if(broken) throw new Error('no');
+      return {write:async function(t){ saved=t; }, close:async function(){}}; }}; }};
+    ${save[0]}
+    ;({run:async function(){ var failed=false; try{ await write('symptoms.md','new',true); }catch(e){ failed=true; }
+      var kept=files['symptoms.md']; broken=false; await write('symptoms.md','new',true);
+      return [failed, kept, saved, files['symptoms.md']]; }})`);
+  const got = await box.run();
+  check(`a save that fails can be tried again, ${single ? "one file" : "seven files"}`, () => same(got, [true, "old", "new", "new"]));
+}
+
 const marked = (text, names = "") => d.scrubDetect(text, names).map((r) => [r.t, text.slice(r.s, r.e)]);
 
 check("the text cleanup marks eight planted identifiers, not the clinician", () => {
