@@ -16,7 +16,7 @@ Files in this part: package/dashboard.html (1/5)
 <!-- Defense-in-depth: this file never talks to the network. The CSP blocks any external
      fetch/script/beacon, so even if crafted text slipped past the textContent rendering
      it could not exfiltrate the record folder. Inline script/style are self-contained here;
-     data:/blob: images are the censor tool's own local pixels.
+     data:/blob: images are the redaction tool's own local pixels.
      frame-ancestors is omitted: a meta CSP ignores it, and the console warns. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'">
 <title>Advolog · Dashboard</title>
@@ -108,7 +108,7 @@ Files in this part: package/dashboard.html (1/5)
 
   <div class="tabs" role="tablist" data-anchor="tabs">
     <button class="tab" role="tab" data-v="board" aria-selected="true">Dashboard</button>
-    <button class="tab" role="tab" data-v="censor" aria-selected="false">Redact an image</button>
+    <button class="tab" role="tab" data-v="redact" aria-selected="false">Redact an image</button>
     <button class="tab" role="tab" data-v="scrub" aria-selected="false">Clean up text</button>
     <button class="tab" role="tab" data-v="help" aria-selected="false">Help</button>
   </div>

@@ -522,13 +522,7 @@ def check_why(errors: list[str]) -> None:
 
 # Pages whose title, description and share tags are still to be written. The
 # stage that writes a page removes it from this list.
-HEAD_PENDING = [
-    "agents.html",
-    "censor.html",
-    "form.html",
-    "guides.html",
-    "start.html",
-]
+HEAD_PENDING: list[str] = []
 
 
 def check_head_tags(errors: list[str]) -> None:

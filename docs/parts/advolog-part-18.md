@@ -5,7 +5,7 @@ Files in this part: package/dashboard.html (5/5)
   copyText(out,"Clean version copied. The original text didn't change.");
 };
 
-/* @anchor: censor, client-side visual redaction + rename; independent of folder access */
+/* @anchor: redact, client-side visual redaction + rename; independent of folder access */
 var cv=$('cv'), cx=cv.getContext('2d'), img=null, rects=[], drag=null, base=null;
 $('cfile').onchange=function(){ var f=this.files[0]; if(!f) return;
   var u=URL.createObjectURL(f); img=new Image();

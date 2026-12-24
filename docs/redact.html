@@ -1,9 +1,8 @@
 <!doctype html>
-<!-- Advolog — standalone visual censor (site tool; ported as-is from the
-     package dashboard's verified implementation — Heela's irreversibility audit:
+<!-- Advolog, the standalone redaction tool. The same code as in the package dashboard:
      rectangles are painted opaque onto the pixel grid and the download is a fresh
-     flattened PNG; no layers, no history, no carried metadata incl. EXIF/GPS.
-     Fully client-side; no network; the original file is never modified. -->
+     flattened PNG, with no layers, no history and no carried metadata (EXIF, GPS).
+     It runs in the page, with no network, and the original file is never modified. -->
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
@@ -11,21 +10,25 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="canonical" href="https://advolog-en.h2eapps.com/censor.html">
+<link rel="canonical" href="https://advolog-en.h2eapps.com/redact.html">
+<title>Redaction tool</title>
+<meta name="description" content="Black out names and numbers on a photo or scan before you upload it. It runs in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Advolog">
-<meta property="og:title" content="Document censor, Advolog">
-<meta property="og:description" content="A free, open toolkit that turns months of coping into one page your doctor can read, inside the AI you already use.">
-<meta property="og:url" content="https://advolog-en.h2eapps.com/censor.html">
-<meta property="og:image" content="https://advolog-en.h2eapps.com/assets/og-image.png">
-<meta property="og:image:width" content="2400">
-<meta property="og:image:height" content="1260">
+<meta property="og:title" content="Redaction tool">
+<meta property="og:description" content="Black out names and numbers on a photo or scan before you upload it. It runs in your browser.">
+<meta property="og:url" content="https://advolog-en.h2eapps.com/redact.html">
+<meta property="og:image" content="https://advolog-en.h2eapps.com/assets/og-advolog-en.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The words &quot;What do you want to ask your doctor?&quot; beside a small figure in a terracotta coat holding one page.">
 <meta property="og:locale" content="en_US">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Document censor, Advolog">
-<meta name="twitter:description" content="A free, open toolkit that turns months of coping into one page your doctor can read, inside the AI you already use.">
-<meta name="twitter:image" content="https://advolog-en.h2eapps.com/assets/og-image.png">
-<title>Document censor, Advolog</title>
+<meta name="twitter:title" content="Redaction tool">
+<meta name="twitter:description" content="Black out names and numbers on a photo or scan before you upload it. It runs in your browser.">
+<meta name="twitter:image" content="https://advolog-en.h2eapps.com/assets/og-advolog-en.png">
+<meta name="twitter:image:alt" content="The words &quot;What do you want to ask your doctor?&quot; beside a small figure in a terracotta coat holding one page.">
 <link rel="stylesheet" href="assets/site.css">
 <script src="assets/site.js"></script>
 <link rel="stylesheet" href="assets/field-guide.css">
@@ -34,7 +37,6 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-
 <header class="topbar">
   <div class="inner">
     <a class="brand" href="index.html" dir="ltr"><img src="assets/brand/mark.svg" alt="" width="33" height="33">Advolog</a>
@@ -65,34 +67,33 @@
     </div>
   </div>
 </header>
-
-<main id="main" class="wrap utility censor">
+<main id="main" class="wrap utility redact">
 <div class="task-lead"><div>
-  <h1>Visual censor, before anyone sees</h1>
+  <h1>Redaction tool</h1>
   <p class="lead">
-    Load a photo of a document, black out what must not leave, rename the file, and download a clean copy. Everything happens here, on your machine; the original file is untouched, and nothing is sent anywhere. Upload the clean copy to the conversation, not the original.
+    Black out names and numbers on a photo or scan before you upload it. Everything happens here, on your own device. The original file is untouched, and nothing is sent anywhere.
   </p></div><svg aria-hidden="true" focusable="false" class="object" viewBox="0 0 96 72"><use href="assets/guide-art.svg#art-crop"/></svg></div>
   <p class="muted">
-    Works with images (a photo or a screenshot). PDF files, not in this version: photograph or screenshot the page instead, which works fine.
+    It works with images: a photo or a screenshot. It doesn't open PDFs, so take a screenshot of the page instead.
   </p>
 
   <div class="panel">
     <input type="file" id="cfile" accept="image/*" aria-label="Choose an image file">
     <div id="carea" hidden>
       <p class="hint">
-        Drag a rectangle over each area to black out (name, ID, file number, barcode). The redaction is burned into the copy and cannot be removed from the downloaded file.
+        Drag a rectangle over each area to black out: name, date of birth, Social Security number, member ID, record number, barcode. The black is part of the copy and can't be removed from the downloaded file.
       </p>
       <div id="cwrap"><canvas id="cv"></canvas></div>
       <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; align-items:center">
         <button class="btn line" id="undoBtn" type="button">Undo last rectangle</button>
         <input type="text" id="rename" style="max-width:280px" aria-label="File name to save">
-        <button class="btn" id="dlBtn" type="button">Download the clean copy</button>
+        <button class="btn ink" id="dlBtn" type="button">Download the clean copy</button>
       </div>
     </div>
   </div>
 
   <div class="notice" style="margin-top:18px">
-    <b>Boundaries, honestly:</b> the redaction covers what you marked. It does not know what you forgot to mark, and whatever stays visible can still be inferred. A final human look before uploading is always the real protection. The original stays on your disk. Make sure you upload the copy, not the original.
+    <b>What it can't do.</b> It covers what you marked. It does not know what you forgot to mark, and whatever stays visible can still be inferred. A final human look before uploading is always the real protection. The original stays where it was. Make sure you upload the copy.
   </div>
 </main>
 
@@ -121,7 +122,7 @@ These are US numbers. Anywhere else, call your local emergency number.
           <a href="gallery.html">Examples</a>
           <a href="why.html">Why</a>
           <a href="guides.html">Setup guides</a>
-          <a href="censor.html">Redaction tool</a>
+          <a href="redact.html">Redaction tool</a>
           <a href="about.html">About</a>
           <a data-repo="/blob/main/CONTRIBUTING.md" href="https://github.com/heelago/advolog-en/blob/main/CONTRIBUTING.md">Contribute</a>
         </div>
@@ -139,14 +140,13 @@ These are US numbers. Anywhere else, call your local emergency number.
 </footer>
 
 <div id="toast" role="status" aria-live="polite"></div>
-
 <script>
-/* Ported as-is from package/dashboard.html @anchor: censor (behavior identical;
+/* Ported as-is from package/dashboard.html @anchor: redact (behavior identical;
    labels aside). Burn = opaque fillRect onto the pixel grid; download = fresh
    flattened PNG via toDataURL, no layers, no metadata carried from the source. */
 (function(){
   function $(id){ return document.getElementById(id); }
-  function today(){ var d=new Date(); return d.getDate()+'-'+(d.getMonth()+1)+'-'+d.getFullYear(); }
+  function today(){ var d=new Date(), p=function(n){ return (n<10?'0':'')+n; }; return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate()); }
   var cv=$('cv'), cx=cv.getContext('2d'), img=null, rects=[], drag=null, base=null;
   $('cfile').onchange=function(){ var f=this.files[0]; if(!f) return;
     var u=URL.createObjectURL(f); img=new Image();
@@ -156,7 +156,7 @@ These are US numbers. Anywhere else, call your local emergency number.
       cv.width=img.width; cv.height=img.height;
       cx.drawImage(img,0,0,cv.width,cv.height); base=cx.getImageData(0,0,cv.width,cv.height);
       rects=[]; $('carea').hidden=false;
-      $('rename').value='censored-document-'+today()+'.png';
+      $('rename').value='redacted-document-'+today()+'.png';
       URL.revokeObjectURL(u); };
     img.src=u; };
   function pos(ev){ var r=cv.getBoundingClientRect(), p=ev.touches?ev.touches[0]:ev;
@@ -175,12 +175,12 @@ These are US numbers. Anywhere else, call your local emergency number.
   $('undoBtn').onclick=function(){ rects.pop(); redraw(); };
   $('dlBtn').onclick=function(){ if(!base) return;
     redraw(); /* burn: current canvas already has solid rects */
-    var fallback='censored.png';
+    var fallback='redacted.png';
     var name=($('rename').value||fallback).replace(/[\\/:*?"<>|]/g,'-');
     if(!/\.png$/i.test(name)) name+='.png';
     var a=document.createElement('a'); a.href=cv.toDataURL('image/png'); a.download=name; a.click();
     var t=$('toast');
-    t.textContent='The clean copy downloaded. The original is untouched, and is not what you upload.';
+    t.textContent='The clean copy downloaded. Upload the copy, not the original.';
     t.style.opacity='1'; setTimeout(function(){t.style.opacity='0';},3200);
   };
 })();

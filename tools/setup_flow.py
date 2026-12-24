@@ -31,7 +31,7 @@ EXPRESS_LANE = True
 # Off: one skippable training step for everyone, with no menu.
 PRIVACY_MENU = True
 
-# Recordings: two silent screen recordings on docs/start.html. On, with no
+# Recordings: two silent screen recordings on docs/guides.html. On, with no
 # media files yet, leaves an empty slot and changes nothing a reader sees.
 # A figure appears only when both files for a product exist and its date is set.
 RECORDINGS = True
@@ -96,22 +96,11 @@ def _pair(he: str, en: str) -> str:
 # Both questions: copy that counts the questions after the yes
 # ---------------------------------------------------------------------------
 
-def _get_intro() -> str:
-    en_mid = _pick(
-        "Then you are asked how much to share, and where to start.",
-        "Then you are asked how much to share.",
-        "Then you are asked where to start.",
-        "",
-    )
-    en = f"A new chat in Claude or ChatGPT. You answer yes, and the assistant reads the public package. {en_mid}".strip()
-    return _pair("", en)
-
-
 def _start_questions_en() -> str:
     return _pick(
-        "Then you are asked how much to share, and where to start.",
-        "Then you are asked how much to share.",
-        "Then you are asked where to start.",
+        "Then it asks how much you want to share and where you'd like to start.",
+        "Then it asks how much you want to share.",
+        "Then it asks where you'd like to start.",
         "",
     )
 
@@ -139,34 +128,22 @@ def _matrix_en() -> str:
 
 
 # ---------------------------------------------------------------------------
-# Privacy menu
-# ---------------------------------------------------------------------------
-
-def _start_privacy() -> str:
-    if PRIVACY_MENU:
-        en = (
-            "You can share almost nothing, or symptoms and notes, or results and letters too. "
-            "You can skip it. If your screen looks different, your screen decides."
-        )
-    else:
-        en = (
-            "Before health details: you can turn off training on chats, and cover names and "
-            "ID numbers before an upload. You can skip it. If your screen looks different, your screen decides."
-        )
-    return f"\n<li>{_pair('', en)}</li>\n"
-
-
-# ---------------------------------------------------------------------------
 # Express lane
 # ---------------------------------------------------------------------------
 
 def _start_path() -> str:
     if not EXPRESS_LANE:
-        return ""
-    en = (
-        "You can start here in the chat or in a project, and move to a project later."
-    )
-    return f"\n<li>{_pair('', en)}</li>\n"
+        en = (
+            "Your assistant can walk you through a project, one step per message, for ongoing use. "
+            "There's nothing to install."
+        )
+    else:
+        en = (
+            "You can start right in that chat, which is the quick way when a visit is close. "
+            "Or your assistant can walk you through a project, one step per message, for ongoing use. "
+            "Either way there's nothing to install."
+        )
+    return _pair("", en)
 
 
 def _guides_en() -> str:
@@ -257,7 +234,7 @@ def _recording(root: Path, product: str) -> str:
 def _recordings_link(root: Path) -> str:
     if not any(recording_ready(root, p) for p in RECORDING_FILES):
         return ""
-    return " A short video of the clicks is on the first ten minutes page."
+    return ' <a href="guides.html">The setup guides</a> have a short video of the clicks.'
 
 
 # ---------------------------------------------------------------------------
@@ -266,16 +243,13 @@ def blocks(root: Path) -> dict[str, str]:
     """Region name -> body, for <!-- switch:NAME --> ... <!-- /switch:NAME -->."""
     return {
         # both questions
-        "flow-get-intro": _get_intro(),
         "flow-start-questions-en": _start_questions_en(),
         "flow-package-readme-en": _package_readme_en(),
         "flow-setup-claude-en": _setup_claude_en(),
         "flow-matrix-en": _matrix_en(),
-        # privacy menu
-        "privacy-start": _start_privacy(),
         # express lane
         "express-start": _start_path(),
-        "express-faq-en": "You can start in that same chat, with no project. " if EXPRESS_LANE else "",
+        "express-faq-en": "You can start in that same chat, with no project." if EXPRESS_LANE else "",
         "express-guides-en": _guides_en(),
         "express-rule": EXPRESS_RULE_ON if EXPRESS_LANE else EXPRESS_RULE_OFF,
         # start buttons
