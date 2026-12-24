@@ -23,7 +23,6 @@ main :is(.intro,.family,.dark) :focus-visible {outline:3px solid #ffcb9e; outlin
 .begin .go:hover {background:#ffcc9f}
 .begin .browse {border:1px solid #c9a587; color:#fffbef}
 .begin .browse:hover {background:#ffffff1a}
-:lang(he) :is(.go,.turn) svg {transform:scaleX(-1)}
 .essentials {gap:0; margin-top:14px}
 .essentials a {padding-block:5px; font-weight:500; font-size:15px; color:#f9dcc1; text-underline-offset:4px; text-decoration-color:#bc906e}
 .essentials a+a {margin-inline-start:14px}

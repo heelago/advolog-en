@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://advolog.h2eapps.com/sitemap.xml
+Sitemap: https://advolog-en.h2eapps.com/sitemap.xml

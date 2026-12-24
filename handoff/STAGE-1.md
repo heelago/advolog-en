@@ -20,57 +20,44 @@
 
 **Checks added**: `check_no_hebrew`, `check_addresses`, `check_upstream_identical` (the unchanged files in plan section 6), and `--release`.
 
+## 1B. Site files
+
+**Done**
+- All ten pages, `site.js`, `gallery.js` and `gallery-data.js` hold English only. The pages were cut with a one-off script built on an HTML parser, now deleted. No page has an element with class `he` or `en`.
+- Language toggle, stored language choice and visit counter removed. The privacy sentence about the counter stays for stage 7.
+- Addresses set to this edition's with `set_address.py`, in the pages, `site.js`, `robots.txt` and `sitemap.xml`.
+- Copy buttons use `data-copy="#id"` everywhere. The two-language button scripts are gone.
+- Gallery fields are `title`, `when`, `prompts`, `exchange`, `limit`. Openers, labels and interface lines are plain strings. Still 35 cases and 14 situations. The file has no Hebrew left, so it is off the pending list already.
+
+**Touched beyond the 1B list**
+- `site.css`, `gallery.css`, `home.css`, `navigation.css`: rules keyed on the old language attribute now use `html[lang="en"]`, and right-to-left rules are gone.
+- `check.py`: new gallery field names. `index.html` embeds `core.md`, which is pending, so that one block is skipped while it matches the core word for word. It counts again when the core leaves the list.
+- `og-card.html`: words in English. The picture `og-advolog-2.png` was not rendered again and is still Hebrew (stage 9).
+
+**English that changed or was added, because only Hebrew stood there**
+- Image descriptions on Home and Guides, the sample update block on Guides, and the search placeholder. The sample block uses the proposed fixed lines, so stage 2 should compare it if those change.
+- Social tags repeat each page's own title and description. Guides, Form and the redaction page had no English description, so they use the existing English line from `marketing/copy.md`. Stage 7 replaces all of them.
+- Home: one Copy button instead of two. The training opt-out line now comes from the `facts:privacy-home` block, so its date and last words differ slightly. The sentence linking to the transcript folder is gone with the folder.
+- Form: the Hebrew choice under "Working language" is gone, so one choice is left. Stage 7 may drop the question.
+
+**Checked**
+- Every page compared with the old English view at 1280 px and 390 px: same words apart from the lines above, same layout, no sideways scroll, no script errors.
+- One visible difference: on Why, section 4, the two bar labels now show. A style rule hid them behind the bars in the old English view.
+- Every copy button, the gallery search and filter, the larger-text button, the form and the redaction download were clicked once in a headless browser.
+- `flow_states.py`: all seven states pass.
+
 **For later stages**
-- `docs/*.html` are not changed. `build.py` rewrites their marked blocks each time it runs, so 1B should commit that result with its own changes. Before that build the check shows 76 lines, all under `docs/`.
-- 1B: run `set_address.py` twice, from the Hebrew host and repository to this edition's, then build. It also covers `docs/robots.txt`, `docs/sitemap.xml` and `site.js`. `docs/assets/og-card.html` still has Hebrew and is on no pending list, so 1B must clear or list it until stage 9.
-- 1B: `check_gallery` now asks only for the English fields, still under their `_en` names.
-- 1B: `flow_states.py` fails in all seven states until the pages are done. In each one the only failures name files under `docs/`.
-- Stage 2: the fixed lines, the seven record titles and the two voice phrases are in `check.py` in their proposed English. Each check starts when its file leaves `HEBREW_PENDING`. Until then nothing guards the Hebrew forms.
+- Israeli content, day.month dates, "she" and backward arrows are as they were. So is the question "Why is the interface Hebrew but the engine English?" on Home, and "ask for Hebrew" on Start (stage 7).
+- Dashboard pictures and the share card still show Hebrew (stage 9). Hebrew font files are still in `docs/assets/fonts/`.
 - Nine skills are pending, not six: the six "edit (strings)" ones plus `bridge`, `paperwork` and `research`.
+- Stage 2: the fixed lines, the seven record titles and the two voice phrases are in `check.py` in their proposed English. Each check starts when its file leaves `HEBREW_PENDING`. Until then nothing guards the Hebrew forms.
 - Generated copies of pending files hold Hebrew too. They print one `pending:` line and count again once no `package/` file is pending.
 - Stage 5: `setup-claude.md` still says "The Hebrew block is the first button on the site." The support matrix still describes 2.1.0. The setup block is 9,758 of 10,000 characters.
 - `marketing/` still has Hebrew. The plan does not put it in the Hebrew scan.
 
-**Check output after `python3 tools/build.py`**
+**Check output, last lines**
 
 ```
-38 check(s) failed:
-  - Hebrew in docs/agents.html on 53 line(s), first at line 8
-  - Hebrew in docs/assets/gallery.js on 7 line(s), first at line 79
-  - Hebrew in docs/assets/og-card.html on 3 line(s), first at line 6
-  - Hebrew in docs/assets/site.js on 8 line(s), first at line 34
-  - Hebrew in docs/censor.html on 37 line(s), first at line 17
-  - Hebrew in docs/doctors.html on 30 line(s), first at line 8
-  - Hebrew in docs/form.html on 68 line(s), first at line 19
-  - Hebrew in docs/gallery.html on 69 line(s), first at line 8
-  - Hebrew in docs/guides.html on 211 line(s), first at line 18
-  - Hebrew in docs/index.html on 364 line(s), first at line 9
-  - Hebrew in docs/privacy.html on 60 line(s), first at line 8
-  - Hebrew in docs/start.html on 156 line(s), first at line 8
-  - Hebrew in docs/why.html on 105 line(s), first at line 8
-  - address in docs/agents.html is not the one in tools/edition.py: advolog.h2eapps.com (1 time(s))
-  - address in docs/agents.html is not the one in tools/edition.py: heelago/Advolog (1 time(s))
-  - address in docs/assets/og-card.html is not the one in tools/edition.py: advolog.h2eapps.com (1 time(s))
-  - address in docs/assets/site.js is not the one in tools/edition.py: heelago/Advolog (1 time(s))
-  - address in docs/censor.html is not the one in tools/edition.py: advolog.h2eapps.com (4 time(s))
-  - address in docs/doctors.html is not the one in tools/edition.py: advolog.h2eapps.com (1 time(s))
-  - address in docs/form.html is not the one in tools/edition.py: advolog.h2eapps.com (4 time(s))
-  - address in docs/gallery.html is not the one in tools/edition.py: advolog.h2eapps.com (4 time(s))
-  - address in docs/gallery.html is not the one in tools/edition.py: heelago/Advolog (2 time(s))
-  - address in docs/guides.html is not the one in tools/edition.py: advolog.h2eapps.com (4 time(s))
-  - address in docs/index.html is not the one in tools/edition.py: advolog.h2eapps.com (4 time(s))
-  - address in docs/index.html is not the one in tools/edition.py: heelago/Advolog (6 time(s))
-  - address in docs/privacy.html is not the one in tools/edition.py: advolog.h2eapps.com (1 time(s))
-  - address in docs/robots.txt is not the one in tools/edition.py: advolog.h2eapps.com (1 time(s))
-  - address in docs/sitemap.xml is not the one in tools/edition.py: advolog.h2eapps.com (10 time(s))
-  - address in docs/start.html is not the one in tools/edition.py: advolog.h2eapps.com (4 time(s))
-  - address in docs/start.html is not the one in tools/edition.py: heelago/Advolog (8 time(s))
-  - address in docs/why.html is not the one in tools/edition.py: advolog.h2eapps.com (1 time(s))
-  - address in docs/why.html is not the one in tools/edition.py: heelago/Advolog (1 time(s))
-  - dead link in docs/index.html: demo-run/transcript-he.md
-  - dead link in docs/index.html: demo-run-en/transcript-en.md
-  - unknown switch region in docs/index.html: recordings-link-he
-  - unknown switch region in docs/index.html: express-faq-he
-  - unknown switch region in docs/start.html: flow-start-questions-he
-  - unknown switch region in docs/guides.html: express-guides-he
+pending: 38 generated file(s) copy Hebrew from the files above
+check.py: ok
 ```
