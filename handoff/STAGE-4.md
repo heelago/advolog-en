@@ -23,7 +23,8 @@
 - `marketing/us-facts-ledger.md`: rows N3 to N7, for the parts named in `paperwork`.
 
 **For later stages**
-- The plan's search for Israeli terms still finds the ordinary word "exceptions": in the starter, in `us-system.md` and its copies, and in one line of `platform-facts.md`. None is about Israel.
+- The plan's search for Israeli terms still finds the ordinary word "exceptions": in the starter, and in `us-system.md` and its copies. Neither is about Israel.
+- Stage 5: `platform-facts.md` line 25 still says "health fund". It should say "insurer". The file is on that stage's list, so it was left.
 - Stage 6: `Filled at:` may appear on an item in the medications file. Nothing has to read it.
 - Stage 8: if a prompt on the Examples page changes, change the same phrase in `gallery.md`.
 - No conversation was run.

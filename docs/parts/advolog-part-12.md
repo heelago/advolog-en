@@ -1,4 +1,4 @@
-Part 12 of 24. Open this part when asking for a summary, a sweep, or a close.
+Part 12 of 25. Open this part when asking for a summary, a sweep, or a close.
 Files in this part: package/prompts/weekly-log.md, package/prompts/sweep.md, package/prompts/wrapup.md, package/prompts/freshness.md, package/prompts/gallery.md, package/prompts/capabilities.md
 
 ===== FILE package/prompts/weekly-log.md =====
