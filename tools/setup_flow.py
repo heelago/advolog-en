@@ -1,6 +1,6 @@
 """Setup-flow switches. Plain Python, no dependencies.
 
-The three switches below are on (4.12.2026). Flip one value here, then run
+The three switches below are on (Dec 4, 2026). Flip one value here, then run
 
     python3 tools/build.py
     python3 tools/check.py
@@ -35,7 +35,7 @@ PRIVACY_MENU = True
 # media files yet, leaves an empty slot and changes nothing a reader sees.
 # A figure appears only when both files for a product exist and its date is set.
 RECORDINGS = True
-RECORDED_ON = {"claude": "", "chatgpt": ""}  # e.g. "6.12.2026", set with the files
+RECORDED_ON = {"claude": "", "chatgpt": ""}  # e.g. "Dec 6, 2026", set with the files
 
 # Start buttons (?q= links), per surface: () or ("claude",) or ("claude", "chatgpt").
 # Only after a dated test of the link on that surface.
@@ -109,7 +109,7 @@ def _get_intro() -> str:
 
 def _start_questions_en() -> str:
     return _pick(
-        "Then she asks how much to share and where to start.",
+        "Then you are asked how much to share, and where to start.",
         "Then you are asked how much to share.",
         "Then you are asked where to start.",
         "",
@@ -118,7 +118,7 @@ def _start_questions_en() -> str:
 
 def _package_readme_en() -> str:
     return _pick(
-        "Then she asks how much to share and where to start.",
+        "Then you are asked how much to share, and where to start.",
         "Then you are asked how much to share.",
         "Then you are asked where to start.",
         "",
@@ -150,8 +150,8 @@ def _start_privacy() -> str:
         )
     else:
         en = (
-            "Before health details: you can turn off training on chats, and crop the ID number "
-            "before an upload. You can skip it. If your screen looks different, your screen decides."
+            "Before health details: you can turn off training on chats, and cover names and "
+            "ID numbers before an upload. You can skip it. If your screen looks different, your screen decides."
         )
     return f"\n<li>{_pair('', en)}</li>\n"
 
