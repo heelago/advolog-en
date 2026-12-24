@@ -1,6 +1,5 @@
-חלק 8 מתוך 30. פותחים את החלק הזה כשמבקשים מקור פומבי, כשיש תרופה חדשה או כשבודקים שילוב של תרופות.
-Open this part when asking for a public source, about a new medicine, or to check a combination of medicines.
-הקבצים בחלק הזה: package/skills/research/SKILL.md
+Part 8 of 23. Open this part when asking for a public source, about a new medicine, or to check a combination of medicines.
+Files in this part: package/skills/research/SKILL.md
 
 ===== FILE package/skills/research/SKILL.md =====
 ---
@@ -78,4 +77,4 @@ This version does not list treatment options from a guideline. If they ask which
 ===== END package/skills/research/SKILL.md =====
 
 ===== END PART 08 =====
-החלק הבא: advolog-part-09.md
+Next part: advolog-part-09.md

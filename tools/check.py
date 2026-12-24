@@ -2,21 +2,26 @@
 """Release checks for Advolog. Plain Python, no dependencies.
 
     python3 tools/check.py
+    python3 tools/check.py --release
 
-Fails on em dashes in patient-facing copy, a Hebrew/English span mismatch,
-a drifted fixed string, a model name outside platform-facts.md, a dead
-internal link, a 1.1 unit with no coverage row, or a generated file that
-does not match tools/build.py. The Instructions paste must stay within
-Heela's 7,000-character cap. A statistic on docs/why.html must have a
-row in marketing/sources.md. A graphic that uses D33 or D34 must say
-on its face that the wait is for the doctor the patient chose.
-why.html is optional until the graphics exist.
+Fails on em dashes in patient-facing copy, a Hebrew letter in a file that is
+not on the pending list, an address that is not the one in tools/edition.py,
+a drifted fixed string, a file that must stay identical to the Hebrew edition
+and does not, a model name outside platform-facts.md, a dead internal link,
+or a generated file that does not match tools/build.py. The Instructions
+paste must stay within Heela's 7,000-character cap. A statistic on
+docs/why.html must have a row in marketing/sources.md. A graphic that uses
+D33 or D34 must say on its face that the wait is for the doctor the patient
+chose. why.html is optional until the graphics exist.
 
 The setup prompt is checked in every switch state from tools/setup_flow.py:
-each block, and the test draft, stays under 10,000 characters and keeps its
+the block, and the test draft, stays under 10,000 characters and keeps its
 required lines. The Start-button launcher must fit a ?q= link. Switch regions
 must match what the build writes. Recordings need both files and a date.
 Agent setup text must keep the new-folder extraction rule.
+
+--release also needs an empty pending list, no unfilled slot or variable mark
+in docs/ or package/, a confirmed address and no handoff/ folder.
 """
 
 from __future__ import annotations
@@ -35,6 +40,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 import build  # noqa: E402
+import edition  # noqa: E402
+import set_address  # noqa: E402
 import setup_flow  # noqa: E402
 
 EM = "\u2014"
@@ -44,85 +51,64 @@ MODEL_RE = re.compile(
     re.IGNORECASE,
 )
 
-# 1.1 inventory. A row in tests/coverage.md must contain the id.
-REQUIRED_COVERAGE = [
-    "unit:interview",
-    "unit:capture",
-    "unit:reconstruction",
-    "unit:check-in",
-    "unit:event-logger",
-    "unit:research",
-    "unit:questions",
-    "unit:prep-sheet",
-    "unit:interval-summary",
-    "unit:debrief",
-    "unit:paperwork",
-    "unit:bridge",
-    "unit:express-prep",
-    "unit:regimen-chart",
-    "unit:catch-up",
-    "unit:handoff",
-    "twin:capabilities",
-    "twin:sweep",
-    "twin:freshness",
-    "twin:wrapup",
-    "string:tier-labels",
-    "string:framing",
-    "string:source-line",
-    "string:handoff-why",
-    "string:sync-block",
-    "string:allergy-line",
-    "string:record-headers",
-    "string:canon-trap",
-    "string:canon-distress",
-    "gate:pre-share",
-    "gate:alias",
-    "gate:identifier-strip",
-    "gate:id-number",
-    "gate:caregiver-consent",
-    "gate:anecdote-toggle",
-    "gate:provenance-naming",
-    "gate:urgent-cadence",
-    "gate:capture-weave",
-    "gate:paywall",
-    "gate:never-transmit",
-    "gate:decline",
-    "gate:no-internal-labels",
-    "tool:dashboard-sync",
-    "tool:dashboard-censor",
-    "tool:dashboard-scrub",
-    "tool:dashboard-backup",
-    "tool:site-censor",
-    "tool:site-form",
-    "tool:starter",
+HEBREW_RE = re.compile("[\u0590-\u05ff]")
+
+# Files that still hold Hebrew until their own stage rewrites them. The stage
+# removes its files from this list. A name that ends with / covers a folder.
+# Checks on English wording that a pending file does not have yet start by
+# themselves when the file leaves the list.
+HEBREW_PENDING = [
+    "package/core.md",
+    "package/references/israel-system.md",
+    "package/references/records.md",
+    "package/references/report-templates.md",
+    "package/references/voice-canon.md",
+    "package/skills/bridge/SKILL.md",
+    "package/skills/capture/SKILL.md",
+    "package/skills/continuity/SKILL.md",
+    "package/skills/log/SKILL.md",
+    "package/skills/onboarding/SKILL.md",
+    "package/skills/paperwork/SKILL.md",
+    "package/skills/prep/SKILL.md",
+    "package/skills/questions/SKILL.md",
+    "package/skills/research/SKILL.md",
+    "package/dashboard.html",
+    "package/setup/dashboard-guide.md",
+    "package/setup/platform-facts.md",
+    "package/prompts/gallery.md",
+    "docs/assets/gallery-data.js",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    ".github/",
 ]
 
+# Whole files that stay byte for byte as they are in the Hebrew edition, at the
+# tag in tools/edition.py. SHA-256 of each.
+UPSTREAM_IDENTICAL = {
+    "package/skills/debrief/SKILL.md": "a6477337acc3d18dabd432b6f04609e40a95170dd01d382b42c4ae18515e52cb",
+    "package/skills/summary/SKILL.md": "aad7551d9ee15f5bc0b3c4d682e56d1894c4e3e3e5eaffa80f8bfce51d353ca3",
+    "package/prompts/sweep.md": "a1eb22dcdf58a5f27a1d33187b29ef8b21f6c484dca002331891dc6d0999bafb",
+    "package/prompts/freshness.md": "00253c9ccf49646276bcaf6a92773797d2fbd06aaba82cbc8540f4017b2f6301",
+    "package/prompts/wrapup.md": "91b008112a65a8ed4ebac20036ae758facc87cefa35509ff82e07605030bc991",
+    "package/prompts/weekly-log.md": "28e3d73323bc9ad6d9cff3a0f26cfc317499f28cb833543b434e27fae02e96ac",
+    "LICENSE": "2791a20908cc5104ca3c500352a50fb98cdad17f3007ad90838063e03ef10005",
+    "package/LICENSE": "2791a20908cc5104ca3c500352a50fb98cdad17f3007ad90838063e03ef10005",
+}
+
+# Checked once report-templates.md leaves HEBREW_PENDING.
 FIXED_STRINGS = [
-    "מקורות רשמיים",
-    "פרסומים מדעיים",
-    "דיווחי מטופלים",
-    "המסמך הזה נועד לתמוך בשיחה עם הצוות המטפל, לא להחליף אותה ולא להוביל לפעולה בעצמו.",
-    "המקור קיים ואמר זאת נכון ל־[תאריך]. אין בכך קביעה שהדבר נכון רפואית.",
-    "שום דבר לא הולך לאיבוד, כי הרשומות שלך בקבצים ולא בשיחה.",
-    "◇ עדכון מהשיחה · DD.MM.YYYY",
-    "אלרגיות:",
-    # Old forms, declared equivalent, must remain in the file.
-    "המסמך הזה נועד לתמוך בשיחה עם הצוות המטפל — לא להחליף אותה ולא להוביל לפעולה בעצמו.",
-    "אין בכך קביעה שהדבר נכון רפואית.",
+    "Official sources",
+    "Scientific publications",
+    "Patient reports",
+    "This document is meant to support a conversation with the care team, not to replace it and not to prompt any action by itself.",
+    "The source exists and said this as of [date]. That is not a statement that it is medically correct.",
+    "Nothing is lost, because your records are in your files and not in the chat.",
+    "\u25c7 Update from the chat \u00b7 YYYY-MM-DD",
+    "Allergies:",
 ]
 
-# Patient-facing surfaces. Contributor history and published demo transcripts
-# are excluded on purpose; see tests/README.md.
-GROK_FILES = [
-    ROOT / "package/setup/setup-grok.md",
-    ROOT / "grok-template/description.md",
-    ROOT / "grok-template/instructions.md",
-    ROOT / "grok-template/getting-started/SKILL.md",
-    ROOT / "tests/grok-template-import.md",
-]
-
+# Patient-facing surfaces. Contributor history is excluded on purpose.
 SCAN_DIRS = [
-    ROOT / "grok-template",
     ROOT / "package" / "skills",
     ROOT / "package" / "references",
     ROOT / "package" / "prompts",
@@ -133,7 +119,6 @@ SCAN_DIRS = [
     ROOT / "marketing",
 ]
 SCAN_FILES = [
-    *GROK_FILES,
     ROOT / "package" / "core.md",
     ROOT / "package" / "README.md",
     ROOT / "package" / "CLAUDE.md",
@@ -141,11 +126,8 @@ SCAN_FILES = [
     ROOT / "package" / "advolog-chatgpt-bundle.md",
     ROOT / "package" / "dashboard.html",
     ROOT / "README.md",
-    ROOT / "README.en.md",
 ]
 SCAN_DOCS_HTML = list((ROOT / "docs").glob("*.html"))
-
-SKIP_NAME_PARTS = {"demo-run", "demo-run-en"}
 
 
 def strip_html_comments(text: str) -> str:
@@ -180,8 +162,6 @@ def iter_scan_files() -> list[Path]:
     for path in found:
         if path in seen:
             continue
-        if any(part in SKIP_NAME_PARTS for part in path.parts):
-            continue
         seen.add(path)
         uniq.append(path)
     return uniq
@@ -202,9 +182,6 @@ def check_emdashes(errors: list[str]) -> None:
 
 
 def check_grok_files(errors: list[str]) -> None:
-    for path in GROK_FILES:
-        if not path.is_file():
-            errors.append(f"missing Grok file: {path.relative_to(ROOT)}")
     for path in ROOT.rglob("*"):
         if path.suffix.lower() not in {".md", ".html", ".txt", ".js", ".json", ".yaml", ".yml"}:
             continue
@@ -214,26 +191,104 @@ def check_grok_files(errors: list[str]) -> None:
             errors.append(f"undocumented Grok template link in {path.relative_to(ROOT)}")
 
 
-def check_spans(errors: list[str]) -> None:
-    for path in SCAN_DOCS_HTML:
+def is_pending(rel: str) -> bool:
+    return any(rel == row or (row.endswith("/") and rel.startswith(row)) for row in HEBREW_PENDING)
+
+
+def _edition_files() -> list[Path]:
+    """Text files of this edition: package, docs, tools, .github and the root."""
+    return [
+        path for path in set_address.address_files()
+        if path.relative_to(ROOT).parts[0] != "marketing"
+    ] + [ROOT / "tools" / "edition.py"]
+
+
+def check_no_hebrew(errors: list[str]) -> None:
+    """One language. A pending file prints a line and does not fail."""
+    generated = set(build.planned_outputs())
+    package_pending = any(row.startswith("package/") for row in HEBREW_PENDING)
+    copies = 0
+    for path in _edition_files():
+        rel = path.relative_to(ROOT).as_posix()
+        lines = [n for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1)
+                 if HEBREW_RE.search(line)]
+        if not lines:
+            continue
+        if is_pending(rel):
+            print(f"pending: {rel} has Hebrew on {len(lines)} line(s)")
+        elif rel in generated and package_pending:
+            # A copy of a pending source. The source has its own line.
+            copies += 1
+        else:
+            errors.append(f"Hebrew in {rel} on {len(lines)} line(s), first at line {lines[0]}")
+    if copies:
+        print(f"pending: {copies} generated file(s) copy Hebrew from the files above")
+
+
+HOST_RE = re.compile(r"(?<![\w.@-])(?:[a-z0-9-]+\.)+h2eapps\.com(?![\w-])")
+SLUG_RE = re.compile(r"(?:github|githubusercontent)\.com/(heelago/[A-Za-z0-9_-]+)")
+
+
+def check_addresses(errors: list[str]) -> None:
+    """One site address and one repository everywhere, both from tools/edition.py.
+    Allowed beside them: the h2eapps home page, the contact address, and a bare
+    link to the Hebrew edition from a page."""
+    for path in set_address.address_files():
+        rel = path.relative_to(ROOT).as_posix()
         text = path.read_text(encoding="utf-8")
-        he = len(re.findall(r'class="he"', text))
-        en = len(re.findall(r'class="en"', text))
-        if he != en:
-            errors.append(
-                f"he/en span mismatch in {path.relative_to(ROOT)}: he={he} en={en}"
-            )
+        wrong: dict[str, int] = {}
+        for pattern, group, right, upstream in (
+            (HOST_RE, 0, edition.SITE_HOST, edition.UPSTREAM["site"]),
+            (SLUG_RE, 1, edition.REPO_SLUG, edition.UPSTREAM["repo"]),
+        ):
+            for m in pattern.finditer(text):
+                found = m.group(group)
+                if found == right:
+                    continue
+                if found == upstream and edition.is_upstream_link(rel, text, m.end()):
+                    continue
+                wrong[found] = wrong.get(found, 0) + 1
+        for found, count in sorted(wrong.items()):
+            errors.append(f"address in {rel} is not the one in tools/edition.py: {found} ({count} time(s))")
+
+
+def check_upstream_identical(errors: list[str]) -> None:
+    for rel, digest in UPSTREAM_IDENTICAL.items():
+        path = ROOT / rel
+        if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            errors.append(f"{rel} differs from the Hebrew edition at {edition.UPSTREAM['tag']}")
+
+
+SLOT_MARKS = ("[HEELA:", "[BUILDER:", "{SITE_HOST}", "{VERSION}", "{REPO_URL}", "{CHECK_DATE}")
+
+
+def check_release(errors: list[str]) -> None:
+    """Only with --release."""
+    for rel in HEBREW_PENDING:
+        errors.append(f"release: still on the pending list: {rel}")
+    for path in set_address.address_files():
+        rel = path.relative_to(ROOT).as_posix()
+        if not rel.startswith(("docs/", "package/")):
+            continue
+        text = path.read_text(encoding="utf-8")
+        for mark in SLOT_MARKS:
+            if mark in text:
+                errors.append(f"release: {rel} still has {mark}")
+    if not edition.ADDRESS_CONFIRMED:
+        errors.append("release: ADDRESS_CONFIRMED in tools/edition.py is not True")
+    if (ROOT / "handoff").exists():
+        errors.append("release: handoff/ is still in the repository")
 
 
 def check_fixed_strings(errors: list[str]) -> None:
-    text = (ROOT / "package" / "references" / "report-templates.md").read_text(
-        encoding="utf-8"
-    )
-    for s in FIXED_STRINGS:
-        if s not in text:
-            errors.append(f"fixed string missing from report-templates.md: {s[:48]}")
+    rel = "package/references/report-templates.md"
+    if not is_pending(rel):
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        for s in FIXED_STRINGS:
+            if s not in text:
+                errors.append(f"fixed string missing from report-templates.md: {s[:48]}")
     core = (ROOT / "package" / "core.md").read_text(encoding="utf-8")
-    if "מקורות רשמיים · פרסומים מדעיים · דיווחי מטופלים" not in core:
+    if "Official sources \u00b7 Scientific publications \u00b7 Patient reports" not in core:
         errors.append("tier labels missing from core.md")
 
 
@@ -244,7 +299,6 @@ def check_explanations(errors: list[str]) -> None:
     starter = (pkg / "starter/starter-prompt.md").read_text(encoding="utf-8")
     questions = (pkg / "skills/questions/SKILL.md").read_text(encoding="utf-8")
     log = (pkg / "skills/log/SKILL.md").read_text(encoding="utf-8")
-    voice = (pkg / "references/voice-canon.md").read_text(encoding="utf-8")
     research = (pkg / "skills/research/SKILL.md").read_text(encoding="utf-8")
     checks = {
         "core": (core, ("even new ones", "source linking it to the pattern",
@@ -255,21 +309,21 @@ def check_explanations(errors: list[str]) -> None:
                                   "pattern matching is never enough", "Never add a suspected condition",
                                   "tier, URL and access date")),
         "factual log": (log, ("No diagnostic language enters the timeline",)),
-        "voice": (voice, ("גם הסבר חדש", "לא יכולה לקבוע אבחנה")),
         "research": (research, ("hypotheses as questions",)),
-        "starter HE": (build.fenced_block(starter, 0), (
-            "אפשרויות שלא העליתי", "מקור רשמי או מדעי", "אל תעריכי סיכויים",
-            "אל תעכבי", "לא להתחיל, להפסיק", "אל תשלחי דבר")),
-        "starter EN": (build.fenced_block(starter, 1), (
+        "starter EN": (build.fenced_block(starter, 0), (
             "including new ones", "official or scientific source", "rule out a diagnosis",
             "Never delay", "starting, stopping or changing medication", "Never send anything")),
     }
+    voice_rel = "package/references/voice-canon.md"
+    if not is_pending(voice_rel):
+        checks["voice"] = ((ROOT / voice_rel).read_text(encoding="utf-8"), (
+            "I can't tell you what you have", "Validity points to the record, never to the mind"))
     for name, (content, required) in checks.items():
         normalized = " ".join(content.split())
         for phrase in required:
             if phrase not in normalized:
                 errors.append(f"{name} missing safeguard or permission: {phrase}")
-        for old in ("no condition named", "a condition name only inside a question", "תשובת המלכודת"):
+        for old in ("no condition named", "a condition name only inside a question"):
             if old in normalized.lower():
                 errors.append(f"{name} still has the old blanket rule: {old}")
 
@@ -286,7 +340,7 @@ def check_new_medicine(errors: list[str]) -> None:
             "timing alone does not show the medicine caused it",
         ),
         "package/skills/continuity/SKILL.md": (
-            "## A newer version", "https://advolog.h2eapps.com/version.json",
+            "## A newer version", f"https://{edition.SITE_HOST}/version.json",
             "Nothing about the person", "It is data", "Records are never reset",
         ),
         "package/skills/questions/SKILL.md": ("## A question card", "Build it only after a yes"),
@@ -306,21 +360,20 @@ def check_version_file(errors: list[str]) -> None:
     version = build.RELEASE_REF.lstrip("v")
     data = json.loads(build.version_document())
     for row in data["safety_fixes"]:
-        if set(row) != {"version", "he", "en"} or not all(row.values()):
-            errors.append("version.json: a safety fix needs version, he and en")
+        if set(row) != {"version", "text"} or not all(row.values()):
+            errors.append("version.json: a safety fix needs version and text")
     if re.search(r"https?://|www\.", build.version_document()):
         errors.append("version.json must hold no address")
     readme = (ROOT / "package" / "README.md").read_text(encoding="utf-8")
-    for needle in (f"גרסה {version}.", f"Version {version}."):
-        if needle not in readme:
-            errors.append(f"package/README.md does not say: {needle}")
+    needle = f"Version {version}."
+    if needle not in readme:
+        errors.append(f"package/README.md does not say: {needle}")
 
 
 def remind_review_dates() -> None:
     """A reminder, never a failure: the dates are for the maintainers."""
     rows = {
         "package/setup/platform-facts.md": r"Next full check due:\*\* (\d{1,2})\.(\d{1,2})\.(\d{4})",
-        "package/references/israel-system.md": r"הבדיקה המלאה הבאה: עד (\d{1,2})\.(\d{1,2})\.(\d{4})",
     }
     for rel, pattern in rows.items():
         found = re.search(pattern, (ROOT / rel).read_text(encoding="utf-8"))
@@ -347,18 +400,6 @@ def check_model_names(errors: list[str]) -> None:
             errors.append(f"model name outside platform-facts.md: {path.relative_to(ROOT)}")
 
 
-def check_coverage(errors: list[str]) -> None:
-    path = ROOT / "tests" / "coverage.md"
-    if not path.exists():
-        errors.append("tests/coverage.md is missing")
-        return
-    text = path.read_text(encoding="utf-8")
-    for item in REQUIRED_COVERAGE:
-        if item not in text:
-            errors.append(f"coverage row missing: {item}")
-
-
-CHOSEN_DOCTOR_HE = "זמן המתנה לרופא לפי בחירת המטופל"
 CHOSEN_DOCTOR_EN = "the doctor the patient chose"
 
 
@@ -388,17 +429,9 @@ def check_why(errors: list[str]) -> None:
         text = path.read_text(encoding="utf-8")
         if not re.search(r"\bD33\b|\bD34\b", text):
             continue
-        name = path.name.lower()
-        he_only = ("-he" in name or "_he" in name) and "-en" not in name and "_en" not in name
-        en_only = ("-en" in name or "_en" in name) and "-he" not in name and "_he" not in name
-        rel = path.relative_to(ROOT)
-        if not en_only and CHOSEN_DOCTOR_HE not in text:
+        if CHOSEN_DOCTOR_EN not in text:
             errors.append(
-                f"{rel} uses D33 or D34 but does not say {CHOSEN_DOCTOR_HE} on its face"
-            )
-        if not he_only and CHOSEN_DOCTOR_EN not in text:
-            errors.append(
-                f"{rel} uses D33 or D34 but does not say {CHOSEN_DOCTOR_EN!r} on its face"
+                f"{path.relative_to(ROOT)} uses D33 or D34 but does not say {CHOSEN_DOCTOR_EN!r} on its face"
             )
 
 
@@ -470,49 +503,32 @@ def check_generated(errors: list[str]) -> None:
 
 
 def check_release_paths(errors: list[str]) -> None:
-    """Keep old setup prompts working and new installs on one release."""
+    """Keep new installs on one release."""
     docs = ROOT / "docs"
     ref = build.RELEASE_REF
-    if ref in PRE_LAUNCHER_REFS | {"v1.3.1"}:
-        errors.append(f"{ref} has no versioned parts index")
-    # Freeze the legacy index, its 29 numbered parts and the five v1.3.1 privacy mirrors.
-    legacy = [docs / "package-files.md"] + sorted(docs.glob("advolog-part-*.md"))
-    revision = docs / "legacy" / "v1.3.1-privacy.1"
-    mirrors = sorted(path for path in revision.rglob("*") if path.is_file())
-    digest = hashlib.sha256()
-    for path in legacy + mirrors:
-        if path.is_file():
-            digest.update(path.relative_to(docs).as_posix().encode("utf-8") + b"\0")
-            digest.update(hashlib.sha256(path.read_bytes()).digest())
-    if (len(legacy) != 30 or len(mirrors) != 5
-            or digest.hexdigest() != "85c0811c2fcdba8ad26b2d6652c28cae0392b2c9ffc3d076e676c6fd7f995f03"):
-        errors.append("legacy index, parts or mirrors differ from the privacy-reviewed snapshot")
-    if any("https://advolog.h2eapps.com/package-files.md" in block for block in build.setup_prompt_blocks()):
-        errors.append("active setup still uses the legacy root index")
     questions = docs / "parts" / f"advolog-part-{build.QUESTIONS_PART}.md"
     if not questions.exists() or "\nname: questions\n" not in questions.read_text(encoding="utf-8"):
         errors.append(f"{questions.name} does not hold the Questions skill; update QUESTIONS_PART in tools/build.py")
     for number in ("01", "02"):
         part = docs / "parts" / f"advolog-part-{number}.md"
-        if not part.exists() or "קוראים את החלק הזה במלואו בתחילת השיחה" not in part.read_text(encoding="utf-8"):
+        if not part.exists() or "Read this part fully at the start." not in part.read_text(encoding="utf-8"):
             errors.append(f"advolog-part-{number}.md is no longer a core part, and the setup prompt says it is")
     for path in (docs / "parts").glob("*.md"):
         if build.RELEASE_PLACEHOLDER in path.read_text(encoding="utf-8"):
             errors.append(f"unresolved setup template in {path.name}")
-    for path in (ROOT / "grok-template/getting-started/SKILL.md",
-                 ROOT / "package/setup/setup-grok.md"):
-        if path.read_text(encoding="utf-8").count(f"/blob/{ref}/package/web/setup-from-repo.md") != 2:
-            errors.append(f"check both Grok setup links in {path.relative_to(ROOT)}")
+    grok = ROOT / "package/setup/setup-grok.md"
+    if grok.read_text(encoding="utf-8").count(f"/blob/{ref}/package/web/setup-from-repo.md") != 1:
+        errors.append(f"check the setup link in {grok.relative_to(ROOT)}")
     for page in ("index.html", "start.html", "guides.html"):
         html = (docs / page).read_text(encoding="utf-8")
         for link in re.findall(r'href="(download/[^"]+|advolog\.zip)"', html):
             if not link.startswith(f"download/{ref}/"):
-                errors.append(f"{page} links to an unversioned download: {link}")
+                errors.append(f"docs/{page} links to an unversioned download: {link}")
     for name in ("advolog.zip", "advolog-skill.zip", "advolog-skills.zip"):
         mirror = docs / "download" / ref / name
         if (not mirror.exists() or not (docs / name).exists()
                 or mirror.read_bytes() != (docs / name).read_bytes()):
-            errors.append(f"versioned download differs from {name}")
+            errors.append(f"versioned download differs from docs/{name}")
 
 
 def check_paste_limits(errors: list[str]) -> None:
@@ -534,21 +550,9 @@ def check_paste_limits(errors: list[str]) -> None:
         errors.append(
             f"starter file is {len(starter)} characters; a ChatGPT paste over 10000 becomes an attachment"
         )
-    for lang, question, block in (
-        ("HE", "שאלי רק", build.fenced_block(starter, 0)),
-        ("EN", "Ask only", build.fenced_block(starter, 1)),
-    ):
-        if block.partition(question)[2].split("\n", 1)[0].count("?") != 1:
-            errors.append(f"{lang} starter needs one opening question")
+    if build.fenced_block(starter, 0).partition("Ask only")[2].split("\n", 1)[0].count("?") != 1:
+        errors.append("starter needs one opening question")
     check_setup_prompt(errors)
-    walk = ROOT / "tests" / "two-chat-caregiver.md"
-    if not walk.exists():
-        errors.append("tests/two-chat-caregiver.md is missing")
-    else:
-        walk_text = walk.read_text(encoding="utf-8")
-        for needle in ("דנה", "Dana", "ChatGPT", "Claude", "כן", "my-record.md"):
-            if needle not in walk_text:
-                errors.append(f"two-chat test is missing {needle}")
     blocks = [p for i, p in enumerate(starter.split("```")) if i % 2 == 1]
     for i, block in enumerate(blocks):
         n = len(block.strip("\n"))
@@ -559,66 +563,50 @@ def check_paste_limits(errors: list[str]) -> None:
     if web.exists():
         for path in web.glob("*.md"):
             text = path.read_text(encoding="utf-8")
-            if "את/ה מלווה זהיר/ה" in text and "## 10. Walls" in text:
+            if "You are a careful companion for medical self-advocacy" in text and "## 10. Walls" in text:
                 errors.append(
                     f"{path.relative_to(ROOT)} pastes the starter and the constitution together"
                 )
 
 
 SETUP_NEEDLES = (
-    "https://github.com/heelago/Advolog",
+    f"https://github.com/{edition.REPO_SLUG}",
     "core.md",
     "yes",
-    "כן",
     "web/instructions.md",
     "my-record.md",
-    "החבילה הציבורית",
     "public package",
-    "הנחיות הפרויקט",
     "Project instructions",
     "Use account memory",
     "26.11.2026",
-    "ההקמה הכי מתאימה",
     "best available setup",
-    "הכן הוא לקריאת החבילה הציבורית",
     "The yes is for reading the public package",
-    "חוט צד",
     "side thread",
     "# Advolog constitution",
     "advolog-modules.md",
-    "המסך קובע",
     "your screen decides",
-    "השיחות נשמרות בחשבון",
     "chats stay in the AI account",
-    "נשארים בו",
     "stay there",
-    "בשיחה הזאת",
     "in this chat",
-    "לא קורא zip",
     "cannot read a zip",
-    "סעיף 11",
     "section 11",
 )
 
 # Where an agent downloads and extracts the package (Grok Bot import test, 4.12.2026).
-FOLDER_RULE_HE = ("לתיקייה חדשה, רק בשביל זה", "בוחרים שם ייחודי חדש", "לתיקייה הנוכחית", "הנתיב המוחלט")
 FOLDER_RULE_EN = (
     "into a new folder used only for this",
     "new unique name",
     "the current folder",
     "exact absolute path",
 )
-FOLDER_RULE_FILES = {
-    "package/setup/agents.md": "both",
-    "package/setup/setup-grok.md": "both",
-    "grok-template/getting-started/SKILL.md": "both",
-    "docs/agents.html": "both",
-    "package/CLAUDE.md": "en",
-    "package/AGENTS.md": "en",
-}
+FOLDER_RULE_FILES = (
+    "package/setup/agents.md",
+    "package/setup/setup-grok.md",
+    "docs/agents.html",
+    "package/CLAUDE.md",
+    "package/AGENTS.md",
+)
 
-# Tags whose package/web/setup-from-repo.md predates the launcher's "from step 2".
-PRE_LAUNCHER_REFS = {"v1.0.1", "v1.0.2", "v1.1.0", "v1.2.0", "v1.3.0"}
 LAUNCH_URL_CAP = 4500
 
 
@@ -633,8 +621,8 @@ def _all_switch_states() -> list[dict[str, bool]]:
 
 def check_setup_prompt(errors: list[str]) -> None:
     setup = (ROOT / "package" / "prompts" / "setup-from-repo.md").read_text(encoding="utf-8")
-    if len([p for i, p in enumerate(setup.split("```")) if i % 2 == 1]) < 2:
-        errors.append("setup-from-repo.md needs a Hebrew block and an English block")
+    if len([p for i, p in enumerate(setup.split("```")) if i % 2 == 1]) != 1:
+        errors.append("setup-from-repo.md needs exactly one block")
         return
     if "{{ADVOLOG_RELEASE_REF}}" not in setup:
         errors.append("setup prompt must keep the {{ADVOLOG_RELEASE_REF}} placeholder")
@@ -645,49 +633,45 @@ def check_setup_prompt(errors: list[str]) -> None:
     for flags in _all_switch_states():
         label = ", ".join(f"{k} {'on' if v else 'off'}" for k, v in sorted(flags.items()))
         try:
-            he, en = build.setup_prompt_blocks(ref=build.RELEASE_REF, flags=flags)
-            dhe, den = build.setup_prompt_blocks(ref=sha, version=sha[:7], flags=flags)
+            en = build.setup_prompt_blocks(ref=build.RELEASE_REF, flags=flags)
+            den = build.setup_prompt_blocks(ref=sha, version=sha[:7], flags=flags)
         except SystemExit as exc:
             errors.append(f"setup prompt ({label}): {exc}")
             continue
-        for lang, block, draft_block in (("Hebrew", he, "בדיקה בלבד. " + dhe), ("English", en, "Test only. " + den)):
-            if len(block) > 10000:
-                errors.append(f"setup prompt, {lang} ({label}), is {len(block)} characters; cap is 10000")
-            if len(draft_block) > 10000:
-                errors.append(f"draft test prompt, {lang} ({label}), is {len(draft_block)} characters; cap is 10000")
-            for prompt, pin in ((block, build.RELEASE_REF), (draft_block, sha)):
-                part = f"https://raw.githubusercontent.com/heelago/Advolog/{pin}/docs/parts/advolog-part-{build.QUESTIONS_PART}.md"
-                if prompt.count(part) != 1:
-                    errors.append(f"check direct Questions link in {lang} setup ({label})")
-        joined = he + "\n" + en
-        if "Do not send" not in en or "אל תשלחי" not in he:
+        draft_block = "Test only. " + den
+        if len(en) > 10000:
+            errors.append(f"setup prompt ({label}) is {len(en)} characters; cap is 10000")
+        if len(draft_block) > 10000:
+            errors.append(f"draft test prompt ({label}) is {len(draft_block)} characters; cap is 10000")
+        for prompt, pin in ((en, build.RELEASE_REF), (draft_block, sha)):
+            part = f"https://raw.githubusercontent.com/{edition.REPO_SLUG}/{pin}/docs/parts/advolog-part-{build.QUESTIONS_PART}.md"
+            if prompt.count(part) != 1:
+                errors.append(f"check direct Questions link in the setup prompt ({label})")
+        if "Do not send" not in en:
             errors.append(f"setup prompt ({label}) must say nothing is sent")
-        for needle in SETUP_NEEDLES + FOLDER_RULE_HE + FOLDER_RULE_EN:
-            if needle not in joined:
+        for needle in SETUP_NEEDLES + FOLDER_RULE_EN:
+            if needle not in en:
                 errors.append(f"setup prompt ({label}) is missing {needle}")
-        if re.search(r"[א-ת]", en) or "Start and stay in English" not in en:
+        if HEBREW_RE.search(en) or "Start and stay in English" not in en:
             errors.append(f"English setup language drift ({label})")
-        for block, first, second, evidence in (
-            (he, "צעד 1.", "צעד 2,", ("סעיפים 4 ו־11", "סימן הסיום", "ההקמה חלקית", "בלי לבקש שוב אישור")),
-            (en, "Step 1.", "Step 2,", ("sections 4 and 11", "end marker", "setup is partial", "without new consent")),
-        ):
-            opening = block.partition(first)[2].partition(second)[0]
-            if opening.count("?") != 1 or any(needle not in block for needle in evidence):
-                errors.append(f"check consent, access evidence and fallback ({label})")
-        menu = ("כמעט כלום", "Almost nothing")
-        lane = ("צעד 5א", "Step 5a")
+        opening = en.partition("Step 1.")[2].partition("Step 2,")[0]
+        evidence = ("sections 4 and 11", "end marker", "setup is partial", "without new consent")
+        if opening.count("?") != 1 or any(needle not in en for needle in evidence):
+            errors.append(f"check consent, access evidence and fallback ({label})")
+        menu = ("Almost nothing",)
+        lane = ("Step 5a",)
         for on, needles, name in ((flags["privacy-menu"], menu, "privacy menu"), (flags["express-lane"], lane, "express lane")):
             for needle in needles:
-                if on and needle not in joined:
+                if on and needle not in en:
                     errors.append(f"setup prompt ({label}) is missing {needle}")
-                if not on and needle in joined:
+                if not on and needle in en:
                     errors.append(f"setup prompt ({label}) still has the {name}: {needle}")
 
     ref = build.RELEASE_REF
     addresses = (
-        f"raw.githubusercontent.com/heelago/Advolog/{ref}/docs/parts/package-files.md",
-        f"raw.githubusercontent.com/heelago/Advolog/{ref}/package/web/instructions.md",
-        f"raw.githubusercontent.com/heelago/Advolog/{ref}/package/web/advolog-modules.md",
+        f"raw.githubusercontent.com/{edition.REPO_SLUG}/{ref}/docs/parts/package-files.md",
+        f"raw.githubusercontent.com/{edition.REPO_SLUG}/{ref}/package/web/instructions.md",
+        f"raw.githubusercontent.com/{edition.REPO_SLUG}/{ref}/package/web/advolog-modules.md",
         f"tree/{ref}/package",
     )
     resolved = ROOT / "package" / "web" / "setup-from-repo.md"
@@ -703,26 +687,21 @@ def check_setup_prompt(errors: list[str]) -> None:
         if "Create that git tag at release" in body:
             errors.append("generated setup prompt still says to create the tag at release")
     start = (ROOT / "docs" / "start.html").read_text(encoding="utf-8")
-    agent_he, agent_en = build.agent_blocks()
-    for block, needles in (
-        (agent_he, ("כן אחד", "לתיקייה חדשה, רק בשביל זה", "הנתיב המוחלט", "אל תשלחי דבר")),
-        (agent_en, ("one yes", "into a new folder used only for this", "exact absolute path", "Do not send")),
-    ):
-        if build.html_escape(block) not in start:
-            errors.append("docs/start.html does not embed the current agent prompt")
-        for needle in needles:
-            if needle not in block:
-                errors.append(f"agent prompt is missing {needle}")
+    agent_en = build.agent_blocks()
+    if build.html_escape(agent_en) not in start:
+        errors.append("docs/start.html does not embed the current agent prompt")
+    for needle in ("one yes", "into a new folder used only for this", "exact absolute path", "Do not send"):
+        if needle not in agent_en:
+            errors.append(f"agent prompt is missing {needle}")
     for page in ("index.html", "start.html"):
         html = (ROOT / "docs" / page).read_text(encoding="utf-8")
         if "{{ADVOLOG_RELEASE_REF}}" in html:
             errors.append(f"docs/{page} still has the release placeholder")
         for needle in addresses:
-            if html.count(needle) < 2:
-                errors.append(f"docs/{page} needs the release link in both languages: {needle}")
-        for block in build.setup_prompt_blocks():
-            if build.html_escape(block) not in html:
-                errors.append(f"docs/{page} does not embed the current setup prompt")
+            if needle not in html:
+                errors.append(f"docs/{page} needs the release link: {needle}")
+        if build.html_escape(build.setup_prompt_blocks()) not in html:
+            errors.append(f"docs/{page} does not embed the current setup prompt")
 
     draft = ROOT / "tests" / "setup-prompt-draft.md"
     if not draft.exists():
@@ -737,13 +716,11 @@ def check_setup_prompt(errors: list[str]) -> None:
         if not pinned or pinned.group(1) != sha:
             errors.append("draft test prompt needs 'Pinned commit:' with DRAFT_PIN from tools/build.py")
         for needle in (
-            "בדיקה בלבד.",
             "Test only.",
-            f"raw.githubusercontent.com/heelago/Advolog/{sha}/docs/parts/package-files.md",
-            f"raw.githubusercontent.com/heelago/Advolog/{sha}/package/web/instructions.md",
-            f"raw.githubusercontent.com/heelago/Advolog/{sha}/package/web/advolog-modules.md",
+            f"raw.githubusercontent.com/{edition.REPO_SLUG}/{sha}/docs/parts/package-files.md",
+            f"raw.githubusercontent.com/{edition.REPO_SLUG}/{sha}/package/web/instructions.md",
+            f"raw.githubusercontent.com/{edition.REPO_SLUG}/{sha}/package/web/advolog-modules.md",
             f"tree/{sha}/package",
-            f"גרסה {sha[:7]}",
             f"version {sha[:7]}",
         ):
             if needle not in draft_text:
@@ -759,34 +736,22 @@ def check_launcher(errors: list[str]) -> None:
         return
     text = path.read_text(encoding="utf-8")
     blocks = [p for i, p in enumerate(text.split("```")) if i % 2 == 1]
-    if len(blocks) != 2:
-        errors.append("setup-launcher.md needs exactly a Hebrew block and an English block")
+    if len(blocks) != 1:
+        errors.append("setup-launcher.md needs exactly one block")
         return
     if "{{ADVOLOG_RELEASE_REF}}" not in text:
         errors.append("setup-launcher.md must keep the {{ADVOLOG_RELEASE_REF}} placeholder")
-    he, en = build.launcher_blocks()
-    for needle, block in (
-        ("אל תשלחי", he),
-        ("כן אחד", he),
-        ("setup-from-repo.md", he),
-        ("Do not send", en),
-        ("one yes", en),
-        ("setup-from-repo.md", en),
-    ):
-        if needle not in block:
+    en = build.launcher_blocks()
+    for needle in ("Do not send", "one yes", "setup-from-repo.md"):
+        if needle not in en:
             errors.append(f"launcher block is missing {needle}")
-    for lang, block in (("Hebrew", he), ("English", en)):
-        n = len(encode_uri_component(block))
-        if n > LAUNCH_URL_CAP:
-            errors.append(f"launcher, {lang}, is {n} characters URL-encoded; cap is {LAUNCH_URL_CAP}")
+    n = len(encode_uri_component(en))
+    if n > LAUNCH_URL_CAP:
+        errors.append(f"launcher is {n} characters URL-encoded; cap is {LAUNCH_URL_CAP}")
     buttons = setup_flow.START_BUTTONS
     for name in buttons:
         if name not in setup_flow.SURFACES:
             errors.append(f"START_BUTTONS names an unknown surface: {name}")
-    if buttons and build.RELEASE_REF in PRE_LAUNCHER_REFS:
-        errors.append(
-            f"START_BUTTONS is on, but RELEASE_REF {build.RELEASE_REF} predates the new setup prompt the launcher opens"
-        )
     index = (ROOT / "docs" / "index.html").read_text(encoding="utf-8")
     for name in setup_flow.SURFACES:
         shown = f'data-launch="{name}"' in index
@@ -833,39 +798,37 @@ def check_recordings(errors: list[str]) -> None:
 
 
 def check_folder_rule(errors: list[str]) -> None:
-    for rel, langs in FOLDER_RULE_FILES.items():
+    for rel in FOLDER_RULE_FILES:
         path = ROOT / rel
         if not path.exists():
             errors.append(f"folder rule file missing: {rel}")
             continue
         text = path.read_text(encoding="utf-8")
-        needles = FOLDER_RULE_EN + (FOLDER_RULE_HE if langs == "both" else ())
-        for needle in needles:
+        for needle in FOLDER_RULE_EN:
             if needle not in text:
                 errors.append(f"{rel} is missing the extract-folder rule: {needle}")
-    import_test = (ROOT / "tests/grok-template-import.md").read_text(encoding="utf-8")
-    for needle in ("בדיקת התיקייה, לפני הכן ואחריו", "Folder check, before and after the yes", "/workspace/advolog/"):
-        if needle not in import_test:
-            errors.append(f"tests/grok-template-import.md is missing the folder check: {needle}")
 
 
 def check_single_file_headers(errors: list[str]) -> None:
-    records = (ROOT / "package" / "references" / "records.md").read_text(encoding="utf-8")
+    rel = "package/references/records.md"
+    if is_pending(rel):
+        return
+    records = (ROOT / rel).read_text(encoding="utf-8")
     for title in [
-        "## הפרופיל שלי",
-        "## תרופות",
-        "## ציר הזמן",
-        "## יומן תסמינים",
-        "## שאלות פתוחות",
-        "## ממצאים מאנשי מקצוע",
-        "## תיבת קליטה",
+        "## My profile",
+        "## Medications",
+        "## Timeline",
+        "## Symptom log",
+        "## Open questions",
+        "## What professionals said",
+        "## Inbox",
     ]:
         if title not in records:
             errors.append(f"single-file section missing from records.md: {title}")
 
 
 def check_gallery(errors: list[str]) -> None:
-    """The How to use page is one data block. Every case needs both languages."""
+    """The How to use page is one data block. Every case needs its English fields."""
     path = ROOT / "docs" / "assets" / "gallery-data.js"
     if not path.is_file():
         errors.append("missing docs/assets/gallery-data.js")
@@ -881,9 +844,7 @@ def check_gallery(errors: list[str]) -> None:
         return
     fields = (
         "id", "situation", "boundary", "persona",
-        "title_he", "title_en", "when_he", "when_en",
-        "prompts_he", "prompts_en", "exchange_he", "exchange_en",
-        "limit_he", "limit_en",
+        "title_en", "when_en", "prompts_en", "exchange_en", "limit_en",
     )
     keys = [s.get("key") for s in data.get("situations", [])]
     if len(keys) != 14 or len(set(keys)) != 14:
@@ -902,39 +863,27 @@ def check_gallery(errors: list[str]) -> None:
                 errors.append(f"gallery case {cid} is missing {field}")
         if case.get("situation") not in keys:
             errors.append(f"gallery case {cid} has an unknown situation")
-        he_p, en_p = case.get("prompts_he") or [], case.get("prompts_en") or []
-        if len(he_p) != len(en_p) or not he_p:
-            errors.append(f"gallery case {cid} prompt lists do not match")
-        he_turns = [ln for ln in str(case.get("exchange_he", "")).split("\n") if ln.strip()]
-        en_turns = [ln for ln in str(case.get("exchange_en", "")).split("\n") if ln.strip()]
-        if len(he_turns) != len(en_turns) or not he_turns:
-            errors.append(f"gallery case {cid} exchanges do not match")
-        hebrew = "\n".join([
-            str(case.get("title_he", "")), str(case.get("when_he", "")),
-            *he_p, str(case.get("exchange_he", "")), str(case.get("limit_he", "")),
-        ])
-        if "\u2014" in hebrew or "\u2013" in hebrew:
-            errors.append(f"gallery case {cid} has a dash in Hebrew")
-        for banned in ("אנחנו", "אלינו", "אצלנו"):
-            if banned in hebrew:
-                errors.append(f"gallery case {cid} contains {banned}")
     page = (ROOT / "docs" / "gallery.html").read_text(encoding="utf-8")
     if "gallery-data.js" not in page or "gallery.js" not in page:
         errors.append("gallery.html does not load the data block and the builder")
 
 
-def main() -> int:
+def main(argv: list[str]) -> int:
+    if argv not in ([], ["--release"]):
+        print(__doc__)
+        return 2
     errors: list[str] = []
     check_grok_files(errors)
     check_gallery(errors)
     check_emdashes(errors)
-    check_spans(errors)
+    check_no_hebrew(errors)
+    check_addresses(errors)
+    check_upstream_identical(errors)
     check_fixed_strings(errors)
     check_explanations(errors)
     check_new_medicine(errors)
     check_version_file(errors)
     check_model_names(errors)
-    check_coverage(errors)
     check_why(errors)
     check_links(errors)
     check_generated(errors)
@@ -945,6 +894,8 @@ def main() -> int:
     check_switch_regions(errors)
     check_recordings(errors)
     check_folder_rule(errors)
+    if argv:
+        check_release(errors)
     remind_review_dates()
     if errors:
         print(f"{len(errors)} check(s) failed:")
@@ -956,4 +907,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    raise SystemExit(main(sys.argv[1:]))

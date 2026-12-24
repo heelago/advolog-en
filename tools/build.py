@@ -22,6 +22,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 
 import setup_flow  # noqa: E402
+from edition import RELEASE_REF, REPO_SLUG  # noqa: E402
+
 PKG = ROOT / "package"
 DOCS = ROOT / "docs"
 WEB = PKG / "web"
@@ -85,23 +87,16 @@ PROMPTS = [
 # No model names.
 FACT_BLOCKS = {
     "matrix": (
-        "עובדות הפלטפורמה נבדקו מול דפי העזרה ב־11.11.2026 ונמצאות ב־`platform-facts.md`. "
-        "שמות מודלים רק שם. המדריכים אומרים «ההגדרה המהירה» ו«הגדרת החשיבה העמוקה יותר». "
-        "אם המסך אצלך שונה, המסך קובע."
+        "The platform facts were checked against the help pages on Nov 11, 2026, and are in "
+        "`platform-facts.md`. Model names appear only there. If your screen looks different, "
+        "your screen decides."
     ),
     "effort": (
-        "לכל העבודה מספיקה ברירת המחדל, איפה שהתוכנית מציעה אותה. "
-        "לא מעלים מאמץ רק כי זו הכנה לביקור. "
-        "המודל החזק יותר מוצע פעם אחת, להחלטה קשה, למידע סותר, או לביורוקרטיה מסובכת, "
-        "והעוזרת לא מחליפה אותו לבד. השם והבורר בפסקת המודל. אם המסך שונה, המסך קובע."
-    ),
-    "models-he": (
-        "ברירת המחדל המומלצת, איפה שהתוכנית מציעה אותו: Opus 5.5 במאמץ בינוני. "
-        "לא מכבים חשיבה. Fable הוא צעד רשות בתוכנית בתשלום, לא בחינם, "
-        "ורק להחלטה קשה, למידע סותר, או לביורוקרטיה מסובכת. "
-        "העוזרת מציעה את זה פעם אחת ולא מחליפה לבד. "
-        "ב־Claude פותחים את בורר המודל ובוחרים Fable. "
-        "נבדק מול דף הגישה לתוכניות ב־11.11.2026. המסך קובע."
+        "The ordinary default is enough for all of this work, where the plan offers it. "
+        "Do not raise effort only because this is visit prep. "
+        "The stronger model is offered once, for a hard decision, conflicting information, "
+        "or complex bureaucracy, and the assistant does not switch it itself. "
+        "If your screen looks different, your screen decides."
     ),
     "models-en": (
         "The recommended default, where the plan offers it: Opus 5.5 at medium effort. "
@@ -112,27 +107,28 @@ FACT_BLOCKS = {
         "Checked against the plan-access page on 11.11.2026. Your screen wins."
     ),
     "uploads-claude": (
-        "נבדק 11.11.2026: מסמך לייצוא קיים בכל התוכניות, כולל החינמית, ופתוח כברירת מחדל. "
-        "בתוכנית החינמית אפשר לשתף בקישור, לא בהזמנה. המסמך פרטי עד שמשתפים אותו. "
-        "לרופא או לרופאה פשוט יותר לייצא קובץ. לפני שיתוף, רשימת הבדיקה. "
-        "אם המסמך לא מופיע בשיחה, הדף נמסר כקובץ מלא אחד."
+        "Checked Nov 11, 2026: an exportable document exists on every plan, including Free, "
+        "and is on by default. On Free, sharing is by link, not by invitation. "
+        "The document stays private until shared. For the doctor, export a file. "
+        "The checklist comes before sharing. "
+        "If this chat has no such document, the page is one complete file."
     ),
     "memory-claude": (
-        "המתג: Settings, ואז Your Claude (במסך הישן Memory). "
-        "נושאי בריאות לא נשמרים כברירת מחדל. משאירים כבוי את Include sensitive topics in memory. "
-        "בפרויקט, Use account memory עשוי להיות פעיל. "
-        "לרשומה רפואית כדאי לשקול לכבות. המסך קובע."
+        "The switch: Settings, then Your Claude (Memory on the older screen). "
+        "Health topics are not saved by default. Leave Include sensitive topics in memory off. "
+        "In a project, Use account memory may be on. "
+        "For a medical record, consider turning it off. Your screen decides."
     ),
     "memory-chatgpt": (
-        "ההמלצה: זיכרון של הפרויקט בלבד (Project-only memory), "
-        "כדי שהתיק לא יישאב מהזיכרון הכללי ולא יזין אותו. "
-        "בפרויקט: שלוש הנקודות, Project settings, תחת Memory. נבדק 26.11.2026. "
-        "זה יכול לקחת כמה שעות. אפשר גם לכבות זיכרון לגמרי. המסך קובע."
+        "Prefer project-only memory, so the medical project neither draws from nor feeds "
+        "general memory. In the project: Project actions, Project settings, under Memory. "
+        "Checked Nov 26, 2026. It may take a few hours. Or turn memory off. Your screen decides."
     ),
     "privacy-home": (
-        "צעדי ביטול האימון נבדקו בדפי העזרה הרשמיים ב־26.11.2026, והם בעמוד הפרטיות. "
-        "ב־ChatGPT המתג הוא Improve the model for everyone, תחת Data controls, "
-        "ודלוק כברירת מחדל בחשבון אישי. אם המסך נראה אחרת, המסך קובע."
+        "The training opt-out steps were checked on the official help pages on Nov 26, 2026. "
+        "They are on the privacy page. In ChatGPT the toggle is Improve the model for everyone, "
+        "under Data controls, and it is on by default on a personal account. "
+        "If your screen looks different, your screen decides."
     ),
 }
 
@@ -213,8 +209,8 @@ def instructions_document() -> str:
 
 
 # A chat read of the previous single file was 34,763 tokens at 309,192 bytes.
-# Parts stay well under 20 KB and under 6,000 tokens. Hebrew is heavier than
-# ASCII, so the token estimate uses the measured rate with a margin.
+# Parts stay well under 20 KB and under 6,000 tokens. English runs near four
+# characters a token.
 PART_MAX_BYTES = 16_000
 PART_MAX_TOKENS = 5_000
 SETUP_TEMPLATES = {"prompts/setup-launcher.md", "prompts/setup-from-repo.md", "prompts/setup-agent.md"}
@@ -223,9 +219,8 @@ SKIP_PART_NAMES = {"advolog-chatgpt-bundle.md"}
 
 
 def estimate_tokens(text: str) -> int:
-    """Upper estimate. The 309,192-byte file was 34,763 tokens, about 7.5
-    characters per token. Dividing by 7 stays a little above that rate."""
-    return (len(text) + 6) // 7
+    """Estimate at four characters a token, the usual rate for English."""
+    return (len(text) + 3) // 4
 
 
 # Core parts are read fully before the first answer. Later parts open
@@ -233,19 +228,16 @@ def estimate_tokens(text: str) -> int:
 PART_GROUPS = [
     {
         "core": True,
-        "he": "קוראים את החלק הזה במלואו בתחילת השיחה. כאן החוקה, הגבולות, והקול.",
         "en": "Read this part fully at the start. It holds the constitution, the limits, and the voice.",
         "files": ["core.md", "references/voice-canon.md"],
     },
     {
         "core": True,
-        "he": "קוראים את החלק הזה במלואו בתחילת השיחה. כאן צורת הרשומה והשיחה הראשונה.",
         "en": "Read this part fully at the start. It holds the shape of the record and the first conversation.",
         "files": ["references/records.md", "skills/onboarding/SKILL.md"],
     },
     {
         "core": False,
-        "he": "פותחים את החלק הזה כשכותבים מה שקורה, או כשחוזרים אחרי הפסקה.",
         "en": "Open this part when writing down what is happening, or when coming back after a gap.",
         "files": [
             "skills/log/SKILL.md",
@@ -255,7 +247,6 @@ PART_GROUPS = [
     },
     {
         "core": False,
-        "he": "פותחים את החלק הזה כששואלים מה יכול להסביר תסמינים, כשמתכוננים לתור או כשחוזרים ממנו.",
         "en": "Open this part for possible explanations of symptoms or for help before or after a visit.",
         "files": [
             "skills/prep/SKILL.md",
@@ -266,31 +257,26 @@ PART_GROUPS = [
     },
     {
         "core": False,
-        "he": "פותחים את החלק הזה כשמסדרים את רשימת התרופות.",
         "en": "Open this part when laying out the medication list.",
         "files": ["skills/regimen-chart/SKILL.md"],
     },
     {
         "core": False,
-        "he": "פותחים את החלק הזה כשכותבים מכתב, או כשמסבירים מסמך.",
         "en": "Open this part when writing a letter, or when explaining a document.",
         "files": ["skills/bridge/SKILL.md", "skills/paperwork/SKILL.md"],
     },
     {
         "core": False,
-        "he": "פותחים את החלק הזה כשמבקשים מקור פומבי, כשיש תרופה חדשה או כשבודקים שילוב של תרופות.",
         "en": "Open this part when asking for a public source, about a new medicine, or to check a combination of medicines.",
         "files": ["skills/research/SKILL.md"],
     },
     {
         "core": False,
-        "he": "פותחים את החלק הזה כשמכינים דף לרופא, או כששואלים על קופה וזכות.",
         "en": "Open this part when preparing a page for the doctor, or when asking about a health fund or a right.",
         "files": ["references/report-templates.md", "references/israel-system.md"],
     },
     {
         "core": False,
-        "he": "פותחים את החלק הזה כשמבקשים סיכום, סריקה, או סגירת שיחה.",
         "en": "Open this part when asking for a summary, a sweep, or a close.",
         "files": [
             "prompts/weekly-log.md",
@@ -303,19 +289,16 @@ PART_GROUPS = [
     },
     {
         "core": False,
-        "he": "פותחים את החלק הזה כשצריך את נוסח ההקמה עצמו.",
         "en": "Open this part when the setup wording itself is needed.",
         "files": ["web/setup-from-repo.md"],
     },
     {
         "core": False,
-        "he": "פותחים את החלק הזה כשעובדים עם הלוח.",
         "en": "Open this part when using the dashboard.",
         "files": ["dashboard.html"],
     },
     {
         "core": False,
-        "he": "פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך.",
         "en": "Open this part when setting up a project or checking a screen.",
         "files": [
             "setup/setup-claude.md",
@@ -330,13 +313,11 @@ PART_GROUPS = [
     },
     {
         "core": False,
-        "he": "פותחים את החלק הזה כשמתחילים בלי ההנחיה הארוכה.",
         "en": "Open this part when starting without the long setup text.",
         "files": ["starter/starter-prompt.md"],
     },
     {
         "core": False,
-        "he": "פותחים את החלק הזה כשהחבילה היא תיקייה במחשב.",
         "en": "Open this part when the package is a folder on a computer.",
         "files": ["README.md", "LICENSE", "CLAUDE.md", "AGENTS.md"],
     },
@@ -405,23 +386,22 @@ def _split_body(rel: str, body: str, budget_bytes: int, budget_tokens: int) -> l
     return pieces
 
 
-def _render_part(number: int, total: int, blocks: list[tuple[str, str]], he: str, en: str) -> str:
+def _render_part(number: int, total: int, blocks: list[tuple[str, str]], en: str) -> str:
     names = ", ".join(label for label, _ in blocks)
     header = (
-        f"חלק {number} מתוך {total}. {he}\n"
-        f"{en}\n"
-        f"הקבצים בחלק הזה: {names}\n\n"
+        f"Part {number} of {total}. {en}\n"
+        f"Files in this part: {names}\n\n"
     )
     body = "\n".join(text for _, text in blocks)
     if number < total:
         end = (
             f"\n===== END PART {number:02d} =====\n"
-            f"החלק הבא: advolog-part-{number + 1:02d}.md\n"
+            f"Next part: advolog-part-{number + 1:02d}.md\n"
         )
     else:
         end = (
             f"\n===== END PART {number:02d} =====\n"
-            "זה החלק האחרון. אין חלק אחריו.\n"
+            "This is the last part. No part follows it.\n"
         )
     return header + body + end
 
@@ -468,26 +448,22 @@ def package_parts() -> list[dict]:
         for index, blocks in enumerate(bins):
             number = len(packed) + 1
             if index == 0:
-                he = group["he"]
                 en = group["en"]
             else:
                 prev = number - 1
-                he = f"{group['he']} החלק הזה ממשיך את חלק {prev}."
                 en = f"{group['en']} This part continues part {prev}."
                 if len(bins) == 2:
-                    he += " קראו את שני החלקים כקובץ אחד."
                     en += " Read the two parts as one file."
                 else:
-                    he += f" קראו מחלק {first} עד החלק הזה כקובץ אחד."
                     en += f" Read from part {first} through this part as one file."
-            packed.append({"core": group["core"], "he": he, "en": en, "blocks": blocks})
+            packed.append({"core": group["core"], "en": en, "blocks": blocks})
     core_count = sum(1 for part in packed if part["core"])
     if core_count > 4:
         raise SystemExit(f"core parts are {core_count}; keep them to 4")
     total = len(packed)
     rendered = []
     for i, part in enumerate(packed, start=1):
-        text = _render_part(i, total, part["blocks"], part["he"], part["en"])
+        text = _render_part(i, total, part["blocks"], part["en"])
         if len(text.encode("utf-8")) > 20_000 or estimate_tokens(text) > 6_000:
             raise SystemExit(
                 f"advolog-part-{i:02d}.md is {len(text.encode('utf-8'))} bytes "
@@ -498,7 +474,6 @@ def package_parts() -> list[dict]:
             "name": f"advolog-part-{i:02d}.md",
             "text": text,
             "core": part["core"],
-            "he": part["he"],
             "en": part["en"],
         })
     return rendered
@@ -523,29 +498,29 @@ def package_index_document(parts: list[dict]) -> str:
     """Core parts first, then the rest, then per-file links. The part list stays short."""
     total = len(parts)
     lines = [
-        f"# קבצי החבילה · {RELEASE_REF}",
+        f"# Package files · {RELEASE_REF}",
         "",
-        "בתחילת השיחה קוראים במלואם רק את חלקי הליבה. חלק אחר נפתח כשהנושא שלו עולה. חלק שרק נפתח עוד לא נקרא. קראו אותו עד הסוף לפני שאתם עונים על הנושא שלו. כל חלק מסתיים בשורה ‎===== END PART NN =====‎. אם חסר סימן הסיום, הקריאה חלקית. גם אם הוא מופיע, בדקו את רצף הטקסט ואת תוכן הפרק עצמו. אם חסר קטע, ציינו מה חסר ובקשו את הקובץ.",
-        "החלקים נמצאים באותה תיקייה כמו העמוד הזה.",
+        "At the start of the chat, read only the core parts in full. Open another part when its topic comes up. A part that was only opened has not been read. Read it to the end before you answer on its topic. Every part ends with the line ===== END PART NN =====. If the end marker is missing, the read is partial. Even when it is there, check that the text runs on without gaps and check the content of the section itself. If something is missing, say what is missing and ask for the file.",
+        "The parts are in the same folder as this page.",
         "",
-        "אלה חלקי הליבה, וקוראים אותם במלואם בתחילת השיחה.",
+        "These are the core parts. Read them in full at the start of the chat.",
         "",
     ]
     rest_at = None
     for i, part in enumerate(parts, start=1):
         if not part["core"] and rest_at is None:
-            lines.extend(["", "אלה שאר החלקים. פותחים כל אחד כשהנושא שלו עולה.", ""])
+            lines.extend(["", "These are the other parts. Open each one when its topic comes up.", ""])
             rest_at = len(lines)
-        lines.append(f"{i}. [חלק {i} מתוך {total}]({part['name']}). {part['he']} {part['en']}")
+        lines.append(f"{i}. [Part {i} of {total}]({part['name']}). {part['en']}")
     intro_lines = len(lines)
     if intro_lines > 60:
         raise SystemExit(f"package index part list is {intro_lines} lines; keep it under 60")
     lines.extend([
         "",
-        "אלה אותם קבצים, כל אחד בנפרד, בגרסה הזאת.",
+        "These are the same files, one by one, in this version.",
         "",
     ])
-    raw = f"https://raw.githubusercontent.com/heelago/Advolog/{RELEASE_REF}/"
+    raw = f"https://raw.githubusercontent.com/{REPO_SLUG}/{RELEASE_REF}/"
     for rel in all_package_paths():
         lines.append(rel)
         lines.append(raw + rel)
@@ -559,7 +534,6 @@ def planned_outputs() -> dict[str, str]:
     parts = package_parts()
     for part in parts:
         out[part["rel"]] = part["text"]
-    # Leave the privacy-reviewed root index and parts in place for earlier setup prompts.
     out["docs/parts/package-files.md"] = package_index_document(parts)
     out["docs/version.json"] = version_document()
     out["package/web/instructions.md"] = instructions_document()
@@ -594,19 +568,13 @@ def apply_fact_blocks(text: str) -> str:
     return text
 
 
-# Candidate target. Creating the tag is a separate release action.
-RELEASE_REF = "v2.1.0"
-
 # The public version file, docs/version.json. An installed copy may read it to
 # learn that a newer version exists. It holds no address to open and no
 # instruction, and reading it sends nothing about the person.
 # A release that fixes something in the safety walls adds a row to SAFETY_FIXES:
-# {"version": "2.2.0", "he": "...", "en": "..."}. Rows are never removed.
+# {"version": "1.0.1", "text": "..."}. Rows are never removed.
 SAFETY_FIXES: list[dict[str, str]] = []
-WHATS_NEW = {
-    "he": "הצעה לבדוק מה ידוע על תרופה חדשה, בדיקת שילוב בין תרופות, כרטיס שאלות לטלפון והקמה קצרה יותר.",
-    "en": "An offer to check what is known about a new medicine, a check of medicine combinations, a question card for the phone, and a shorter setup.",
-}
+WHATS_NEW = "An offer to check what is known about a new medicine, a check of medicine combinations, a question card for the phone, and a shorter setup."
 
 
 def version_document() -> str:
@@ -635,7 +603,6 @@ DRAFT_PIN: str | None = None
 
 def resolve_release(text: str, ref: str = RELEASE_REF, version: str | None = None) -> str:
     if version is not None:
-        text = text.replace(f"גרסה {RELEASE_PLACEHOLDER}", f"גרסה {version}")
         text = text.replace(f"version {RELEASE_PLACEHOLDER}", f"version {version}")
     text = text.replace(QUESTIONS_PLACEHOLDER, QUESTIONS_PART)
     return text.replace(RELEASE_PLACEHOLDER, ref)
@@ -689,23 +656,18 @@ def setup_prompt_blocks(
     ref: str = RELEASE_REF,
     version: str | None = None,
     flags: dict[str, bool] | None = None,
-) -> tuple[str, str]:
+) -> str:
     text = read(PKG / "prompts" / "setup-from-repo.md")
-    return (
-        resolve_release(apply_switches(fenced_block(text, 0), flags), ref, version),
-        resolve_release(apply_switches(fenced_block(text, 1), flags), ref, version),
-    )
+    return resolve_release(apply_switches(fenced_block(text, 0), flags), ref, version)
 
 
 def setup_prompt_document() -> str:
-    he, en = setup_prompt_blocks()
+    en = setup_prompt_blocks()
     return (
         "Resolved release ref: "
         + RELEASE_REF
         + ". Generated from package/prompts/setup-from-repo.md.\n\n"
-        + "# עברית\n\n```\n"
-        + he
-        + "\n```\n\n# English\n\n```\n"
+        + "# English\n\n```\n"
         + en
         + "\n```\n"
     )
@@ -722,44 +684,33 @@ def switch_summary() -> str:
 def draft_prompt_document() -> str:
     if DRAFT_PIN is None:
         return (
-            "# בדיקה בלבד · Test only\n\n"
-            "הנחיית הבדיקה תיווצר אחרי שייבחר קומיט התוכן של הגרסה הזאת.\n\n"
+            "# Test only\n\n"
             "No test prompt is pinned yet. Set DRAFT_PIN to the reviewed content "
             "commit in tools/build.py and rebuild before a remote test.\n"
         )
-    he, en = setup_prompt_blocks(ref=DRAFT_PIN, version=DRAFT_PIN[:7])
+    en = setup_prompt_blocks(ref=DRAFT_PIN, version=DRAFT_PIN[:7])
     return (
         "<!-- GENERATED by tools/build.py from package/prompts/setup-from-repo.md. "
         "Do not edit by hand. The pin is DRAFT_PIN in tools/build.py. -->\n"
-        "# הנחיית בדיקה בלבד · Test only\n\n"
-        "בדיקה בלבד. לא הנחיית השחרור. ההנחיה מצביעה על קומיט תוכן אחד, לא על `main` ולא על תג. "
-        "אחרי השחרור משתמשים בכפתור באתר.\n\n"
+        "# Test only\n\n"
         "Test only. This is not the release instruction. It points at one content commit, "
         "not at `main` and not at a tag. After release, use the button on the site.\n\n"
         f"Pinned commit: {DRAFT_PIN}\n"
         f"Switches: {switch_summary()}.\n\n"
-        "## עברית\n\n```\nבדיקה בלבד. "
-        + he
-        + "\n```\n\n## English\n\n```\nTest only. "
+        "```\nTest only. "
         + en
         + "\n```\n"
     )
 
 
-def launcher_blocks(ref: str = RELEASE_REF) -> tuple[str, str]:
+def launcher_blocks(ref: str = RELEASE_REF) -> str:
     text = read(PKG / "prompts" / "setup-launcher.md")
-    return (
-        resolve_release(fenced_block(text, 0), ref),
-        resolve_release(fenced_block(text, 1), ref),
-    )
+    return resolve_release(fenced_block(text, 0), ref)
 
 
-def agent_blocks(ref: str = RELEASE_REF) -> tuple[str, str]:
+def agent_blocks(ref: str = RELEASE_REF) -> str:
     text = read(PKG / "prompts" / "setup-agent.md")
-    return (
-        resolve_release(fenced_block(text, 0), ref),
-        resolve_release(fenced_block(text, 1), ref),
-    )
+    return resolve_release(fenced_block(text, 0), ref)
 
 
 def fenced_block(markdown: str, which: int) -> str:
@@ -785,20 +736,15 @@ def html_escape(text: str) -> str:
 
 def apply_embeds(text: str) -> str:
     starter = read(PKG / "starter" / "starter-prompt.md")
-    setup_he, setup_en = setup_prompt_blocks()
-    launch_he, launch_en = launcher_blocks()
-    agent_he, agent_en = agent_blocks()
-    he = html_escape(fenced_block(starter, 0))
-    en = html_escape(fenced_block(starter, 1))
+    setup_en = setup_prompt_blocks()
+    launch_en = launcher_blocks()
+    agent_en = agent_blocks()
+    en = html_escape(fenced_block(starter, 0))
     core = html_escape(read(PKG / "core.md").rstrip() + "\n")
     replacements = {
-        "starter-he": he,
         "starter-en": en,
-        "setup-he": html_escape(setup_he),
         "setup-en": html_escape(setup_en),
-        "launcher-he": html_escape(launch_he),
         "launcher-en": html_escape(launch_en),
-        "agent-he": html_escape(agent_he),
         "agent-en": html_escape(agent_en),
         "instructions": core,
     }
@@ -829,7 +775,6 @@ def marked_files() -> list[Path]:
         + list(DOCS.glob("*.html"))
         + [
             ROOT / "README.md",
-            ROOT / "README.en.md",
             PKG / "README.md",
             PKG / "CLAUDE.md",
             PKG / "AGENTS.md",

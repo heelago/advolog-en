@@ -1,52 +1,109 @@
-חלק 19 מתוך 30. פותחים את החלק הזה כשמקימים פרויקט או בודקים מסך. החלק הזה ממשיך את חלק 18. קראו מחלק 18 עד החלק הזה כקובץ אחד.
-Open this part when setting up a project or checking a screen. This part continues part 18. Read from part 18 through this part as one file.
-הקבצים בחלק הזה: package/setup/setup-claude.md (2/2)
+Part 19 of 23. Open this part when setting up a project or checking a screen. This part continues part 18. Read from part 17 through this part as one file.
+Files in this part: package/setup/dashboard-guide.md, package/setup/support-matrix.md
 
-===== FILE package/setup/setup-claude.md (2/2) =====
-- A Claude Project, if it is on the screen. The path checked 3.12.2026 is on the project page, in the right panel: Instructions, then Add, which opens Set project instructions, then Save instructions. The row then shows Edit. If the screen still shows Add, then Edit, then Project instructions, that is the 26.11.2026 path. If the screen still shows the 23.11.2026 path, that is the older fallback: the gear, Project settings, the Memory tab, and the same field. That field then showed 16,000 characters, and 7,000 were saved. Check the screen. Add `web/advolog-modules.md` and `my-record.md`, if it already exists, from the Context Add menu. Checked 3.12.2026: Upload from device (Files or Folder), Add text content, GitHub, and Drive. To delete a project: the chevron next to the project name in the header, then Delete. Stay in the main conversation. On a project with one chat, continue there. The handoff note is for a move to another place, not a new chat inside this project. A side thread that fetches the files appears only if the coordinator switch is on. Claude may write its own memory files, such as `MEMORY.md`, only as a setup note: setup is done and the record lives in `my-record.md`. Do not copy consent, medical details, or identifiers into them. It does not change Project instructions, or `core.md`, without a yes.
+===== FILE package/setup/dashboard-guide.md =====
+<!-- builder note: this is the dashboard's section for the per-platform setup guides (Phase 4 mounts it).
+     It is also the standalone in-package explanation of how the dashboard works. Hebrew-first per the
+     language architecture; the English toggle is produced at Phase 4 with the rest of the site layer. -->
 
-The record file is named exactly `my-record.md`. If an upload arrives with a prefix, rename it. Downloading, checked 23.11.2026 on one account: the control was in a hidden menu. Check the screen. Removing a file from Context was a right-click. Check the screen. If they say the record was removed, or the file is not in Context now, what remains in the chat history is not the record.
-- A project with an Instructions field, if it is still on the screen: paste into the field, upload the file, attach `my-record.md`, and only then open a new chat inside the project.
-- A folder on a computer: close and reopen `package/` so `CLAUDE.md` or `AGENTS.md` is in scope.
+# הלוח, המדריך המלא
 
-Without that step the instructions do not stay. If the screen differs, the screen wins.
+הלוח הוא קובץ אחד בשם `dashboard.html` שיושב בתיקיית הרשומות שלך. הוא לא אתר, לא אפליקציה להתקנה ולא שירות: פותחים אותו בדפדפן, והוא מראה מה יש ברשומות ומכניס לתוכן עדכונים מהשיחה, רק אחרי שאישרת. הכול קורה אצלך במחשב. שום דבר לא נשלח לשום מקום, אף פעם: אין רשת, אין חשבון, אין שרת.
 
-## Fallback, when there is no web access
+**הלוח מיועד למחשב.** הוא צריך דפדפן שיכול לפתוח תיקייה, כמו כרום או אדג׳ במחשב. בטלפון עובדים בשיחה, עם קובץ רשומה אחד בשם `my-record.md`. הלוח לא נבדק בטלפון.
 
-Say so plainly, and do that same last step without fetching the repository. Paste `web/instructions.md` and upload one file, `web/advolog-modules.md`. On ChatGPT Free that is also the upload cap. If that file is not read, use `advolog-chatgpt-bundle.md`.
+חשוב לומר כבר עכשיו: **הלוח הוא נוחות, לא חובה.** הכול עובד גם בשיחה בלבד. אם משהו כאן מרגיש מסובך, אפשר פשוט להמשיך לדבר עם העוזרת, והיא תלווה כל שמירה, קובץ אחד בכל פעם.
 
-The zip remains for someone who already downloads a folder by hand. It is not the primary path.
+## איך זה בנוי
 
-One skill upload, for people who already use that: `advolog-skill.zip`, with file creation on. `advolog-skills.zip` is not the upload path.
+הרשומות שלך הן קבצי טקסט פשוטים בתיקייה אחת: תרופות, ציר זמן, יומן תסמינים, שאלות פתוחות ועוד. אפשר לפתוח כל אחד מהם בכל עורך טקסט, בלי שום תוכנה מיוחדת, והם קריאים לבני אדם. השיחה עם העוזרת היא המוח: שם מספרים מה קרה, שואלים שאלות, מכינים דוחות. הלוח הוא החלון והידיים: מראה מה כתוב, ומכניס את מה שהשיחה הציעה.
 
-On the web and on a phone, the record is one file, `my-record.md`, one save at the end. The seven files stay equivalent. Do not convert unless asked.
+החלוקה הזאת מכוונת, **וכך זה עובד כשמשתמשים בלוח:** השיחה מציעה, ואתם מחליטים ומחילים; היא עצמה לא נוגעת בקבצים. (בעבודה על תיקייה ב־Claude Code, או בשיחת Claude שיכולה לפתוח תיקייה, יש מסלול אחר, שבו העוזר כותב את הקבצים ישירות, עדיין רק בהסכמתכם, ומכריז על כל שמירה. אם המסך עדיין מראה מוצר נפרד בשם הזה, בדקו. עד כמה שידוע, זו פשוט שיחת Claude. הלוח הוא הבחירה למי שרוצה שהיד על ההחלה תהיה שלו, בלחיצה.) שום דבר לא נכנס לרשומות בלי האישור שלכם.
 
-## Effort and model
+## החיבור הראשון, צעד אחר צעד
 
-The recommended default is medium effort where the plan offers it. Do not raise effort only because this is visit prep.
+1. **ודאו שהקובץ יושב בתיקיית הרשומות.** אם הורדתם את החבילה כקובץ מכווץ (zip), חשוב לחלץ אותה קודם: לחיצה ימנית על הקובץ שהורד ← «חלץ הכול» (בווינדוס) או לחיצה כפולה (במק). אם רואים את `dashboard.html` בתוך חלון של תוכנת המכווץ, זה עדיין בתוך ה־zip, וזה לא יעבוד משם. אחרי החילוץ תהיה תיקייה רגילה, ובה הקובץ.
+2. **פתחו את הקובץ בדפדפן שתומך בגישה לתיקיות**, כרום, למשל. לרוב מספיקה לחיצה כפולה על הקובץ. אם נפתחה תוכנה אחרת, לחיצה ימנית ← «פתח באמצעות» ← הדפדפן.
+3. **לחצו «בחירת התיקייה»** ובחרו את התיקייה שבה יושב הקובץ, היא תיקיית הרשומות. הדפדפן ישאל אם לאשר גישה; זה האישור היחיד שהלוח צריך, והוא נשאר בתוך המחשב שלך.
+4. **זהו.** שבעת קובצי הרשומות נוצרים אם הם עוד לא קיימים, ונקראים אם הם כבר שם. מהרגע הזה הלוח מציג את מה שבאמת כתוב בקבצים.
 
-<!-- facts:models-en -->
-The recommended default, where the plan offers it: Opus 5.5 at medium effort. Do not turn thinking off. Fable is an optional step on a paid plan, not on Free, and only for a hard decision, conflicting information, or complex bureaucracy. The assistant offers it once and does not switch it itself. In Claude, open the model picker and choose Fable. Checked against the plan-access page on 11.11.2026. Your screen wins.
-<!-- /facts:models-en -->
+אם הדפדפן לא מציע גישה לתיקיות, הלוח יגיד את זה בפשטות. ממשיכים במסלול המלא דרך השיחה, שמלווה כל שמירה קובץ אחד בכל פעם, או פותחים את הלוח בדפדפן מחשב שתומך בגישה לתיקיות. שני כלי הפרטיות עובדים גם בלי חיבור.
 
-## Uploads, and a file for the doctor
+## מעגל העבודה, התנועה פנימה והתנועה החוצה
 
-Crop or cover the ID number before every upload. If a file arrives empty, say so and ask for a photo. Do not guess.
+**פנימה.** בסוף שיחה (או כשמבקשים «תני לי בלוק עדכון»), השיחה נותנת בלוק טקסט אחד עם כל מה שחדש. מעתיקים אותו, עוברים ללוח, מדביקים בפאנל «הדבקה מהשיחה» ולוחצים «בדיקת הבלוק». כל פריט מוצג בנפרד: מה הוא, ולאן הוא הולך. אפשר להחיל פריט־פריט, או «החלת הכול». עד שלא לחצתם החלה, שום דבר לא נכתב.
 
-Checked 11.11.2026: an exportable document exists on every plan, including Free, and is on by default. On Free, sharing is by link, not by invitation. The document stays private until shared. For the doctor, export a file. The checklist comes first. If this session has no such document, the page is one complete file to save and print.
+הבלוק נראה כך:
 
-## Continuing, and a note for a move
+```
+◇ עדכון מהשיחה · 31.7.2026
+תסמינים + · 31.7 · כאב ראש, בינוני, אחרי צהריים
+ציר הזמן + · 31.7 · ביקור אצל רופאת המשפחה
+שאלות + · ק-05 · האם שווה בדיקת דם נוספת · כי החולשה נמשכת
+```
 
-After a log, or after two or three tasks, a handoff note may be offered once. On a Claude Project with one main chat, stay in that chat. The note is for a move: a new project, another assistant, or a chat without the file. Do not say "new chat" inside this project. The note has no name, alias, role, consent, or medical detail. Say the record is not attached only when a record was expected and is missing. If they say the record was removed, say the current file is not available. Do not say start over, and do not say that we have not started. A new chat remains for an account that still has an Instructions field, and for ChatGPT. Nothing is lost only if the continuation actually opens the same `my-record.md` (or the seven files), and the standing instructions are already saved. If the file is not on your computer, download a copy before you move. The note alone is not enough. What remains only in the chat history is not the record. On a computer the note is `handoff.md` beside the files. Opening word in the new place: "catch up". A draft about you does not need `my-record.md`. Leave blanks for missing details. Before a draft for someone else, check that the file is attached now and that the profile is read from it. If consent is missing, unreadable, or declined, do not write the draft, and say why. Private logging stays. After a draft, stop. Do not add a question.
+כל שורה מתחילה בשם היעד (תסמינים, ציר הזמן, תרופות, שאלות, תיבת קליטה, פרופיל או ממצאים), אחר כך `+ ·`, ואחר כך השורה עצמה, בדיוק כפי שתיכנס לקובץ. אם הדבקתם בלוק והלוח אומר שלא זוהו שורות עדכון, הכי פשוט לבקש מהשיחה: «תני לי את הבלוק שוב, בתבנית של הלוח».
 
-## Memory
+אם החלה נכשלת (למשל כי התיקייה זזה), הפריט נשאר ממתין ולא הולך לאיבוד, מנסים שוב, או מבקשים בלוק חדש.
 
-Health details do not belong in long-term memory. The files are the record. The switch: Settings, then Your Claude (Memory on the older screen). Health topics are not saved by default. Leave Include sensitive topics in memory off. In a project, Use account memory may be on. For a medical record, consider turning it off. Your screen wins.
+**החוצה.** בפתיחת שיחה חדשה, לוחצים «העתקת בלוק ההקשר» ומדביקים בהודעה הראשונה. השיחה מקבלת תמונת מצב קצרה, כמה שאלות פתוחות, מה ביומן, מה על הציר, שמכוונת אותה. הבלוק מנווט, הוא לא נושא את כל התיק. ההמשכיות האמיתית מגיעה מכך שהרשומות זמינות לשיחה: בפרויקט הקבצים קיימים בכל שיחה חדשה, ובעבודה על תיקייה השיחה קוראת אותם ישירות. בשיחת אינטרנט רגילה בלי הקבצים, מדביקים גם את הרשומות הרלוונטיות, לא רק את הבלוק.
 
-## Account privacy
+## סיור בפאנלים
 
-Turn off training on chats. The steps, checked 26.11.2026, are in row G14 of `platform-facts.md` and on the site privacy page. Your screen wins.
-===== END package/setup/setup-claude.md (2/2) =====
+- **הדבקה מהשיחה**, הלב. הבלוק נבדק כאן ומוחל בלחיצה. ליד כל פאנל יש כפתור «?» עם הסבר במקום.
+- **הקשר חזרה לשיחה**, התנועה ההפוכה, בלחיצה אחת.
+- **תיבת קליטה**, מה שנקלט ועוד לא סודר: רישומים מרגעים עמוסים, הצעות שמחכות להחלטה. המיון קורה בשיחה, כשנוח.
+- **שאלות פתוחות**, מרכז הכובד: מה שממתין לצוות המטפל, כל שאלה עם הנימוק שלה.
+- **תרופות**, האלרגיות תמיד בראש הקובץ, ותמיד בפס העליון של הלוח. דבר לא נמחק; גם מה שהופסק נשאר, עם הסיבה.
+- **יומן תסמינים**, שורה ליום. ימים חסרים זה נורמלי; רופאים מחפשים תבנית, לא שלמות.
+- **ציר הזמן**, מה קרה ומתי: ביקורים, ניסיונות ומה יצא מהם, מסמכים. החדש למעלה.
+- **דוחות**, מה שנשמר בתיקיית `reports` מופיע כאן. בלוח, דוח חדש הוא הצעד היחיד ששומרים בעצמכם: השיחה מכינה את הקובץ המלא, ואתם שומרים אותו לתיקייה, פעם אחת, בליווי שלה.
+
+## שני כלי הפרטיות
+
+**צנזור חזותי**, לתמונות של מסמכים, לפני שהן מגיעות לשיחה. טוענים צילום, משחירים באצבע או בעכבר את מה שלא צריך לצאת (שם, ת״ז, מספר תיק), נותנים לקובץ שם חדש ומורידים עותק נקי. ההשחרה נצרבת בפיקסלים של העותק, אי אפשר להסיר אותה. המקור לא משתנה, ואותו לא מעלים. קובצי PDF לא נתמכים בגרסה הזאת, מצלמים את העמוד או עושים צילום מסך, וזה עובד מצוין.
+
+**ניקוי טקסט**, לטקסט שעומד לצאת החוצה: סיכום לשיתוף, שאלה לפורום. הכלי מסמן לבדיקה את המזהים של מי שהרשומה עליו: תעודת זהות (עם בדיקת ספרת ביקורת), שם, כתובת מדויקת, מספרי תיק, טלפון ודוא״ל. כשהרשומה מנוהלת עבור מישהו אחר, המזהים המסומנים הם קודם כול שלו, של מי שהרשומה עליו. סימון מיותר מבטלים בלחיצה עליו; «העתקת העותק הנקי» מחליפה כל סימון פעיל בסוגריים, למשל [שם]. שמות רופאים ומוסדות נשארים בכוונה: מקור הטיפול הוא לא זהות המטופל או המטופלת. הבדיקה שלך היא הקובעת, הכלי עוזר לעיניים, לא מחליף אותן.
+
+## גיבוי ושחזור
+
+«גיבוי, הורדת הכול» מוריד קובץ אחד מתוארך עם כל רשומות הטקסט. שומרים אותו במקום שני: ענן, החסן נייד, או מייל לעצמכם. שחזור הוא משימת שיחה: נותנים לשיחה את קובץ הגיבוי, והיא בונה את הקבצים מחדש, אחד־אחד, בליווי מלא. תמונות ודוחות לא נכנסים לקובץ הגיבוי, אותם מגבים בהעתקת התיקייה כולה.
+
+## מצב קליטה בלוח
+
+בתקופה קשה, כשאין כוח לסדר, מצב קליטה עובד גם כאן: מספרים לשיחה בלי שום מבנה, והיא שומרת הכול אצלה. כשמדביקים את בלוק העדכון, הרישומים נכנסים לתיבת הקליטה וממתינים שם. המיון קורה אחר כך, בשיחת שחזור, כשיש כוח. הלוח לא דורש כלום בזמן אמת.
+
+## אם משהו לא עובד
+
+- **לחצתם «בדיקת הבלוק» ולא קרה כלום?** כנראה הבלוק לא בתבנית שהלוח יודע לקרוא. הכי פשוט לחזור לשיחה ולבקש: «תני לי את בלוק העדכון שוב». (ואם בא לכם להבין למה, הלוח מחפש שורות שמתחילות בשם של קובץ יעד ואחריו `+ ·`.)
+- **החלתם עדכון והוא נכשל?** שום דבר לא אבד, הפריט פשוט ממתין. ודאו שתיקיית הרשומות עדיין במקומה, רעננו את הדף, והתחברו אליה שוב.
+- **הלוח מבקש שוב את התיקייה?** זה קורה מעצמו אחרי זמן־מה, וזה בסדר גמור. לוחצים «בחירת התיקייה» עוד פעם, והרשומות שלמות כמו שהיו.
+- **פתחתם והמסך ריק?** קרוב לוודאי שנבחרה בטעות תיקייה אחרת. התחברו שוב, והפעם בחרו את התיקייה שבה יושב `dashboard.html`.
+- **משהו אחר מוזר?** הקבצים שלכם תמיד פתוחים לקריאה, אפשר להציץ בהם בכל עורך טקסט ולראות בדיוק מה כתוב בהם. ואם משהו נתקע, פשוט ספרו לשיחה מה קרה; היא יודעת לעזור.
+
+## מה הלוח לא עושה
+
+לא ניגש לרשת. לא שולח כלום לאף אחד. לא מוחק דבר לבד. לא מחליט במקומך. לא דורש ממך כלום כדי שהרשומות ימשיכו להיות שלך, הן קבצים פשוטים בתיקייה שלך, עם הלוח ובלעדיו.
+
+**ואל תהפכו את הלוח ל־ChatGPT Site.** Site אפשר לפרסם לכל מי שברשת, ושיחות שבהן יוצרים או עורכים Site עשויות לשמש לאימון המודל כשההגדרה «Improve the model for everyone» דלוקה. הלוח נבנה לרוץ כקובץ מקומי אחד, בלי רשת, וזה מה ששומר את המידע הרפואי אצלך.
+===== END package/setup/dashboard-guide.md =====
+
+===== FILE package/setup/support-matrix.md =====
+# Support matrix
+
+<!-- Dated support matrix. Version 2.1.0. Fact rows live in platform-facts.md.
+     This file does not name a model. -->
+
+**As of 23.12.2026, version 2.1.0.** Built and checked locally. The offer about a new medicine and the combination check were walked in short Hebrew conversations with an invented persona, outside the Claude and ChatGPT apps. Setup, the dashboard on a phone, and the version check against the live site had no live run in this version. In version 2.0.0, four temporary chats on ChatGPT web tested setup and responses to fictional cases in Hebrew and English, without saved projects or Claude. The Grok Bot template updates separately.
+
+Supported paths: Claude, ChatGPT, Codex, Dot, and Grok Bot. Claude Duet is available in Israel on the Pro, Max, Ultra, and Team plans. Checked on 11.12.2026 on the [help page](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet). It has not been tested with Advolog yet, so it is not a supported path. If your screen looks different, the screen wins.
+<!-- switch:flow-matrix-en -->
+<!-- /switch:flow-matrix-en -->
+
+Claude is the primary surface when no tool is picked yet. ChatGPT is supported when that is the account you have.
+
+Do not keep the record in a shared project or a shared folder.
+===== END package/setup/support-matrix.md =====
 
 ===== END PART 19 =====
-החלק הבא: advolog-part-20.md
+Next part: advolog-part-20.md

@@ -1,6 +1,5 @@
-חלק 3 מתוך 30. פותחים את החלק הזה כשכותבים מה שקורה, או כשחוזרים אחרי הפסקה.
-Open this part when writing down what is happening, or when coming back after a gap.
-הקבצים בחלק הזה: package/skills/log/SKILL.md, package/skills/capture/SKILL.md
+Part 3 of 23. Open this part when writing down what is happening, or when coming back after a gap.
+Files in this part: package/skills/log/SKILL.md, package/skills/capture/SKILL.md
 
 ===== FILE package/skills/log/SKILL.md =====
 ---
@@ -97,4 +96,4 @@ No clinical reading of the pile. A pattern worth asking about becomes a question
 ===== END package/skills/capture/SKILL.md =====
 
 ===== END PART 03 =====
-החלק הבא: advolog-part-04.md
+Next part: advolog-part-04.md

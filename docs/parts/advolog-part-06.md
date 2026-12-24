@@ -1,6 +1,5 @@
-חלק 6 מתוך 30. פותחים את החלק הזה כשמסדרים את רשימת התרופות.
-Open this part when laying out the medication list.
-הקבצים בחלק הזה: package/skills/regimen-chart/SKILL.md
+Part 6 of 23. Open this part when laying out the medication list.
+Files in this part: package/skills/regimen-chart/SKILL.md
 
 ===== FILE package/skills/regimen-chart/SKILL.md =====
 ---
@@ -35,4 +34,4 @@ No dosing advice in any form: timing, spacing, food, splitting, or "most people 
 ===== END package/skills/regimen-chart/SKILL.md =====
 
 ===== END PART 06 =====
-החלק הבא: advolog-part-07.md
+Next part: advolog-part-07.md
