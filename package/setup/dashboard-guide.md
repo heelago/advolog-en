@@ -7,7 +7,7 @@ The dashboard is one file, `dashboard.html`, that sits in your records folder. I
 
 **The dashboard is made for a computer.** It needs a browser that can open a folder, such as Chrome or Edge on a computer. On a phone, work in the chat with one record file, `my-record.md`.
 
-**Status of this edition:** its parsing and text cleanup are checked with `tools/dash_check.mjs` on an invented record. Opened in Chrome on a Mac on Dec 24, 2026, with an invented record in a real folder: it showed the record. Saving to a real folder: not yet confirmed. Opened on a phone: no.
+**Status of this edition:** its parsing and text cleanup are checked with `tools/dash_check.mjs` on an invented record. Opened in Chrome on a Mac on Dec 24, 2026, with an invented record in a real folder: it showed the record. Opened on a phone: no.
 
 **You don't need the dashboard.** Everything also works in the chat alone. If this feels like too much, keep talking to your assistant, and it will help you save one file at a time.
 

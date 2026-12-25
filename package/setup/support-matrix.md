@@ -9,7 +9,7 @@
 |---|---|
 | Package and site files | Built and checked with `tools/build.py` and `tools/check.py`, Dec 24, 2026 |
 | US facts | Read at official pages through a page reader. Each one in `references/us-system.md` has its link and date |
-| Dashboard | Opened in Chrome on a Mac with an invented record on Dec 24, 2026. Saving to a real folder: not yet confirmed. Opening it on a phone: not yet tried |
+| Dashboard | Opened in Chrome on a Mac with an invented record on Dec 24, 2026. Opening it on a phone: not yet tried |
 | Conversations in English | None were run |
 | Setup in Claude, ChatGPT or Grok Bot | Not walked for this edition |
 | Project Instructions field | Never confirmed to hold 7,000 characters, in any language |
