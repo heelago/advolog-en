@@ -1,4 +1,4 @@
-# Package files · v1.0.0
+# Package files · v1.0.1
 
 At the start of the chat, read only the core parts in full. Open another part when its topic comes up. A part that was only opened has not been read. Read it to the end before you answer on its topic. Every part ends with the line ===== END PART NN =====. If the end marker is missing, the read is partial. Even when it is there, check that the text runs on without gaps and check the content of the section itself. If something is missing, say what is missing and ask for the file.
 The parts are in the same folder as this page.
@@ -37,136 +37,136 @@ These are the other parts. Open each one when its topic comes up.
 These are the same files, one by one, in this version.
 
 package/AGENTS.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/AGENTS.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/AGENTS.md
 
 package/CLAUDE.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/CLAUDE.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/CLAUDE.md
 
 package/LICENSE
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/LICENSE
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/LICENSE
 
 package/README.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/README.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/README.md
 
 package/advolog-chatgpt-bundle.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/advolog-chatgpt-bundle.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/advolog-chatgpt-bundle.md
 
 package/core.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/core.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/core.md
 
 package/dashboard.html
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/dashboard.html
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/dashboard.html
 
 package/prompts/capabilities.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/prompts/capabilities.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/prompts/capabilities.md
 
 package/prompts/freshness.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/prompts/freshness.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/prompts/freshness.md
 
 package/prompts/gallery.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/prompts/gallery.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/prompts/gallery.md
 
 package/prompts/sweep.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/prompts/sweep.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/prompts/sweep.md
 
 package/prompts/weekly-log.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/prompts/weekly-log.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/prompts/weekly-log.md
 
 package/prompts/wrapup.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/prompts/wrapup.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/prompts/wrapup.md
 
 package/references/records.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/references/records.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/references/records.md
 
 package/references/report-templates.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/references/report-templates.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/references/report-templates.md
 
 package/references/us-system.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/references/us-system.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/references/us-system.md
 
 package/references/voice-canon.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/references/voice-canon.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/references/voice-canon.md
 
 package/setup/.gitkeep
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/setup/.gitkeep
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/setup/.gitkeep
 
 package/setup/agents.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/setup/agents.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/setup/agents.md
 
 package/setup/dashboard-guide.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/setup/dashboard-guide.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/setup/dashboard-guide.md
 
 package/setup/platform-facts.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/setup/platform-facts.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/setup/platform-facts.md
 
 package/setup/setup-chatgpt.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/setup/setup-chatgpt.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/setup/setup-chatgpt.md
 
 package/setup/setup-claude.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/setup/setup-claude.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/setup/setup-claude.md
 
 package/setup/setup-grok.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/setup/setup-grok.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/setup/setup-grok.md
 
 package/setup/support-matrix.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/setup/support-matrix.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/setup/support-matrix.md
 
 package/skills/bridge/SKILL.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/skills/bridge/SKILL.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/skills/bridge/SKILL.md
 
 package/skills/capture/SKILL.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/skills/capture/SKILL.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/skills/capture/SKILL.md
 
 package/skills/continuity/SKILL.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/skills/continuity/SKILL.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/skills/continuity/SKILL.md
 
 package/skills/debrief/SKILL.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/skills/debrief/SKILL.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/skills/debrief/SKILL.md
 
 package/skills/log/SKILL.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/skills/log/SKILL.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/skills/log/SKILL.md
 
 package/skills/onboarding/SKILL.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/skills/onboarding/SKILL.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/skills/onboarding/SKILL.md
 
 package/skills/paperwork/SKILL.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/skills/paperwork/SKILL.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/skills/paperwork/SKILL.md
 
 package/skills/prep/SKILL.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/skills/prep/SKILL.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/skills/prep/SKILL.md
 
 package/skills/questions/SKILL.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/skills/questions/SKILL.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/skills/questions/SKILL.md
 
 package/skills/regimen-chart/SKILL.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/skills/regimen-chart/SKILL.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/skills/regimen-chart/SKILL.md
 
 package/skills/research/SKILL.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/skills/research/SKILL.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/skills/research/SKILL.md
 
 package/skills/summary/SKILL.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/skills/summary/SKILL.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/skills/summary/SKILL.md
 
 package/starter/starter-prompt.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/starter/starter-prompt.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/starter/starter-prompt.md
 
 package/web/advolog-modules.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/web/advolog-modules.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/web/advolog-modules.md
 
 package/web/instructions.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/web/instructions.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/web/instructions.md
 
 package/web/modules-1-start.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/web/modules-1-start.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/web/modules-1-start.md
 
 package/web/modules-2-record.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/web/modules-2-record.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/web/modules-2-record.md
 
 package/web/modules-3-visit.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/web/modules-3-visit.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/web/modules-3-visit.md
 
 package/web/modules-4-deeper.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/web/modules-4-deeper.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/web/modules-4-deeper.md
 
 package/web/setup-from-repo.md
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/web/setup-from-repo.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/web/setup-from-repo.md

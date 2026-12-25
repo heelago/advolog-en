@@ -61,4 +61,4 @@ Know of work that belongs here? Open an issue on GitHub.
 
 MIT ([`LICENSE`](LICENSE)). This tool is not medical advice.
 
-Version 1.0.0. What changed: [`CHANGELOG.md`](CHANGELOG.md). To contribute: [`CONTRIBUTING.md`](CONTRIBUTING.md).
+Version 1.0.1. What changed: [`CHANGELOG.md`](CHANGELOG.md). To contribute: [`CONTRIBUTING.md`](CONTRIBUTING.md).

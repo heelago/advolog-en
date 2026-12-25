@@ -1,6 +1,6 @@
 # Platform facts
 
-**Version:** 1.0.0 · first full check Nov 11, 2026 · single rows re-checked on the dates they carry.
+**Version:** 1.0.1 · first full check Nov 11, 2026 · single rows re-checked on the dates they carry.
 
 **Where the dates come from:** screen labels and click paths were checked for the Hebrew edition, on English-language screens, on one account. They keep those dates and weren't walked again for this edition. The rows that differ for a US reader (C10, C13, G11, G13) were read again on Dec 24, 2026 at the companies' own pages, through a page reader that sometimes returns a saved copy.
 

@@ -1,5 +1,5 @@
 {
-  "latest": "1.0.0",
-  "whats_new": "The first American English edition, adapted from the Hebrew edition 2.1.0.",
+  "latest": "1.0.1",
+  "whats_new": "Removed the unconfirmed dashboard saving line, and pointed the setup and download links at v1.0.1.",
   "safety_fixes": []
 }

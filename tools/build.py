@@ -611,7 +611,7 @@ def apply_fact_blocks(text: str) -> str:
 # A release that fixes something in the safety walls adds a row to SAFETY_FIXES:
 # {"version": "1.0.1", "text": "..."}. Rows are never removed.
 SAFETY_FIXES: list[dict[str, str]] = []
-WHATS_NEW = "The first American English edition, adapted from the Hebrew edition 2.1.0."
+WHATS_NEW = "Removed the unconfirmed dashboard saving line, and pointed the setup and download links at v1.0.1."
 
 
 def version_document() -> str:

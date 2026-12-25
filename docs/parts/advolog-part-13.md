@@ -2,7 +2,7 @@ Part 13 of 25. Open this part when the setup wording itself is needed.
 Files in this part: package/web/setup-from-repo.md
 
 ===== FILE package/web/setup-from-repo.md =====
-Resolved release ref: v1.0.0. Generated from package/prompts/setup-from-repo.md.
+Resolved release ref: v1.0.1. Generated from package/prompts/setup-from-repo.md.
 
 # English
 
@@ -17,12 +17,12 @@ Your chats stay in the AI account you use, subject to its settings. No personal 
 It organizes information and prepares questions for your doctor. It cannot diagnose, recommend treatment, handle emergencies or send anything.
 May I read the public package?
 
-Step 2, only after yes. Say once: version v1.0.0.
-If you can open one folder and download into it (Claude Code, Codex, Dot, Grok Bot), start here and do the whole setup yourself. Download package/ from https://github.com/heelago/advolog-en/tree/v1.0.0/package into a new folder used only for this. Check first. If nonempty, choose a new unique name. Never extract into an existing project, shared folder or the current folder. Give the exact absolute path on my device, otherwise a downloadable copy. Follow package/setup/agents.md for the best available setup instead of steps 4 and 5. Reopen the local package/ folder to load instructions.
+Step 2, only after yes. Say once: version v1.0.1.
+If you can open one folder and download into it (Claude Code, Codex, Dot, Grok Bot), start here and do the whole setup yourself. Download package/ from https://github.com/heelago/advolog-en/tree/v1.0.1/package into a new folder used only for this. Check first. If nonempty, choose a new unique name. Never extract into an existing project, shared folder or the current folder. Give the exact absolute path on my device, otherwise a downloadable copy. Follow package/setup/agents.md for the best available setup instead of steps 4 and 5. Reopen the local package/ folder to load instructions.
 With no folder, read this file:
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/web/instructions.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/web/instructions.md
 If I choose files only, open no links. Follow these instructions in this chat. Check which sections are available from # Advolog constitution through section 11. Online, also read core parts 01 and 02 in full from this same version:
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/docs/parts/package-files.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/docs/parts/package-files.md
 Change only the filename. Read other parts fully as needed. No ZIP or repo connection.
 File route, also for failed links: instructions.md plus advolog-modules.md from the same kit. Read Onboarding, records and voice there instead of numbered parts.
 Before step 3 check quietly. Stop on gaps or truncation even if both ends are visible. Find the last four words of sections 4 and 11 in the text visible now, and each numbered part’s own end marker and last words. For files also find the end of Onboarding. If all are there, write only: “What I need to start is available to me here. I can show what I checked.” Show quotes and part numbers only if I ask or something is missing. Check any other module the same way before use. A filename cannot verify the version. Never guess. URLs, attachments, summaries, quotes or end markers alone cannot prove a full read. Never claim full access, complete reading or installation.
@@ -42,7 +42,7 @@ Step 4, one question: what fits me right now.
 Inside a ChatGPT or Claude project, stay there and follow 5b. Never redirect to another tool by default. Without project support, continue in this chat.
 
 Step 5a, here in this chat. For missing sections also try:
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/web/advolog-modules.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/web/advolog-modules.md
 Apply step 2. Label partial access and pause any task missing its required section. Use only checked passages.
 Follow my first message. For an imminent visit, prepare a one-page sheet first.
 For (2) or (3), explain memory once. ChatGPT account memory can retain chat details: Settings, Personalization, Memory. Claude excludes health topics by default. Leave Include sensitive topics in memory off.
@@ -56,7 +56,7 @@ b. Show the full instructions.md URL from step 2. Ask me to open it, select all,
 In Claude, checked Dec 3, 2026, on the project page, in the right panel: Instructions, then Add, which opens Set project instructions, then Save instructions. The row then shows Edit. If the screen shows Add, then Edit, then the Project instructions field, that is the Nov 26, 2026 path.
 In ChatGPT, checked Dec 3, 2026: Project actions, on the project's row in the sidebar or next to Share, then Project settings. The dialog has Project name, Instructions, Memory with a Default button, and Space access. Edit Instructions, then Save.
 c. One file. Show this full address:
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/package/web/advolog-modules.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/package/web/advolog-modules.md
 Save advolog-modules.md locally and upload it to the project. Provide a downloadable copy if possible. web/instructions.md matches core.md. Only these two files are needed. I may attach my-record.md separately.
 In Claude, checked Dec 3, 2026: the Add menu under Context, then Upload from device. Upload the file itself. Do not download a zip and do not connect a repository.
 In ChatGPT, checked Dec 3, 2026: the Sources tab beside Chats, Add sources, the Upload tile. The drag zone may not work. ChatGPT cannot read a zip in Sources, so upload the file itself.
@@ -67,7 +67,7 @@ Never edit Project instructions or core.md without specific consent. Memory file
 Observed on one account, so check the screen: in Claude, on Nov 23, 2026, removing a file from Context was a right-click. To delete a project in Claude: the chevron next to the project name in the header, then Delete. In ChatGPT: Delete project inside Project settings, then Delete permanently. Files saved in Space are not deleted.
 
 When asked what could explain symptoms, open Part 05 below now and check Questions (files only: use advolog-modules.md). Urgent help comes first.
-https://raw.githubusercontent.com/heelago/advolog-en/v1.0.0/docs/parts/advolog-part-05.md
+https://raw.githubusercontent.com/heelago/advolog-en/v1.0.1/docs/parts/advolog-part-05.md
 Apply step 2. If Questions is missing or partial, pause before naming causes. Beside each possibility give a verified official or scientific source (tier, full URL, access date), symptoms it supports and uncertainty. Omit unsupported causes. Never infer onset from duration. End with one question for the doctor.
 ```
 ===== END package/web/setup-from-repo.md =====

@@ -16,7 +16,7 @@ SITE_HOST = "advolog-en.h2eapps.com"
 REPO_SLUG = "heelago/advolog-en"
 
 # Candidate target. Creating the tag is a separate release action.
-RELEASE_REF = "v1.0.0"
+RELEASE_REF = "v1.0.1"
 
 # The Hebrew edition this one is adapted from. UPSTREAM.md says the same.
 UPSTREAM = {

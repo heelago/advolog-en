@@ -2,6 +2,13 @@
 
 What changed in each release, in plain words. An update adds to your records and never rewrites them.
 
+## 1.0.1, Dec 25, 2026
+
+A small update to the first American English edition. It is still based on the Hebrew edition's version 2.1.0 (commit `821bfb2`).
+
+- Removed the line that said saving from the dashboard to a real folder was not yet confirmed. No new claim about saving was added, and the note that the dashboard has not been opened on a phone stays.
+- The setup instructions and the download links now point at v1.0.1.
+
 ## 1.0.0, Dec 24, 2026
 
 The first American English edition. It is based on the Hebrew edition's version 2.1.0 (commit `821bfb2`).

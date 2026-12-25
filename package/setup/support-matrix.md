@@ -3,7 +3,7 @@
 <!-- What was checked for this edition, and what wasn't. Fact rows live in platform-facts.md.
      This file does not name a model. -->
 
-**Version 1.0.0, adapted from the Hebrew edition 2.1.0.**
+**Version 1.0.1, adapted from the Hebrew edition 2.1.0.**
 
 | What | State |
 |---|---|
